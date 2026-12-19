@@ -1,0 +1,30 @@
+# Учебники, документы и медиафайлы
+*.pdf
+*.htm
+*.docx
+*.epub
+*.zip
+*.mp3
+*.ogg
+*.png
+
+# Бэкапы, таблицы и личные данные
+*backup*.json
+*.local.json
+*.csv
+.env
+.env.*
+
+# Личные и архивные папки материалов
+1_IELTS/
+IELTS/
+LISTENING 25 11 2026/
+днев новый/
+
+# Системный и IDE мусор
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/
