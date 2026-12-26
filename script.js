@@ -980,18 +980,18 @@ const IELTS_SECTION_CONFIGS = {
     diagKey: 'listening',
     taskTag: 'Listening',
     target: 'Цель: 8.5–9.0 | старт: 6.5',
-    subtitle: 'Скорость 1.15x–1.25x • 3-Step Audio Autopsy + Micro-Dictation',
+    subtitle: 'Янв–Мар: 1.15x–1.2x • Апр: переход на 1.0x • Май–Июн: строго 1.0x',
     protocolSteps: [
-      '🎧 Скорость 1.15x–1.25x на Part 3–4',
+      '🎧 Янв–Мар 1.15x–1.2x • Апр–Июн переход и строго 1.0x (обычная скорость)',
       '🔁 3-Step Audio Autopsy (тест → без скрипта → скрипт и дистракторы)',
       '✍️ Micro-Dictation 30–45 сек',
       '🎯 Ноль ошибок в Part 1 и Part 4'
     ],
-    chips: ['Part 1 (Орфография/числа)', 'Part 2 (Maps/Matching)', 'Part 3 (MCQ/диалог)', 'Part 4 (Лекция/Notes)', 'Дистракторы', '1.2x Audio', 'Micro-Dictation'],
+    chips: ['Part 1 (Орфография/числа)', 'Part 2 (Maps/Matching)', 'Part 3 (MCQ/диалог)', 'Part 4 (Лекция/Notes)', 'Дистракторы', '1.0x Audio', 'Micro-Dictation'],
     phases: [
-      { period: 'Янв – Фев (6.5 → 7.5)', text: 'Убрать ошибки орфографии и чисел в Part 1/4, 1.15x–1.2x на Part 3–4, Micro-Dictation 30–45с.' },
-      { period: 'Мар – Апр (8.0–8.5)', text: '3-Step Audio Autopsy на Part 3–4, фиксация маркеров смены ответа (but, actually, however).' },
-      { period: 'Май – Июн (37–40/40)', text: 'Полные тесты на 1.15x–1.25x, контроль концентрации во второй половине записи.' }
+      { period: 'Янв – Мар (1.15x–1.2x)', text: 'Убрать ошибки орфографии и чисел в Part 1/4, тренировка внимания на 1.15x–1.2x, 3-Step Audio Autopsy.' },
+      { period: 'Апр (Переход на 1.0x)', text: 'Переход к 1.0x на полных пробниках, наушники, без пауз и перемотки.' },
+      { period: 'Май – Июн (Строго 1.0x)', text: 'Полные тесты строго на 1.0x (обычная скорость) в наушниках без пауз, цель 37–40/40.' }
     ],
     taskTypes: ['L-Form / Notes (Part 1)', 'L-Maps / Plan (Part 2)', 'L-Table', 'L-Matching', 'L-MCQ', 'L-Notes (Part 3)', 'L-Notes (Part 4)'],
     reasons: [
@@ -1120,6 +1120,129 @@ function classifyIeltsErrorSection(entry) {
   return 'reading';
 }
 
+const GRAMMAR_MURPHY_UNITS = [
+  { code: "U50", topic: "Questions 2 (do you know where...? / he asked me where ...)" },
+  { code: "U53", topic: "Verb + -ing (enjoy doing / stop doing etc.)" },
+  { code: "U54", topic: "Verb + to (decide to ... / forget to ... etc.)" },
+  { code: "U55", topic: "Verb (+ object) + to (I want you to ...)" },
+  { code: "U60", topic: "Preposition (in/for/about etc.) + -ing" },
+  { code: "U61", topic: "be/get used to ... (I'm used to ...)" },
+  { code: "U64", topic: "to..., for and so that..." },
+  { code: "U68", topic: "-ing clauses (He hurt his knee playing football.)" },
+  { code: "U69", topic: "Countable and uncountable 1" },
+  { code: "U70", topic: "Countable and uncountable 2" },
+  { code: "U72", topic: "a/an and the" },
+  { code: "U73", topic: "the 1" },
+  { code: "U75", topic: "the 3 (children / the children)" },
+  { code: "U79", topic: "Singular and plural" },
+  { code: "U87", topic: "much, many, little, few, a lot, plenty" },
+  { code: "U88", topic: "all/all of, most/most of, no/none of etc." },
+  { code: "U92", topic: "Relative clauses 1: clauses with who/that/which" },
+  { code: "U95", topic: "Relative clauses 4: extra information clauses (1)" },
+  { code: "U97", topic: "-ing and -ed clauses (the woman talking to Tom, the boy injured in the accident)" },
+  { code: "U107", topic: "Comparative 3 (as... as / than)" },
+  { code: "U113", topic: "although / though / even though / in spite of / despite" },
+  { code: "U115", topic: "unless / as long as / provided" },
+  { code: "U119", topic: "during / for / while" },
+  { code: "U120", topic: "by and until / by the time" },
+  { code: "U128", topic: "by (критично для WT1)" },
+  { code: "U129", topic: "Noun + preposition (reason for, cause of etc.)" }
+];
+
+const GRAMMAR_HEWINGS_UNITS = [
+  { code: "U3", topic: "Past simple and present perfect" },
+  { code: "U5", topic: "Past perfect and past simple" },
+  { code: "U6", topic: "Present perfect continuous and present perfect" },
+  { code: "U11", topic: "Future continuous, future perfect and future perfect continuous" },
+  { code: "U17", topic: "May and might" },
+  { code: "U22", topic: "Using passives" },
+  { code: "U25", topic: "Reporting with passives; It is said that" },
+  { code: "U30", topic: "Verb + -ing forms and infinitives 1" },
+  { code: "U38", topic: "Reporting what people say using nouns and adjectives" },
+  { code: "U40", topic: "Agreement between subject and verb 1" },
+  { code: "U41", topic: "Agreement between subject and verb 2" },
+  { code: "U42", topic: "Agreement between subject and verb 3" },
+  { code: "U45", topic: "A/an, the and zero article 1" },
+  { code: "U52", topic: "Few, little, less, fewer" },
+  { code: "U53", topic: "Relative pronouns" },
+  { code: "U54", topic: "Other relative words: whose, when, whereby, etc." },
+  { code: "U55", topic: "Prepositions in relative clauses" },
+  { code: "U58", topic: "Participle clauses with adverbial meaning 1" },
+  { code: "U63", topic: "Do so; such" },
+  { code: "U73", topic: "Comparative phrases and clauses" },
+  { code: "U78", topic: "Comment adverbs and viewpoint adverbs" },
+  { code: "U81", topic: "Purposes and results: in order to, so as to, etc." },
+  { code: "U82", topic: "Contrasts: although and though; even though / if; while, whilst and whereas" },
+  { code: "U83", topic: "If: real and unreal conditionals" },
+  { code: "U87", topic: "Connecting ideas in a sentence and between sentences" },
+  { code: "U96", topic: "It as subject (introductory It)" },
+  { code: "U98", topic: "Focusing: it-clauses and what-clauses" },
+  { code: "U99", topic: "Inversion 1" },
+  { code: "U101", topic: "Complex noun phrases and complex prepositions" },
+  { code: "U102", topic: "Expressing and reporting opinions: it-clauses" },
+  { code: "U103", topic: "Linking ideas in academic writing and speech" },
+  { code: "U105", topic: "Academic discussion: lead-in phrases" }
+];
+
+const ERROR_LOG_GRAMMAR_BY_DAY = {
+  Mon: "Error Log Grammar: артикли и исчисляемые/неисчисляемые существительные (Swan & Walter: pp. 125–127, 142–149)",
+  Tue: "Error Log Grammar: времена и согласование подлежащего со сказуемым (Swan & Walter: pp. 42–53, 126–127)",
+  Wed: "Error Log Grammar: придаточные предложения и пунктуация для CC/GRA (Swan & Walter: pp. 208–215, 254–256)",
+  Thu: "Error Log Grammar: условные предложения (Conditionals) и модальные глаголы (Swan & Walter: pp. 58–77, 232–238)",
+  Sat: "Error Log Grammar: пассивный залог и переписывание 3 предложений из своих WT1/WT2 (Swan & Walter: pp. 78–87, 251–252, 274)",
+  Sun: "Error Log Grammar: пассивный залог и переписывание 3 предложений из своих WT1/WT2 (Swan & Walter: pp. 78–87, 251–252, 274)"
+};
+
+function buildGrammarScheduleMap() {
+  const map = {};
+  const parseIso = (s) => {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(y, m - 1, d, 0, 0, 0, 0);
+  };
+  const toIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+
+  const combinedQueue = [
+    ...GRAMMAR_MURPHY_UNITS.map(u => ({ book: 'Murphy', text: `R. Murphy (5th ed.) ${u.code}: ${u.topic}` })),
+    ...GRAMMAR_HEWINGS_UNITS.map(u => ({ book: 'Hewings', text: `M. Hewings (4th ed.) ${u.code}: ${u.topic}` }))
+  ];
+
+  let activeStep = 0;
+  let queueIdx = 0;
+  const startDt = parseIso("2027-01-11");
+  const endDt = parseIso("2027-05-21");
+
+  for (let cur = new Date(startDt); cur <= endDt; cur.setDate(cur.getDate() + 1)) {
+    const iso = toIso(cur);
+    const dayKey = DAY_KEYS[cur.getDay()];
+    // AP-пауза 26.04–09.05: пропускается без новых юнитов
+    if (iso >= "2027-04-26" && iso <= "2027-05-09") {
+      map[iso] = { isApPause: true, isBuffer: false, text: ERROR_LOG_GRAMMAR_BY_DAY[dayKey] || "AP пауза: грамматика на поддержке" };
+      continue;
+    }
+    if (iso === "2027-05-10" && activeStep % 2 === 1) {
+      activeStep++;
+    }
+
+    if (activeStep % 2 === 0) {
+      if (queueIdx < combinedQueue.length) {
+        const item = combinedQueue[queueIdx++];
+        map[iso] = { isUnit: true, book: item.book, text: item.text };
+      } else {
+        map[iso] = { isBuffer: true, text: "Резервный буфер грамматики: повторение сложных юнитов Murphy/Hewings + разбор по Error Log" };
+      }
+    } else {
+      map[iso] = {
+        isErrorLog: true,
+        text: ERROR_LOG_GRAMMAR_BY_DAY[dayKey] || ""
+      };
+    }
+    activeStep++;
+  }
+  return map;
+}
+
+const GRAMMAR_SCHEDULE_MAP = buildGrammarScheduleMap();
+
 const KOREAN_ROADMAP = [
   {
     badge: "Месяцы 1–3",
@@ -1177,7 +1300,7 @@ const KOREAN_STAGES_META = [
   { id: 1, label: "Этап 1: Старт (27–29.12.2026)", desc: "По 30 мин/день: хангыль, патчим и первые 15 слов из дорам" },
   { id: 2, label: "Этап 2: Новогодний отдых (30.12 – 02.01)", desc: "Полная пауза без учебников и карточек" },
   { id: 3, label: "Этап 3: Интенсив (03–09.01.2027)", desc: "По 1–1,5 ч/день: 30–40 мин теория + 20–25 мин слова + 20–25 мин сцена" },
-  { id: 4, label: "Этап 4: Ритм 2 ч/нед (с 10.01.2027)", desc: "Ср, Чт, Сб, Вс по 30 мин (KR → EN/RU) • AP пауза: 14.04–10.05" }
+  { id: 4, label: "Этап 4: Ритм 2 ч/нед (с 10.01.2027)", desc: "Ср, Чт, Сб, Вс по 30 мин (KR → EN/RU) • Паузы: AP 14.04–10.05 и IELTS 22.05–10.06" }
 ];
 
 const KDRAMA_TASK_PRESETS = [
@@ -1286,7 +1409,7 @@ function buildKoreanPlan() {
       continue;
     }
 
-    // Этап 4 (с 10.01.2027): перерыв перед AP Calculus BC (14.04–10.05) + ритм 2 ч/нед (Ср, Чт, Сб, Вс)
+    // Этап 4 (с 10.01.2027): перерыв перед AP Calculus BC (14.04–10.05) + автопауза на финальный спринт IELTS (22.05–10.06)
     if (iso >= "2027-04-14" && iso <= "2027-05-10") {
       plan[iso] = {
         date: iso,
@@ -1311,6 +1434,42 @@ function buildKoreanPlan() {
                 id: `kr_${iso}`,
                 tag: "Korean",
                 text: "Перерыв перед AP Calculus BC: корейский на паузе, задача отмечена автоматически",
+                tier: "100",
+                tab: "korean",
+                autoCompleted: true
+              }
+            ]
+          }
+        ]
+      };
+      continue;
+    }
+
+    if (iso >= "2027-05-22" && iso <= "2027-06-10") {
+      plan[iso] = {
+        date: iso,
+        dayKey,
+        dayName,
+        stage: 4,
+        weekIndex,
+        isApBreak: false,
+        isIeltsSprintBreak: true,
+        autoCompleted: true,
+        isWeekend: dayKey === "Sat" || dayKey === "Sun",
+        isRestDay: true,
+        milestone: "⏸️ PAUSED • Финальный спринт IELTS (автогалочка)",
+        slots: [
+          {
+            id: "slot_korean",
+            num: 1,
+            title: "KOREAN • PAUSED (Финальный спринт IELTS)",
+            time: "PAUSED",
+            duration: "PAUSED",
+            tasks: [
+              {
+                id: `kr_${iso}`,
+                tag: "Korean",
+                text: "PAUSED на финальный спринт IELTS (22.05–10.06): корейский на автопаузе, задача отмечена автоматически",
                 tier: "100",
                 tab: "korean",
                 autoCompleted: true
@@ -1387,10 +1546,31 @@ function buildIeltsDayConfig(ctx) {
   } = ctx;
 
   const wt2Active = (iso >= "2027-01-10" && iso <= "2027-06-10");
-  const speakingActive = (iso >= "2027-03-21" && iso <= "2027-06-10");
+  const speakingActive = (iso >= "2027-02-15" && iso <= "2027-06-10");
+  const isEarlySoftSpeaking = (iso >= "2027-02-15" && iso <= "2027-03-20");
   const isFinalLight = (iso === "2027-06-08" || iso === "2027-06-09");
   const isIeltsExamDay = (iso === "2027-06-10");
   const isPostExamReserve = (iso >= "2027-06-11");
+
+  const aiCalibrationDates = new Set([
+    "2027-03-07",
+    "2027-03-21",
+    "2027-04-04",
+    "2027-04-18",
+    "2027-05-16",
+    "2027-05-30"
+  ]);
+  const tutorCalibrationDates = new Set([
+    "2027-04-03",
+    "2027-04-11",
+    "2027-04-24",
+    "2027-05-15",
+    "2027-05-21"
+  ]);
+  const hygieneRule = " (Правило: WT1 и WT2 печатать в простом редакторе с полностью выключенной автопроверкой орфографии и автодополнением; Listening — в наушниках, без пауз и перемотки)";
+  const listenSpeedLabel = (iso >= "2027-05-01")
+    ? "1.0x (обычная скорость)"
+    : (iso >= "2027-04-01" ? "1.0x на полных пробниках" : "1.15x–1.2x");
 
   const effectiveVocabText = phase.apPriority
     ? "IELTS MIN (15 мин): утренний повтор AWL и парафразов из Error Log"
@@ -1459,7 +1639,7 @@ function buildIeltsDayConfig(ctx) {
           duration: "60 мин",
           tasks: [
             { id: `ielts_res_${iso}`, tag: "Reading", text: "Резервный день экзаменационного окна: лёгкий просмотр Error Log и подкаст C1 без тестов", tier: "min", isMinCore: true },
-            { id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" }
+            ...(grammarTaskText ? [{ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" }] : [])
           ]
         }
       ]
@@ -1482,7 +1662,9 @@ function buildIeltsDayConfig(ctx) {
     });
   }
   b1Tasks.push({ id: `ss_voc_${iso}`, tag: "Vocabulary", text: effectiveVocabText, tier: "min", isMinCore: true });
-  b1Tasks.push({ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" });
+  if (!phase.apPriority && grammarTaskText && dayKey !== "Fri") {
+    b1Tasks.push({ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" });
+  }
 
   const b2Tasks = [];
   const b2Tier = apTaskObj ? "100" : "min";
@@ -1491,7 +1673,7 @@ function buildIeltsDayConfig(ctx) {
     b2Tasks.push({
       id: `ielts_min_${iso}`,
       tag: "Listening",
-      text: "IELTS MIN (20 мин): короткая секция Listening (1.2x) или 1 Passage 3 + 5-мин план WT2",
+      text: `IELTS MIN (20 мин): короткая секция Listening (${listenSpeedLabel}) или 1 Passage 3 + 5-мин план WT2`,
       tier: "min",
       isMinCore: true
     });
@@ -1517,7 +1699,7 @@ function buildIeltsDayConfig(ctx) {
       id: `ielts_rl_${iso}`,
       tag: "Full Test",
       text: (dayCursor % 2 === 0)
-        ? "Listening (1.15x Part 3–4 + 3-Step Audio Autopsy + Micro-Dictation 10 мин) + Reading (тайминг 15–18–22, Evidence-Only)"
+        ? "Listening (1.15x–1.2x Part 3–4 + 3-Step Audio Autopsy + Micro-Dictation 10 мин) + Reading (тайминг 15–18–22, Evidence-Only)"
         : `Full Reading (15–18–22 + таблица парафразов) + WT1 (${wt1Focus}: Maps/Process/Charts) + Rewrite Loop`,
       tier: b2Tier,
       isMinCore: b2MinCore
@@ -1533,16 +1715,16 @@ function buildIeltsDayConfig(ctx) {
     b2Tasks.push({
       id: `ielts_rl_${iso}`,
       tag: "Full Test",
-      text: "Reading (15–18–22, Evidence-Only) + Listening (1.15x Part 3–4 + 3-Step Audio Autopsy)",
+      text: "Reading (15–18–22, Evidence-Only) + Listening (1.15x–1.2x Part 3–4 + 3-Step Audio Autopsy)",
       tier: b2Tier,
       isMinCore: b2MinCore
     });
-  } else if (iso <= "2027-02-15") {
+  } else if (iso < "2027-02-15") {
     b2Tasks.push({
       id: `ielts_mock_${iso}`,
       tag: "Full Test",
       text: (dayKey === "Sat")
-        ? "Full Listening (1.15x + 3-Step Audio Autopsy) + таблица парафразов Passage 3 (Evidence-Only)"
+        ? "Full Listening (1.15x–1.2x + 3-Step Audio Autopsy) + таблица парафразов Passage 3 (Evidence-Only)"
         : `Full Reading (15–18–22, Evidence-Only) + 1 полное WT2 (${wt2Focus}) + Error Log`,
       tier: b2Tier,
       isMinCore: b2MinCore
@@ -1552,7 +1734,7 @@ function buildIeltsDayConfig(ctx) {
       id: `ielts_mock_${iso}`,
       tag: "Full Test",
       text: (dayKey === "Sat")
-        ? `Full Listening (1.2x, цель 0 ошибок Part 1/4 + 3-Step Autopsy) + WT1 (${wt1Focus}) + Rewrite Loop`
+        ? `Full Listening (1.15x–1.2x, цель 0 ошибок Part 1/4 + 3-Step Autopsy) + WT1 (${wt1Focus}) + Rewrite Loop`
         : `Full Reading (15–18–22, Evidence-Only) + таймерное WT2 40 мин (${wt2Focus}, 270–300 слов) + Rewrite Loop`,
       tier: b2Tier,
       isMinCore: b2MinCore
@@ -1562,7 +1744,7 @@ function buildIeltsDayConfig(ctx) {
       id: `ielts_mock_${iso}`,
       tag: "Full Test",
       text: (dayKey === "Sat")
-        ? "Listening Mock (1.2x + 3-Step Audio Autopsy, 0 ошибок Part 1/4)"
+        ? "Listening Mock (1.15x–1.2x + 3-Step Audio Autopsy, 0 ошибок Part 1/4)"
         : `Reading (15–18–22, Evidence-Only) + таймерное WT2 40 мин (${wt2Focus}) + Rewrite Loop`,
       tier: b2Tier,
       isMinCore: b2MinCore
@@ -1572,11 +1754,11 @@ function buildIeltsDayConfig(ctx) {
       b2Tasks.push({
         id: `ielts_sp_start_${iso}`,
         tag: "Speaking",
-        text: "Старт Speaking: настройка диктофона, схема AREA для Part 1 + первые 2 из 12 Master Stories (Part 2)",
+        text: "Старт основной нагрузки Speaking: настройка диктофона, схема AREA для Part 1 + первые 2 из 12 Master Stories (Part 2)",
         tier: "min",
         isMinCore: true
       });
-    } else if (speakingActive) {
+    } else if (iso > "2027-03-21") {
       b2Tasks.push({
         id: `ielts_sp_${iso}`,
         tag: "Speaking",
@@ -1587,12 +1769,13 @@ function buildIeltsDayConfig(ctx) {
         isMinCore: true
       });
     }
+    const aprilMockPrefix = (iso >= "2027-04-01") ? hygieneRule : "";
     b2Tasks.push({
       id: `ielts_mock_${iso}`,
       tag: "Full Test",
       text: (dayKey === "Sat")
-        ? `Еженедельный Mock L + R (1.25x, цель 8.0–8.5+ + 3-Step Audio Autopsy) + WT1 (${wt1Focus})`
-        : `Full Reading (15–18–22, Evidence-Only) + таймерное WT2 40 мин (${wt2Focus}) + Rewrite Loop`,
+        ? `Еженедельный Mock L + R (${listenSpeedLabel}, цель 8.0–8.5+ + 3-Step Audio Autopsy) + WT1 (${wt1Focus})${aprilMockPrefix}`
+        : `Full Reading (15–18–22, Evidence-Only) + таймерное WT2 40 мин (${wt2Focus}) + Rewrite Loop${aprilMockPrefix}`,
       tier: b2Tier,
       isMinCore: b2MinCore
     });
@@ -1600,7 +1783,7 @@ function buildIeltsDayConfig(ctx) {
     b2Tasks.push({
       id: `ielts_mock_${iso}`,
       tag: "Full Test",
-      text: "Полная симуляция Listening + Reading (цель 37–39/40 = 8.5–9.0, 1.2x + Evidence-Only)",
+      text: `Полная симуляция Listening + Reading (цель 37–39/40 = 8.5–9.0, 1.0x (обычная скорость) + Evidence-Only)${hygieneRule}`,
       tier: "min",
       isMinCore: true
     });
@@ -1616,8 +1799,8 @@ function buildIeltsDayConfig(ctx) {
       id: `ielts_sim_${iso}`,
       tag: "Full Test",
       text: (dayKey === "Sat")
-        ? "Полная непрерывная симуляция L + R + W (2 ч 40 мин, строгий тайминг)"
-        : "3-Step Audio Autopsy + Evidence-Only Reading + Rewrite Loop слабого абзаца Writing",
+        ? `Полная непрерывная симуляция L + R + W (2 ч 40 мин, строгий тайминг, Listening 1.0x (обычная скорость))${hygieneRule}`
+        : "3-Step Audio Autopsy (1.0x (обычная скорость)) + Evidence-Only Reading + Rewrite Loop слабого абзаца Writing",
       tier: "min",
       isMinCore: true
     });
@@ -1638,15 +1821,33 @@ function buildIeltsDayConfig(ctx) {
         ? "Разбор Error Log (парафразы R + скрипты L + Rewrite Loop) + закрытие буфера долгов"
         : "Error Log: 3-Step Audio Autopsy / парафраз-таблица Evidence-Only",
       tier: "100"
-    },
+    }
+  ];
+  if (aiCalibrationDates.has(iso)) {
+    b3Tasks.push({
+      id: `ielts_calib_ai_${iso}`,
+      tag: "IELTS Writing",
+      text: "Калибровка W/S (ИИ): проверка эссе и транскрипта Speaking по официальным дескрипторам TR/CC/LR/GRA",
+      tier: "100"
+    });
+  }
+  if (tutorCalibrationDates.has(iso)) {
+    b3Tasks.push({
+      id: `ielts_calib_tutor_${iso}`,
+      tag: "IELTS Writing",
+      text: "Разовая проверка W/S у преподавателя или экзаменатора (калибровка 6.5–7.0 vs 6.0)",
+      tier: "100"
+    });
+  }
+  b3Tasks.push(
     phase.apPriority
       ? { id: `ap_200_${iso}`, tag: "AP Calc", text: "Доп. FRQ-сет (200% рывок)", tier: "200", mode: "200" }
-      : (speakingActive
+      : (speakingActive && !isEarlySoftSpeaking
           ? { id: `ielts_sp200_${iso}`, tag: "Speaking", text: "Доп. Speaking Part 2–3 (PEEC) + аудит парафразов (200%)", tier: "200", mode: "200" }
-          : { id: `ielts_rl200_${iso}`, tag: "Listening", text: "Доп. Micro-Dictation (15 мин) + глубокая таблица парафразов Passage 3 (200%)", tier: "200", mode: "200" })
-  ];
+          : { id: `ielts_rl200_${iso}`, tag: "Listening", text: `Доп. Micro-Dictation (15 мин, ${listenSpeedLabel}) + глубокая таблица парафразов Passage 3 (200%)`, tier: "200", mode: "200" })
+  );
   if (phase.apPriority) {
-    b3Tasks.push({ id: `ielts_200_${iso}`, tag: "Reading", text: "Бонус 200% (IELTS): 1 Passage 3 (Evidence-Only) + Micro-Dictation 10 мин", tier: "200", mode: "200" });
+    b3Tasks.push({ id: `ielts_200_${iso}`, tag: "Reading", text: "Бонус 200% (IELTS): 1 Passage 3 (Evidence-Only) + Micro-Dictation 10 мин (1.0x (обычная скорость))", tier: "200", mode: "200" });
   }
 
   // Пятница
@@ -1657,24 +1858,58 @@ function buildIeltsDayConfig(ctx) {
     friEveningTasks.unshift({
       id: `ielts_sim_${iso}`,
       tag: "Full Test",
-      text: "Полная непрерывная симуляция IELTS L + R + W (2 ч 40 мин, строгий тайминг)",
+      text: `Полная непрерывная симуляция IELTS L + R + W (2 ч 40 мин, строгий тайминг, Listening 1.0x (обычная скорость))${hygieneRule}`,
       tier: "min",
       isMinCore: true
     });
   }
   if (speakingActive) {
+    if (isEarlySoftSpeaking) {
+      friEveningTasks.push({
+        id: `ielts_sp_${iso}`,
+        tag: "Speaking",
+        text: "Speaking (10 мин, мягкий старт): Part 1 по схеме AREA + 1–2 истории в неделю из 12 Master Stories",
+        tier: "100"
+      });
+    } else {
+      friEveningTasks.push({
+        id: `ielts_sp_${iso}`,
+        tag: "Speaking",
+        text: phase.apPriority
+          ? "Speaking MIN (5 мин вслух): 1 вопрос Part 1 (AREA) / shadowing"
+          : (iso >= "2027-05-22"
+              ? "Ежедневный Speaking Mock 14 мин (диктофон + аудит пауз и лексики)"
+              : "Speaking (10 мин, диктофон): прогон 1 из 12 Master Stories"),
+        tier: (phase.apPriority || iso >= "2027-05-22") ? "min" : "100",
+        isMinCore: (phase.apPriority || iso >= "2027-05-22")
+      });
+    }
+  }
+  if (tutorCalibrationDates.has(iso)) {
     friEveningTasks.push({
-      id: `ielts_sp_${iso}`,
-      tag: "Speaking",
-      text: phase.apPriority
-        ? "Speaking MIN (5 мин вслух): 1 вопрос Part 1 (AREA) / shadowing"
-        : (iso >= "2027-05-22"
-            ? "Ежедневный Speaking Mock 14 мин (диктофон + аудит пауз и лексики)"
-            : "Speaking (10 мин, диктофон): прогон 1 из 12 Master Stories"),
-      tier: (phase.apPriority || iso >= "2027-05-22") ? "min" : "100",
-      isMinCore: (phase.apPriority || iso >= "2027-05-22")
+      id: `ielts_calib_tutor_${iso}`,
+      tag: "IELTS Writing",
+      text: "Разовая проверка W/S у преподавателя или экзаменатора (калибровка 6.5–7.0 vs 6.0)",
+      tier: "100"
     });
   }
+
+  const friRewriteSlot = (iso >= "2027-02-16" && iso <= "2027-05-10")
+    ? {
+        id: "slot_fri_rewrite",
+        title: "Короткий слот • Rewrite Loop WT2 (16:20 – 16:35 | 15 мин)",
+        time: "16:20 – 16:35",
+        duration: "15 мин",
+        tasks: [
+          {
+            id: `ielts_wt2_rewrite_${iso}`,
+            tag: "IELTS Writing",
+            text: "Rewrite Loop WT2 (15 мин): переписать 1 слабый абзац WT2 по критериям TR/CC/LR/GRA",
+            tier: "100"
+          }
+        ]
+      }
+    : null;
 
   // Будни: Пн–Чт
   let afternoonTitle = "";
@@ -1723,8 +1958,11 @@ function buildIeltsDayConfig(ctx) {
       afternoonTask = { id: `ielts_rw_${iso}`, tag: "IELTS Writing", text: "Rewrite Loop (WT1): переписать слабый абзац + Evidence-Only Reading Drill (Passage 3)", tier: "100" };
     } else if (iso < "2027-02-16") {
       afternoonTask = { id: `ielts_rw_${iso}`, tag: "IELTS Writing", text: "Самоаудит вчерашнего WT2 по TR/CC/LR/GRA + Rewrite Loop (переписать слабый абзац)", tier: "100" };
-    } else if (iso < "2027-05-11") {
-      afternoonTask = { id: `ielts_rw_${iso}`, tag: "IELTS Writing", text: `WT1 (${wt1Focus}, 20 мин) + Rewrite Loop (переписать слабый абзац WT2)`, tier: "100" };
+    } else if (iso <= "2027-05-10") {
+      afternoonTitle = "После обеда • WT1 (15:00 – 15:40 | 40 мин)";
+      afternoonTime = "15:00 – 15:40";
+      afternoonDuration = "40 мин";
+      afternoonTask = { id: `ielts_rw_${iso}`, tag: "IELTS Writing", text: `WT1 (${wt1Focus}, 20 мин) + разбор цифр/Overview`, tier: "100" };
     } else {
       afternoonTask = { id: `ielts_rw_${iso}`, tag: "IELTS Writing", text: "Rewrite Loop (переписать слабый абзац WT1/WT2) + Evidence-Only Passage 3 из Error Log", tier: "100" };
     }
@@ -1737,7 +1975,7 @@ function buildIeltsDayConfig(ctx) {
     mainTasks.push({ id: `ap_drill_${iso}`, tag: "AP Calc", text: "Тайминг Past Papers FRQ/MCQ (фокус 71 УЧИТЬ)", tier: "100" });
     mainTasks.push({ id: `ap_bonus_${iso}`, tag: "AP Calc", text: "Доп. FRQ-набор (200%)", tier: "200", mode: "200" });
   } else {
-    if (dayKey !== "Wed") {
+    if (dayKey !== "Wed" && grammarTaskText) {
       mainTasks.push({ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" });
     }
     let mainObj;
@@ -1747,49 +1985,59 @@ function buildIeltsDayConfig(ctx) {
       mainObj = { id: `ielts_main_${iso}`, tag: "Reading", text: "Разгрузочный просмотр Error Log и 12 Master Stories без тяжёлых тестов", tier: "min", isMinCore: true };
     } else if (iso >= "2027-05-22") {
       mainObj = (dayKey === "Mon" || dayKey === "Wed")
-        ? { id: `ielts_main_${iso}`, tag: "Full Test", text: "Полная непрерывная симуляция L + R + W (2 ч 40 мин, строгий тайминг)", tier: "min", isMinCore: true }
-        : { id: `ielts_main_${iso}`, tag: "Reading", text: "3-Step Audio Autopsy + Evidence-Only Reading + Rewrite Loop слабого абзаца + Error Log", tier: "min", isMinCore: true };
+        ? { id: `ielts_main_${iso}`, tag: "Full Test", text: `Полная непрерывная симуляция L + R + W (2 ч 40 мин, строгий тайминг, Listening 1.0x (обычная скорость))${hygieneRule}`, tier: "min", isMinCore: true }
+        : { id: `ielts_main_${iso}`, tag: "Reading", text: "3-Step Audio Autopsy (1.0x (обычная скорость)) + Evidence-Only Reading + Rewrite Loop слабого абзаца + Error Log", tier: "min", isMinCore: true };
     } else if (iso >= "2027-05-11") {
       mainObj = (dayKey === "Mon" || dayKey === "Wed")
-        ? { id: `ielts_main_${iso}`, tag: "Full Test", text: "Полная симуляция Listening + Reading (цель 37–39/40 = 8.5–9.0, 1.2x + Evidence-Only)", tier: "min", isMinCore: true }
+        ? { id: `ielts_main_${iso}`, tag: "Full Test", text: `Полная симуляция Listening + Reading (цель 37–39/40 = 8.5–9.0, 1.0x (обычная скорость) + Evidence-Only)${hygieneRule}`, tier: "min", isMinCore: true }
         : { id: `ielts_main_${iso}`, tag: "IELTS Writing", text: `Полная связка Writing WT1 + WT2 (60 мин) + Rewrite Loop по TR/CC/LR/GRA`, tier: "min", isMinCore: true };
     } else if (iso >= "2027-03-21") {
       mainObj = (dayKey === "Mon" || dayKey === "Wed")
         ? { id: `ielts_main_${iso}`, tag: "Reading", text: "Reading Passage 3 (тайминг 15–18–22, Evidence-Only, 8.5+) + парафраз-таблица", tier: mainTier, isMinCore: mainMin }
-        : { id: `ielts_main_${iso}`, tag: "Listening", text: "Listening Part 3–4 (1.25x + 3-Step Audio Autopsy) + Micro-Dictation 30–45с", tier: mainTier, isMinCore: mainMin };
+        : { id: `ielts_main_${iso}`, tag: "Listening", text: `Listening Part 3–4 (${listenSpeedLabel} + 3-Step Audio Autopsy) + Micro-Dictation 30–45с`, tier: mainTier, isMinCore: mainMin };
     } else {
       mainObj = (dayKey === "Mon" || dayKey === "Wed")
         ? { id: `ielts_main_${iso}`, tag: "Reading", text: "Точечный Reading Drill (T/F/NG, Y/N/NG, Matching Headings) + парафразы Passage 3 (15–18–22, Evidence-Only)", tier: mainTier, isMinCore: mainMin }
-        : { id: `ielts_main_${iso}`, tag: "Listening", text: "Listening Part 3–4 на 1.2x + 3-Step Audio Autopsy + орфография Part 1/4", tier: mainTier, isMinCore: mainMin };
+        : { id: `ielts_main_${iso}`, tag: "Listening", text: `Listening Part 3–4 на ${listenSpeedLabel} + 3-Step Audio Autopsy + орфография Part 1/4`, tier: mainTier, isMinCore: mainMin };
     }
     mainTasks.push(mainObj);
 
-    // Speaking в будни только с 21.03 по 10.06
+    // Speaking: мягкий старт с 15.02 (Mon/Wed/Fri), полная нагрузка с 21.03 по 10.06
     if (speakingActive && !isFinalLight) {
-      const needSpeaking =
-        (iso <= "2027-04-10" && (dayKey === "Mon" || dayKey === "Wed" || dayKey === "Thu")) ||
-        (iso >= "2027-04-11" && iso <= "2027-04-25") ||
-        (iso >= "2027-05-11" && iso <= "2027-05-21" && (dayKey === "Mon" || dayKey === "Wed" || dayKey === "Thu")) ||
-        (iso >= "2027-05-22");
-      if (needSpeaking) {
-        let spText = "Speaking 15 мин (диктофон): Part 1 (AREA) + 12 Master Stories + правка пауз и времён";
-        let spTier = "100";
-        if (iso >= "2027-04-11" && iso <= "2027-04-25") {
-          spText = "Speaking 20 мин (диктофон): полные 2-мин ответы Part 2 + Part 3 (PEEC)";
-        } else if (iso >= "2027-05-11" && iso <= "2027-05-21") {
-          spText = "Speaking Mock 14 мин (Part 1+2+3, диктофон + аудит пауз и времён)";
-          spTier = "min";
-        } else if (iso >= "2027-05-22") {
-          spText = "Ежедневный Speaking Mock 14 мин по актуальным топикам (диктофон + правки)";
-          spTier = "min";
-        }
+      if (isEarlySoftSpeaking && (dayKey === "Mon" || dayKey === "Wed")) {
         mainTasks.push({
           id: `ielts_sp_${iso}`,
           tag: "Speaking",
-          text: spText,
-          tier: spTier,
-          isMinCore: spTier === "min"
+          text: "Speaking (10 мин, мягкий старт): Part 1 по схеме AREA + 1–2 истории в неделю из 12 Master Stories",
+          tier: "100",
+          isMinCore: false
         });
+      } else if (!isEarlySoftSpeaking) {
+        const needSpeaking =
+          (iso <= "2027-04-10" && (dayKey === "Mon" || dayKey === "Wed" || dayKey === "Thu")) ||
+          (iso >= "2027-04-11" && iso <= "2027-04-25") ||
+          (iso >= "2027-05-11" && iso <= "2027-05-21" && (dayKey === "Mon" || dayKey === "Wed" || dayKey === "Thu")) ||
+          (iso >= "2027-05-22");
+        if (needSpeaking) {
+          let spText = "Speaking 15 мин (диктофон): Part 1 (AREA) + 12 Master Stories + правка пауз и времён";
+          let spTier = "100";
+          if (iso >= "2027-04-11" && iso <= "2027-04-25") {
+            spText = "Speaking 20 мин (диктофон): полные 2-мин ответы Part 2 + Part 3 (PEEC)";
+          } else if (iso >= "2027-05-11" && iso <= "2027-05-21") {
+            spText = "Speaking Mock 14 мин (Part 1+2+3, диктофон + аудит пауз и времён)";
+            spTier = "min";
+          } else if (iso >= "2027-05-22") {
+            spText = "Ежедневный Speaking Mock 14 мин по актуальным топикам (диктофон + правки)";
+            spTier = "min";
+          }
+          mainTasks.push({
+            id: `ielts_sp_${iso}`,
+            tag: "Speaking",
+            text: spText,
+            tier: spTier,
+            isMinCore: spTier === "min"
+          });
+        }
       }
     }
 
@@ -1797,9 +2045,9 @@ function buildIeltsDayConfig(ctx) {
     mainTasks.push({
       id: `ss_bonus_${iso}`,
       tag: "Full Test",
-      text: speakingActive
-        ? "Доп. секция Reading/Listening (1.25x) или Speaking Mock (200%)"
-        : "Доп. секция Listening (1.2x) / Reading Passage 3 парафразы (200%)",
+      text: (speakingActive && !isEarlySoftSpeaking)
+        ? `Доп. секция Reading/Listening (${listenSpeedLabel}) или Speaking Mock (200%)`
+        : `Доп. секция Listening (${listenSpeedLabel}) / Reading Passage 3 парафразы (200%)`,
       tier: "200",
       mode: "200"
     });
@@ -1812,18 +2060,18 @@ function buildIeltsDayConfig(ctx) {
     if (speakingActive) {
       slot3Tasks.push({ id: `ielts_sp200_${iso}`, tag: "Speaking", text: "Speaking Part 2–3 (PEEC) / Error Log (15 мин)", tier: "200", mode: "200" });
     } else {
-      slot3Tasks.push({ id: `ielts_rl200_${iso}`, tag: "Listening", text: "Доп. Micro-Dictation 30–45с + Error Log парафразы (15 мин)", tier: "200", mode: "200" });
+      slot3Tasks.push({ id: `ielts_rl200_${iso}`, tag: "Listening", text: `Доп. Micro-Dictation 30–45с (${listenSpeedLabel}) + Error Log парафразы (15 мин)`, tier: "200", mode: "200" });
     }
   } else if (phase.apPriority) {
     if (dayKey === "Mon" || dayKey === "Wed") {
-      slot3Tasks.push({ id: `ielts_eve_${iso}`, tag: "Listening", text: "AP Error Log + IELTS MIN: 1 короткая секция Listening (1.2x) или 1 Passage 3", tier: "min", isMinCore: true });
+      slot3Tasks.push({ id: `ielts_eve_${iso}`, tag: "Listening", text: `AP Error Log + IELTS MIN: 1 короткая секция Listening (${listenSpeedLabel}) или 1 Passage 3`, tier: "min", isMinCore: true });
     } else {
       slot3Tasks.push({ id: `ap_err_${iso}`, tag: "AP Calc", text: "AP Error Log (разбор ошибок Past Papers)", tier: "min", isMinCore: true });
     }
     if (speakingActive) {
       slot3Tasks.push({ id: `ielts_sp_${iso}`, tag: "Speaking", text: "Speaking MIN (5 мин вслух): 1 вопрос Part 1 (AREA) / shadowing", tier: "min", isMinCore: true });
     }
-    slot3Tasks.push({ id: `ielts_200_${iso}`, tag: "Reading", text: "Бонус 200% (IELTS): 1 Passage 3 (Evidence-Only) + Micro-Dictation 10 мин", tier: "200", mode: "200" });
+    slot3Tasks.push({ id: `ielts_200_${iso}`, tag: "Reading", text: `Бонус 200% (IELTS): 1 Passage 3 (Evidence-Only) + Micro-Dictation 10 мин (${listenSpeedLabel})`, tier: "200", mode: "200" });
   } else if (isFinalLight) {
     slot3Tasks.push({ id: `ielts_eve_${iso}`, tag: "Error Analysis", text: "Спокойный просмотр Error Log и 12 Master Stories без перегруза", tier: "100" });
   } else {
@@ -1831,8 +2079,8 @@ function buildIeltsDayConfig(ctx) {
       id: `ielts_eve_${iso}`,
       tag: "Listening",
       text: (dayKey === "Mon" || dayKey === "Wed")
-        ? "Micro-Dictation (30–45 сек, точное восстановление) + орфография Part 1/4 + Error Log"
-        : "3-Step Audio Autopsy (тест → переслушать без скрипта → скрипт и дистракторы) + Error Log",
+        ? `Micro-Dictation (${listenSpeedLabel}, 30–45 сек) + орфография Part 1/4 + Error Log`
+        : `3-Step Audio Autopsy (${listenSpeedLabel}: тест → без скрипта → скрипт и дистракторы) + Error Log`,
       tier: "100"
     });
   }
@@ -1844,6 +2092,7 @@ function buildIeltsDayConfig(ctx) {
     b2Tasks,
     b3Tasks,
     friEveningTasks,
+    friRewriteSlot,
     afternoonTitle,
     afternoonTime,
     afternoonDuration,
@@ -1946,11 +2195,21 @@ function buildMasterPlan() {
       ? `IELTS Academic Vocabulary (Oxford 3000/5000 & AWL) — утреннее чтение`
       : `Контекстный вокабуляр из IELTS Reading & Listening + AWL (утреннее чтение)`;
 
-    const grammarTaskText = (iso <= "2027-01-06")
-      ? `English Grammar in Use (R. Murphy) Unit ${murphyUnits[Math.min(2, dayCursor)]}`
-      : (iso <= "2027-01-10")
-        ? `R. Murphy: финальный обзор Units 1–55 (закрытие базы)`
-        : `Advanced Grammar in Use (M. Hewings) — Unit ${Math.min(100, 1 + Math.floor((dayCursor - 7) / 2))}`;
+    let grammarTaskText = "";
+    if (iso <= "2027-01-06") {
+      grammarTaskText = `English Grammar in Use (R. Murphy) Unit ${murphyUnits[Math.min(2, dayCursor)]}`;
+    } else if (iso <= "2027-01-10") {
+      grammarTaskText = `R. Murphy: финальный обзор Units 1–55 (закрытие базы)`;
+    } else if (iso <= "2027-05-21") {
+      const gramEntry = GRAMMAR_SCHEDULE_MAP[iso];
+      if (gramEntry && !(dayKey === "Fri" && !gramEntry.isUnit && !gramEntry.isBuffer)) {
+        grammarTaskText = gramEntry.text;
+      }
+    } else if (iso <= "2027-06-09") {
+      grammarTaskText = (dayKey !== "Fri") ? (ERROR_LOG_GRAMMAR_BY_DAY[dayKey] || "") : "";
+    } else {
+      grammarTaskText = (dayKey !== "Fri") ? (ERROR_LOG_GRAMMAR_BY_DAY[dayKey] || "") : "";
+    }
 
     const wt1Focus = wt1Topics[weekIndex % wt1Topics.length];
     const wt2Focus = wt2Topics[weekIndex % wt2Topics.length];
@@ -1994,7 +2253,10 @@ function buildMasterPlan() {
         title: "Утро • Настройка + AWL (20 мин)",
         time: "07:30 – 07:50",
         duration: "20 мин",
-        tasks: [{ id: `ss_voc_${iso}`, tag: "Vocabulary", text: ieltsDay.effectiveVocabText, tier: "min", isMinCore: true }]
+        tasks: [
+          { id: `ss_voc_${iso}`, tag: "Vocabulary", text: ieltsDay.effectiveVocabText, tier: "min", isMinCore: true },
+          ...(grammarTaskText ? [{ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" }] : [])
+        ]
       });
       ssSlots.push({
         id: "slot2",
@@ -2057,7 +2319,7 @@ function buildMasterPlan() {
         tasks: addJumpAndReportTasks()
       });
     } else if (dayKey === "Fri") {
-      // Пятница: до обеда 30 мин, уроки до 16:20, вечер 1-2 ч отчёт за неделю + отдых
+      // Пятница: до обеда 30 мин, уроки до 16:20, короткий слот Rewrite Loop WT2 (16.02–10.05), вечер отчёт недели + отдых
       ssSlots.push({
         id: "slot1",
         num: 1,
@@ -2066,11 +2328,17 @@ function buildMasterPlan() {
         duration: "30 мин",
         tasks: [{ id: `ss_voc_${iso}`, tag: "Vocabulary", text: ieltsDay.effectiveVocabText, tier: "min", isMinCore: true }]
       });
+      if (ieltsDay.friRewriteSlot) {
+        ssSlots.push({
+          ...ieltsDay.friRewriteSlot,
+          num: 2
+        });
+      }
       ssSlots.push({
         id: "slot_evening",
-        num: 2,
-        title: "Вечер • Отчёт недели, Error Log и отдых (16:30 – 18:30)",
-        time: "16:30 – 18:30",
+        num: ieltsDay.friRewriteSlot ? 3 : 2,
+        title: "Вечер • Отчёт недели, Error Log и отдых (16:35 – 18:35)",
+        time: "16:35 – 18:35",
         duration: "2 ч",
         tasks: [
           ...ieltsDay.friEveningTasks,
@@ -5504,11 +5772,14 @@ class DiaryApp {
       }
       return TEXTBOOKS.legacyVocab;
     }
-    if (t === 'grammar' || str.includes('grammar in use') || str.includes('hewings')) {
-      if (str.includes('hewings') || str.includes('advanced grammar') || dateStr >= '2027-01-11') {
+    if (t === 'grammar' || str.includes('grammar in use') || str.includes('hewings') || str.includes('murphy')) {
+      if (str.includes('murphy')) {
+        return TEXTBOOKS.murphyGrammar;
+      }
+      if (str.includes('hewings') || str.includes('advanced grammar')) {
         return TEXTBOOKS.advancedGrammar;
       }
-      return TEXTBOOKS.murphyGrammar;
+      return dateStr >= '2027-03-04' ? TEXTBOOKS.advancedGrammar : TEXTBOOKS.murphyGrammar;
     }
     return null;
   }
@@ -5953,7 +6224,7 @@ class DiaryApp {
       },
       '2027-04': {
         'self-study': ['AP Unit 10 + Mock #1', '12 Master Stories + PEEC', '26.04+ AP Приоритет №1', 'IELTS MIN'],
-        'ielts': ['12 Master Stories + PEEC (Part 3)', 'L/R на 1.25x + Mock', '2 WT2 + 1 WT1/нед', '26.04+ режим MIN под AP'],
+        'ielts': ['12 Master Stories + PEEC (Part 3)', 'L/R переход на 1.0x + Mock', '2 WT2 + 1 WT1/нед', '26.04+ режим MIN под AP'],
         'ap-calc': ['AP Unit 10 (Ряды)', 'Past Papers & Mock #1', '26.04+ AP Приоритет №1', 'Полировка 71 темы УЧИТЬ']
       },
       '2027-05': {
@@ -9451,7 +9722,7 @@ class DiaryApp {
         key: 'listening',
         title: 'Listening',
         target: 'Цель: 8.5–9.0 (37–40/40 • старт: 6.5)',
-        flow: '1.15x–1.25x на Part 3–4 → 3-Step Audio Autopsy (тест → переслушать без скрипта → скрипт/дистракторы) → Micro-Dictation 30–45с.',
+        flow: '1.15x–1.2x (Янв–Мар) → переход к 1.0x (Апр–Июн) → 3-Step Audio Autopsy → Micro-Dictation 30–45с.',
         chips: ['Невнимательность', 'Part 3–4 (1.2x)', 'Карты (Maps)', 'Множественный выбор', 'Micro-Dictation']
       },
       {
@@ -9530,11 +9801,50 @@ class DiaryApp {
     this.showToast('📊 Пробник IELTS сохранён');
   }
 
+  evaluateIeltsReadiness(mocks = []) {
+    const list = Array.isArray(mocks) ? mocks.filter(Boolean) : [];
+    const sorted = list
+      .map((m, idx) => ({ m, idx }))
+      .sort((a, b) => {
+        const cmp = String(a.m.date || '').localeCompare(String(b.m.date || ''));
+        return cmp !== 0 ? cmp : a.idx - b.idx;
+      })
+      .map(x => x.m);
+
+    const isSuccess = (m) => (
+      m.L !== null && m.L !== undefined &&
+      m.R !== null && m.R !== undefined &&
+      Number(m.L) >= 8.5 &&
+      Number(m.R) >= 8.5 &&
+      Number(m.overall) >= 7.5
+    );
+
+    let streak = 0;
+    for (let i = sorted.length - 1; i >= 0 && streak < 3; i--) {
+      if (isSuccess(sorted[i])) streak++;
+      else break;
+    }
+
+    const isReady = sorted.length >= 3 && streak === 3;
+    const statusText = isReady
+      ? 'Готов к экзамену (3/3 пробника в цели)'
+      : `${streak}/3 пробников до порога (L/R 8.5+ и Overall 7.5+)`;
+
+    return {
+      isReady,
+      streak,
+      total: sorted.length,
+      statusText,
+      hintText: 'Целевой сырой балл: 37–39/40 на 1.0x • Окно: 10–14.06.2027'
+    };
+  }
+
   renderIeltsMocksPanel() {
     const mount = document.getElementById('ieltsMocksPanel');
     if (!mount) return;
     const mocks = this.getIeltsMocks();
     const todayISO = this.toISODate(new Date());
+    const readiness = this.evaluateIeltsReadiness(mocks);
 
     const barsHtml = mocks.length === 0
       ? `<div class="kpi-sub">Добавьте первый пробник, чтобы видеть динамику Overall Band.</div>`
@@ -9556,6 +9866,16 @@ class DiaryApp {
         <div class="error-log-header">
           <h3 class="error-log-title">Динамика баллов по пробникам IELTS</h3>
           <span class="kpi-sub">L / R / W1 / W2 / S / Overall</span>
+        </div>
+
+        <div class="ielts-readiness-banner ${readiness.isReady ? 'is-ready' : 'is-pending'}" role="status">
+          <div class="ielts-readiness-main">
+            <span class="ielts-readiness-badge">${readiness.isReady ? '✅' : '🎯'} ${this.escapeHtml(readiness.statusText)}</span>
+            <span class="ielts-readiness-hint">${this.escapeHtml(readiness.hintText)}</span>
+          </div>
+          <div class="ielts-readiness-dots" aria-hidden="true">
+            ${[1, 2, 3].map(n => `<span class="ielts-readiness-dot ${readiness.streak >= n ? 'is-filled' : ''}"></span>`).join('')}
+          </div>
         </div>
 
         <form class="ielts-mock-form" onsubmit="event.preventDefault(); app.submitIeltsMockForm()">
@@ -10627,7 +10947,8 @@ class DiaryApp {
                 <div class="ss-day-meta-group">
                   ${day.date === todayISO ? '<span class="today-badge">Сегодня</span>' : ''}
                   ${day.isApBreak ? '<span class="kpi-mode-chip" style="background: var(--accent-green-soft); color: var(--accent-green-dark); border: 1px solid var(--accent-green-border);">AP ПАУЗА ✓</span>' : ''}
-                  ${(!day.isRestDay || day.isApBreak) ? `<span class="ss-day-progress-pill ${st.isAllDone ? 'is-complete' : ''}">${st.isAllDone ? '✓ ' : ''}${st.completed}/${st.total}</span>` : '<span class="ss-day-progress-pill">Пауза</span>'}
+                  ${day.isIeltsSprintBreak ? '<span class="kpi-mode-chip" style="background: var(--accent-amber-soft); color: var(--accent-amber); border: 1px solid var(--accent-amber);">PAUSED ✓</span>' : ''}
+                  ${(!day.isRestDay || day.isApBreak || day.isIeltsSprintBreak) ? `<span class="ss-day-progress-pill ${st.isAllDone ? 'is-complete' : ''}">${st.isAllDone ? '✓ ' : ''}${st.completed}/${st.total}</span>` : '<span class="ss-day-progress-pill">Пауза</span>'}
                 </div>
               </div>
               ${day.milestone ? `<div class="ss-milestone-banner"><span>🇰🇷</span><span>${this.escapeHtml(day.milestone)}</span></div>` : ''}
@@ -10741,9 +11062,16 @@ class DiaryApp {
     return `Серия ${epNum}`;
   }
 
+  isKDramaSprintPaused(dateISO = this.toISODate(new Date())) {
+    return Boolean(dateISO && dateISO >= '2027-05-22' && dateISO <= '2027-06-10');
+  }
+
   renderKDramaSection() {
     const container = document.getElementById('kDramaSectionBody');
     if (!container) return;
+
+    const todayISO = this.toISODate(new Date());
+    const isSprintPaused = this.isKDramaSprintPaused(todayISO);
 
     let totalEpisodes = 0;
     let totalUnlocked = 0;
@@ -10796,6 +11124,12 @@ class DiaryApp {
     ];
 
     container.innerHTML = `
+      ${isSprintPaused ? `
+        <div class="ss-day-warning-badge" style="font-size: 12.5px; font-weight: 600; color: #d97706; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+          <span>⏸️ <strong>PAUSED • Финальный спринт IELTS (22.05–10.06.2027):</strong> разблокировка новых серий на автопаузе до сдачи экзамена.</span>
+          <span class="kpi-mode-chip">PAUSED</span>
+        </div>
+      ` : ''}
       <div class="ap-filter-pills" role="group" aria-label="Фильтр K-Drama">
         ${filters.map(f => `
           <button type="button" class="ap-filter-pill ${this.kDramaFilter === f.id ? 'active' : ''}" onclick="app.setKDramaFilter('${f.id}')">

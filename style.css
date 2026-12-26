@@ -7411,6 +7411,92 @@ body {
   cursor: pointer;
 }
 
+.ielts-readiness-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.ielts-readiness-banner.is-ready {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.ielts-readiness-banner.is-pending {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+[data-theme="dark"] .ielts-readiness-banner.is-ready {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+[data-theme="dark"] .ielts-readiness-banner.is-pending {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.32);
+}
+
+.ielts-readiness-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ielts-readiness-badge {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ielts-readiness-banner.is-ready .ielts-readiness-badge {
+  color: #059669;
+}
+
+[data-theme="dark"] .ielts-readiness-banner.is-ready .ielts-readiness-badge {
+  color: #34d399;
+}
+
+.ielts-readiness-banner.is-pending .ielts-readiness-badge {
+  color: #b45309;
+}
+
+[data-theme="dark"] .ielts-readiness-banner.is-pending .ielts-readiness-badge {
+  color: #fbbf24;
+}
+
+.ielts-readiness-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.ielts-readiness-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ielts-readiness-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+}
+
+.ielts-readiness-dot.is-filled {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+}
+
 @media (max-width: 1100px) {
   .ielts-err-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
