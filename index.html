@@ -157,44 +157,9 @@
       <div class="week-switcher-container">
         <div class="week-switcher-bar">
           <button type="button" class="week-arrow-btn" id="btnPrevSchoolWeek" onclick="app.prevSchoolWeek()" title="Предыдущая неделя" aria-label="Предыдущая неделя">&lsaquo;</button>
-          <span class="week-current-pill" id="schoolWeekCurrentBadge">Неделя 1</span>
-          <div class="week-switcher" role="tablist" aria-label="Переключение недели">
-            <button type="button" class="week-tab-btn active" id="btnWeek_w1" onclick="app.setWeek('w1')" role="tab" aria-selected="true">
-              <span>1 нед</span>
-              <span class="week-date-badge" id="weekDateLabel_w1">02.11 – 06.11</span>
-            </button>
-            <button type="button" class="week-tab-btn" id="btnWeek_w2" onclick="app.setWeek('w2')" role="tab" aria-selected="false">
-              <span>2 нед</span>
-              <span class="week-date-badge" id="weekDateLabel_w2">09.11 – 13.11</span>
-            </button>
-            <button type="button" class="week-tab-btn" id="btnWeek_w3" onclick="app.setWeek('w3')" role="tab" aria-selected="false">
-              <span>3 нед</span>
-              <span class="week-date-badge" id="weekDateLabel_w3">16.11 – 20.11</span>
-            </button>
-            <button type="button" class="week-tab-btn" id="btnWeek_w4" onclick="app.setWeek('w4')" role="tab" aria-selected="false">
-              <span>4 нед</span>
-              <span class="week-date-badge" id="weekDateLabel_w4">23.11 – 27.11</span>
-            </button>
-            <button type="button" class="week-tab-btn" id="btnWeek_w5" onclick="app.setWeek('w5')" role="tab" aria-selected="false">
-              <span>5 нед</span>
-              <span class="week-date-badge" id="weekDateLabel_w5">30.11 – 04.12</span>
-            </button>
-            <button type="button" class="week-tab-btn" id="btnWeek_w6" onclick="app.setWeek('w6')" role="tab" aria-selected="false">
-              <span>6 нед</span>
-              <span class="week-date-badge" id="weekDateLabel_w6">07.12 – 11.12</span>
-            </button>
-            <button type="button" class="week-tab-btn" id="btnWeek_w7" onclick="app.setWeek('w7')" role="tab" aria-selected="false">
-              <span>7 нед</span>
-              <span class="week-date-badge" id="weekDateLabel_w7">14.12 – 18.12</span>
-            </button>
-            <button type="button" class="week-tab-btn" id="btnWeek_w8" onclick="app.setWeek('w8')" role="tab" aria-selected="false">
-              <span>8 нед</span>
-              <span class="week-date-badge" id="weekDateLabel_w8">21.12 – 25.12</span>
-            </button>
-            <button type="button" class="week-tab-btn" id="btnWeek_w9" onclick="app.setWeek('w9')" role="tab" aria-selected="false">
-              <span>9 нед</span>
-              <span class="week-date-badge" id="weekDateLabel_w9">28.12 – 01.01</span>
-            </button>
+          <span class="week-current-pill" id="schoolWeekCurrentBadge">Неделя 1 • 11.01 – 15.01</span>
+          <div class="week-switcher" id="schoolWeekSwitcher" role="tablist" aria-label="Переключение недели">
+            <!-- Генерируется динамически из SCHOOL_WEEKS -->
           </div>
           <button type="button" class="week-arrow-btn" id="btnNextSchoolWeek" onclick="app.nextSchoolWeek()" title="Следующая неделя" aria-label="Следующая неделя">&rsaquo;</button>
         </div>
@@ -461,27 +426,22 @@
           </div>
         </header>
 
-        <!-- 4 карточки-регламента работы над ошибками + Speaking мини-трекер -->
-        <section id="ieltsDiagnosticsGrid" class="ielts-diag-section" aria-label="Регламент работы над ошибками IELTS">
-          <!-- Рендерится динамически через script.js -->
-        </section>
-
-        <!-- Таблица и график динамики пробников IELTS -->
+        <!-- 2. Таблица и график динамики пробников IELTS -->
         <section id="ieltsMocksPanel" class="ielts-mocks-section" aria-label="Динамика баллов пробников IELTS">
           <!-- Рендерится динамически через script.js -->
         </section>
 
-        <!-- Отфильтрованный Error Log по IELTS -->
-        <section id="ieltsErrorLogMount" class="error-log-section" aria-label="Журнал ошибок IELTS">
+        <!-- 3. Панель 5 подслотов секций IELTS (Reading / Listening / Writing Task 1 / Writing Task 2 / Speaking) -->
+        <nav id="ieltsSubtabsNav" class="ielts-subtabs-nav" role="tablist" aria-label="Секции IELTS">
+          <!-- Рендерится динамически через script.js -->
+        </nav>
+
+        <!-- 4. Рабочая область активной секции: План/протокол/трекер + Авто-анализ + Изолированный Error Log -->
+        <section id="ieltsSectionWorkspace" class="ielts-section-workspace" aria-label="Рабочая область секции IELTS">
           <!-- Рендерится динамически через script.js -->
         </section>
 
-        <!-- Протокол топ-скореров (8.5–9.0 L/R • 7.0 W/S): WT2 5 типов, 12 Master Stories, памятка -->
-        <section id="ieltsTopProtocolMount" class="ielts-protocol-section" aria-label="Протокол топ-скореров IELTS">
-          <!-- Рендерится динамически через script.js -->
-        </section>
-
-        <!-- Дневная сетка задач IELTS (синхронизирована с Self-Study) -->
+        <!-- 5. Общий недельный/месячный план IELTS внизу (синхронизирован с Self-Study) -->
         <nav class="ss-toolbar" aria-label="Навигация по задачам IELTS">
           <div class="ss-view-switcher" role="tablist" aria-label="Режим отображения IELTS">
             <button type="button" class="ss-view-btn active" id="ieltsBtnViewWeek" onclick="app.setIeltsView('week')" role="tab" aria-selected="true">
@@ -513,6 +473,8 @@
             <button type="button" class="ss-day-pill ss-weekend" data-day="Sun" onclick="app.setIeltsDayFilter('Sun')">Вс</button>
           </div>
         </nav>
+
+        <div id="ieltsDayModeBar" class="day-mode-bar" aria-label="Режим нагрузки IELTS"></div>
 
         <div id="ieltsWeekViewContainer" class="ss-view-container"></div>
         <div id="ieltsMonthViewContainer" class="ss-view-container" style="display: none;"></div>
@@ -673,6 +635,8 @@
               <button type="button" class="ss-day-pill ss-weekend" data-day="Sun" onclick="app.setApDayFilter('Sun')">Вс</button>
             </div>
           </nav>
+
+          <div id="apDayModeBar" class="day-mode-bar" aria-label="Режим нагрузки AP Calculus BC"></div>
 
           <!-- Контейнеры отображения AP расписания -->
           <div id="apWeekViewContainer" class="ss-view-container"></div>

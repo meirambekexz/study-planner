@@ -56,7 +56,7 @@ const SPECIAL_BREAKS = [
 /**
  * Предметы, на которые ДЗ никогда не задают:
  */
-const NO_HW_SUBJECTS = new Set(["БАД", "Жк", "ДШ", "ДШ спорт", "Tur", "Эссе", "Essay", "Зжт / Жк"]);
+const NO_HW_SUBJECTS = new Set(["БАД", "Жк", "ДШ", "ДШ спорт", "Эссе", "Essay", "Зжт / Жк"]);
 
 /**
  * Централизованные пути к локальным учебникам (замените пустые строки на точные имена PDF после загрузки в корень репозитория)
@@ -194,78 +194,28 @@ const scheduleData = {
  * УЧЕБНЫЕ НЕДЕЛИ ШКОЛЬНОГО РАСПИСАНИЯ (до 1 ноября 2026)
  */
 const SCHOOL_WEEKS = [
-  {
-    id: "w1",
-    name: "1 нед",
-    datesLabel: "02.11.26 – 06.11.26",
-    monday: new Date(2026, 10, 2, 0, 0, 0, 0),
-    startDateStr: "2026-11-02",
-    endDateStr: "2026-11-06"
-  },
-  {
-    id: "w2",
-    name: "2 нед",
-    datesLabel: "09.11.26 – 13.11.26",
-    monday: new Date(2026, 10, 9, 0, 0, 0, 0),
-    startDateStr: "2026-11-09",
-    endDateStr: "2026-11-13"
-  },
-  {
-    id: "w3",
-    name: "3 нед",
-    datesLabel: "16.11.26 – 20.11.26",
-    monday: new Date(2026, 10, 16, 0, 0, 0, 0),
-    startDateStr: "2026-11-16",
-    endDateStr: "2026-11-20"
-  },
-  {
-    id: "w4",
-    name: "4 нед",
-    datesLabel: "23.11.26 – 27.11.26",
-    monday: new Date(2026, 10, 23, 0, 0, 0, 0),
-    startDateStr: "2026-11-23",
-    endDateStr: "2026-11-27"
-  },
-  {
-    id: "w5",
-    name: "5 нед",
-    datesLabel: "30.11.26 – 04.12.26",
-    monday: new Date(2026, 10, 30, 0, 0, 0, 0),
-    startDateStr: "2026-11-30",
-    endDateStr: "2026-12-04"
-  },
-  {
-    id: "w6",
-    name: "6 нед",
-    datesLabel: "07.12.26 – 11.12.26",
-    monday: new Date(2026, 11, 7, 0, 0, 0, 0),
-    startDateStr: "2026-12-07",
-    endDateStr: "2026-12-11"
-  },
-  {
-    id: "w7",
-    name: "7 нед",
-    datesLabel: "14.12.26 – 18.12.26",
-    monday: new Date(2026, 11, 14, 0, 0, 0, 0),
-    startDateStr: "2026-12-14",
-    endDateStr: "2026-12-18"
-  },
-  {
-    id: "w8",
-    name: "8 нед",
-    datesLabel: "21.12.26 – 25.12.26",
-    monday: new Date(2026, 11, 21, 0, 0, 0, 0),
-    startDateStr: "2026-12-21",
-    endDateStr: "2026-12-25"
-  },
-  {
-    id: "w9",
-    name: "9 нед",
-    datesLabel: "28.12.26 – 01.01.27",
-    monday: new Date(2026, 11, 28, 0, 0, 0, 0),
-    startDateStr: "2026-12-28",
-    endDateStr: "2027-01-01"
-  }
+  // 3-я четверть (10 недель: 11.01.2027 – 19.03.2027)
+  { id: "w1",  name: "1 нед",  quarter: 3, datesLabel: "11.01.27 – 15.01.27", monday: new Date(2027, 0, 11, 0, 0, 0, 0), startDateStr: "2027-01-11", endDateStr: "2027-01-15" },
+  { id: "w2",  name: "2 нед",  quarter: 3, datesLabel: "18.01.27 – 22.01.27", monday: new Date(2027, 0, 18, 0, 0, 0, 0), startDateStr: "2027-01-18", endDateStr: "2027-01-22" },
+  { id: "w3",  name: "3 нед",  quarter: 3, datesLabel: "25.01.27 – 29.01.27", monday: new Date(2027, 0, 25, 0, 0, 0, 0), startDateStr: "2027-01-25", endDateStr: "2027-01-29" },
+  { id: "w4",  name: "4 нед",  quarter: 3, datesLabel: "01.02.27 – 05.02.27", monday: new Date(2027, 1, 1, 0, 0, 0, 0),  startDateStr: "2027-02-01", endDateStr: "2027-02-05" },
+  { id: "w5",  name: "5 нед",  quarter: 3, datesLabel: "08.02.27 – 12.02.27", monday: new Date(2027, 1, 8, 0, 0, 0, 0),  startDateStr: "2027-02-08", endDateStr: "2027-02-12" },
+  { id: "w6",  name: "6 нед",  quarter: 3, datesLabel: "15.02.27 – 19.02.27", monday: new Date(2027, 1, 15, 0, 0, 0, 0), startDateStr: "2027-02-15", endDateStr: "2027-02-19" },
+  { id: "w7",  name: "7 нед",  quarter: 3, datesLabel: "22.02.27 – 26.02.27", monday: new Date(2027, 1, 22, 0, 0, 0, 0), startDateStr: "2027-02-22", endDateStr: "2027-02-26" },
+  { id: "w8",  name: "8 нед",  quarter: 3, datesLabel: "01.03.27 – 05.03.27", monday: new Date(2027, 2, 1, 0, 0, 0, 0),  startDateStr: "2027-03-01", endDateStr: "2027-03-05" },
+  { id: "w9",  name: "9 нед",  quarter: 3, datesLabel: "08.03.27 – 12.03.27", monday: new Date(2027, 2, 8, 0, 0, 0, 0),  startDateStr: "2027-03-08", endDateStr: "2027-03-12" },
+  { id: "w10", name: "10 нед", quarter: 3, datesLabel: "15.03.27 – 19.03.27", monday: new Date(2027, 2, 15, 0, 0, 0, 0), startDateStr: "2027-03-15", endDateStr: "2027-03-19" },
+  // Весенние каникулы: 22.03.2027 – 26.03.2027 пропущены
+  // 4-я четверть (9 недель: 29.03.2027 – 25.05.2027)
+  { id: "w11", name: "11 нед", quarter: 4, datesLabel: "29.03.27 – 02.04.27", monday: new Date(2027, 2, 29, 0, 0, 0, 0), startDateStr: "2027-03-29", endDateStr: "2027-04-02" },
+  { id: "w12", name: "12 нед", quarter: 4, datesLabel: "05.04.27 – 09.04.27", monday: new Date(2027, 3, 5, 0, 0, 0, 0),  startDateStr: "2027-04-05", endDateStr: "2027-04-09" },
+  { id: "w13", name: "13 нед", quarter: 4, datesLabel: "12.04.27 – 16.04.27", monday: new Date(2027, 3, 12, 0, 0, 0, 0), startDateStr: "2027-04-12", endDateStr: "2027-04-16" },
+  { id: "w14", name: "14 нед", quarter: 4, datesLabel: "19.04.27 – 23.04.27", monday: new Date(2027, 3, 19, 0, 0, 0, 0), startDateStr: "2027-04-19", endDateStr: "2027-04-23" },
+  { id: "w15", name: "15 нед", quarter: 4, datesLabel: "26.04.27 – 30.04.27", monday: new Date(2027, 3, 26, 0, 0, 0, 0), startDateStr: "2027-04-26", endDateStr: "2027-04-30" },
+  { id: "w16", name: "16 нед", quarter: 4, datesLabel: "03.05.27 – 07.05.27", monday: new Date(2027, 4, 3, 0, 0, 0, 0),  startDateStr: "2027-05-03", endDateStr: "2027-05-07" },
+  { id: "w17", name: "17 нед", quarter: 4, datesLabel: "10.05.27 – 14.05.27", monday: new Date(2027, 4, 10, 0, 0, 0, 0), startDateStr: "2027-05-10", endDateStr: "2027-05-14" },
+  { id: "w18", name: "18 нед", quarter: 4, datesLabel: "17.05.27 – 21.05.27", monday: new Date(2027, 4, 17, 0, 0, 0, 0), startDateStr: "2027-05-17", endDateStr: "2027-05-21" },
+  { id: "w19", name: "19 нед", quarter: 4, datesLabel: "24.05.27 – 25.05.27", monday: new Date(2027, 4, 24, 0, 0, 0, 0), startDateStr: "2027-05-24", endDateStr: "2027-05-25", activeDays: ["Mon", "Tue"] }
 ];
 
 /**
@@ -979,6 +929,197 @@ const IELTS_MASTER_STORIES = [
   { id: 12, label: '12) Цель на будущее' }
 ];
 
+const IELTS_WT1_TYPES = [
+  { id: 'line', label: 'Line Graph' },
+  { id: 'bar', label: 'Bar Chart' },
+  { id: 'pie', label: 'Pie Chart' },
+  { id: 'table', label: 'Table' },
+  { id: 'map', label: 'Map' },
+  { id: 'process', label: 'Process Diagram' },
+  { id: 'multi', label: 'Multiple Charts' }
+];
+
+const IELTS_SECTION_ORDER = ['reading', 'listening', 'writing1', 'writing2', 'speaking'];
+
+const IELTS_SECTION_CONFIGS = {
+  reading: {
+    key: 'reading',
+    label: 'Reading',
+    shortLabel: 'Reading',
+    diagKey: 'reading',
+    taskTag: 'Reading',
+    target: 'Цель: 8.5–9.0 | старт: 7.5',
+    subtitle: 'Точность 37–40/40 • Доказательный поиск парафразов (Evidence-Only)',
+    protocolSteps: [
+      '⏱️ Тайминг 15–18–22 (+5 мин проверка)',
+      '🔍 Правило Evidence-Only (запрет отвечать по памяти)',
+      '📝 Таблица парафразов в Error Log',
+      '🎯 Усиленный фокус на Passage 3'
+    ],
+    chips: ['T/F/NG', 'Y/N/NG', 'Matching Headings', 'Matching Info', 'Matching People', 'MCQ', 'Summary/Notes', 'Тайминг 15–18–22'],
+    phases: [
+      { period: 'Янв – Фев (7.5 → 8.0)', text: 'Точечный дрилл слабых типов (T/F/NG, Matching), выписка парафразов Passage 3, 100% Evidence-Only.' },
+      { period: 'Мар – Апр (Разгон 8.5)', text: 'Строгий тайминг 15–18–22, разбор крайних слов и ловушек из Error Log.' },
+      { period: 'Май – Июн (37–40/40)', text: 'Полные симуляции 60 мин и связки L+R+W без потери концентрации на 3-м пассаже.' }
+    ],
+    taskTypes: ['T/F/NG', 'Y/N/NG', 'Matching Headings', 'Matching Info', 'Matching People', 'MCQ', 'Summary / Notes', 'Sentence / Diagram'],
+    reasons: [
+      'Спутал False и Not Given',
+      'Не увидел парафраз',
+      'Дистрактор / крайние слова',
+      'Ответил по памяти (без Evidence)',
+      'Не хватило времени',
+      'Незнакомое слово',
+      'Невнимательность'
+    ]
+  },
+  listening: {
+    key: 'listening',
+    label: 'Listening',
+    shortLabel: 'Listening',
+    diagKey: 'listening',
+    taskTag: 'Listening',
+    target: 'Цель: 8.5–9.0 | старт: 6.5',
+    subtitle: 'Скорость 1.15x–1.25x • 3-Step Audio Autopsy + Micro-Dictation',
+    protocolSteps: [
+      '🎧 Скорость 1.15x–1.25x на Part 3–4',
+      '🔁 3-Step Audio Autopsy (тест → без скрипта → скрипт и дистракторы)',
+      '✍️ Micro-Dictation 30–45 сек',
+      '🎯 Ноль ошибок в Part 1 и Part 4'
+    ],
+    chips: ['Part 1 (Орфография/числа)', 'Part 2 (Maps/Matching)', 'Part 3 (MCQ/диалог)', 'Part 4 (Лекция/Notes)', 'Дистракторы', '1.2x Audio', 'Micro-Dictation'],
+    phases: [
+      { period: 'Янв – Фев (6.5 → 7.5)', text: 'Убрать ошибки орфографии и чисел в Part 1/4, 1.15x–1.2x на Part 3–4, Micro-Dictation 30–45с.' },
+      { period: 'Мар – Апр (8.0–8.5)', text: '3-Step Audio Autopsy на Part 3–4, фиксация маркеров смены ответа (but, actually, however).' },
+      { period: 'Май – Июн (37–40/40)', text: 'Полные тесты на 1.15x–1.25x, контроль концентрации во второй половине записи.' }
+    ],
+    taskTypes: ['L-Form / Notes (Part 1)', 'L-Maps / Plan (Part 2)', 'L-Table', 'L-Matching', 'L-MCQ', 'L-Notes (Part 3)', 'L-Notes (Part 4)'],
+    reasons: [
+      'Дистрактор / ловушка',
+      'Не распознал парафраз',
+      'Орфография / опечатка / ед.-мн. число',
+      'Ослышался / быстрая речь',
+      'Потерял фокус / сбился',
+      'Незнакомое слово',
+      'Невнимательность',
+      'Не хватило времени'
+    ]
+  },
+  writing1: {
+    key: 'writing1',
+    label: 'Writing Task 1',
+    shortLabel: 'WT1',
+    diagKey: 'wt1',
+    taskTag: 'IELTS Writing',
+    target: 'Цель: 6.5–7.0 | C1',
+    subtitle: 'Отчёты без шаблонных клише • Освоение всех 7 форматов графиков и карт',
+    protocolSteps: [
+      '🗺️ 5-мин план перед письмом',
+      '👁️ Чёткий Overview без мелких деталей',
+      '📊 Точность цифр, сравнений и трендов',
+      '🔗 Связность без клише + Rewrite Loop на следующий день'
+    ],
+    chips: [],
+    phases: [
+      { period: 'Янв – Фев', text: 'Разбор 7 форматов (графики, таблицы, карты, процессы), лексика динамики и сравнений C1.' },
+      { period: 'Мар – Апр', text: 'Тайминг строго 20 мин + самоаудит TR/CC/LR/GRA и Rewrite Loop слабого абзаца.' },
+      { period: 'Май – Июн', text: 'Полная 60-мин связка WT1 + WT2 подряд в составе симуляций L+R+W.' }
+    ],
+    taskTypes: ['Line Graph', 'Bar Chart', 'Pie Chart', 'Table', 'Map', 'Process Diagram', 'Multiple Charts'],
+    reasons: [
+      'Слабый / нет Overview',
+      'Неточность цифр или трендов',
+      'Клише / слабая связность (CC)',
+      'Бедная лексика / повторы (LR)',
+      'Грамматика / времена (GRA)',
+      'Не уложился в 20 мин'
+    ]
+  },
+  writing2: {
+    key: 'writing2',
+    label: 'Writing Task 2',
+    shortLabel: 'WT2',
+    diagKey: 'wt2',
+    taskTag: 'IELTS Writing',
+    target: 'Цель: 6.5–7.0 | старт с нуля 10.01.2027',
+    subtitle: 'Аргументация по PEEL • 5 типов эссе на уровне C1 (270–300 слов за 40 мин)',
+    protocolSteps: [
+      '🧩 5-мин план до письма (позиция + 2 аргумента)',
+      '⏱️ 40 мин (270–300 слов)',
+      '🧱 Структура PEEL (Point → Explain → Example → Link)',
+      '🔁 Аудит TR/CC/LR/GRA + Rewrite Loop'
+    ],
+    chips: [],
+    phases: [
+      { period: '10.01 – 15.02 (Без таймера)', text: 'Изучение 5 типов эссе, построение чётких 5-мин планов и логики PEEL + Rewrite Loop.' },
+      { period: '16.02 – 10.05 (Таймер 40 мин)', text: '2 таймерных эссе/нед (270–300 слов); 26.04–09.05 — короткие 5-мин планы под AP.' },
+      { period: '11.05 – 09.06 (Связка 60 мин)', text: 'WT1 + WT2 подряд в боевых 2ч 40м симуляциях L+R+W.' }
+    ],
+    taskTypes: ['Opinion', 'Discussion', 'Advantages / Disadvantages', 'Problem / Solution', 'Two-part Question'],
+    reasons: [
+      'Неполный ответ / слабая позиция (TR)',
+      'Нарушена логика PEEL (CC)',
+      'Слабый пример / уход от темы',
+      'Слабая лексика / коллокации (LR)',
+      'Грамматика / артикли / структуры (GRA)',
+      'Не уложился в 40 мин'
+    ]
+  },
+  speaking: {
+    key: 'speaking',
+    label: 'Speaking',
+    shortLabel: 'Speaking',
+    diagKey: 'speaking',
+    taskTag: 'Speaking',
+    target: 'Цель: 6.5–7.0 | старт с нуля 21.03.2027',
+    subtitle: 'Диктофон + самоаудит пауз/времён • AREA, 12 Master Stories, PEEC',
+    protocolSteps: [
+      '🎙️ Диктофон 15–20 мин',
+      '👂 Прослушка записи и правка пауз/времён',
+      '💬 Part 1: AREA • Part 2: 2 мин (12 Stories)',
+      '🧠 Part 3: PEEC (Point → Explain → Example → Contrast)'
+    ],
+    chips: [],
+    phases: [
+      { period: '21.03 – 10.04 (Старт 15 мин)', text: 'Настройка диктофона, ответы Part 1 (AREA), создание всех 12 Master Stories для Part 2.' },
+      { period: '11.04 – 10.05 (20 мин + PEEC)', text: 'Полные 2-мин монологи + Part 3 PEEC; 26.04–09.05 — 5 мин вслух ежедневно.' },
+      { period: '11.05 – 09.06 (14-мин Mock)', text: 'Ежедневные 14-мин симуляции Part 1–3 по актуальным топикам с правкой пауз.' }
+    ],
+    taskTypes: ['Part 1 (AREA)', 'Part 2 (Cue Card)', 'Part 3 (PEEC)', 'Pronunciation / Fluency'],
+    reasons: [
+      'Паузы / слова-паразиты (Fluency)',
+      'Слишком короткий ответ',
+      'Не хватило слов / повторы (LR)',
+      'Ошибки во временах (GRA)',
+      'Произношение / интонация',
+      'Сбился на 2-й минуте Part 2'
+    ]
+  }
+};
+
+function classifyIeltsErrorSection(entry) {
+  if (!entry || typeof entry !== 'object') return 'reading';
+  if (IELTS_SECTION_ORDER.includes(entry.ieltsSection)) {
+    return entry.ieltsSection;
+  }
+  const t = String(entry.taskType || '');
+  if (/^l-/i.test(t) || /\bpart\s*[1-4]\b|audio|listening|l-notes|l-table|l-matching|l-mcq|l-form|l-maps/i.test(t)) {
+    if (!/cue\s*card|\barea\b|\bpeec\b|speaking/i.test(t)) {
+      return 'listening';
+    }
+  }
+  if (/wt1|task\s*1|graph|chart|table|map|process/i.test(t)) {
+    return 'writing1';
+  }
+  if (/wt2|task\s*2|essay|opinion|discussion|advantages|problem|two-part/i.test(t)) {
+    return 'writing2';
+  }
+  if (/speaking|cue\s*card|\barea\b|\bpeec\b|pronunciation|fluency/i.test(t)) {
+    return 'speaking';
+  }
+  return 'reading';
+}
+
 const KOREAN_ROADMAP = [
   {
     badge: "Месяцы 1–3",
@@ -1504,6 +1645,9 @@ function buildIeltsDayConfig(ctx) {
           ? { id: `ielts_sp200_${iso}`, tag: "Speaking", text: "Доп. Speaking Part 2–3 (PEEC) + аудит парафразов (200%)", tier: "200", mode: "200" }
           : { id: `ielts_rl200_${iso}`, tag: "Listening", text: "Доп. Micro-Dictation (15 мин) + глубокая таблица парафразов Passage 3 (200%)", tier: "200", mode: "200" })
   ];
+  if (phase.apPriority) {
+    b3Tasks.push({ id: `ielts_200_${iso}`, tag: "Reading", text: "Бонус 200% (IELTS): 1 Passage 3 (Evidence-Only) + Micro-Dictation 10 мин", tier: "200", mode: "200" });
+  }
 
   // Пятница
   const friEveningTasks = [
@@ -1679,6 +1823,7 @@ function buildIeltsDayConfig(ctx) {
     if (speakingActive) {
       slot3Tasks.push({ id: `ielts_sp_${iso}`, tag: "Speaking", text: "Speaking MIN (5 мин вслух): 1 вопрос Part 1 (AREA) / shadowing", tier: "min", isMinCore: true });
     }
+    slot3Tasks.push({ id: `ielts_200_${iso}`, tag: "Reading", text: "Бонус 200% (IELTS): 1 Passage 3 (Evidence-Only) + Micro-Dictation 10 мин", tier: "200", mode: "200" });
   } else if (isFinalLight) {
     slot3Tasks.push({ id: `ielts_eve_${iso}`, tag: "Error Analysis", text: "Спокойный просмотр Error Log и 12 Master Stories без перегруза", tier: "100" });
   } else {
@@ -2111,7 +2256,7 @@ function buildMasterPlan() {
         title: "Архив • Экзамен AP Calc BC сдан 10.05",
         time: "17:00 – 17:15",
         duration: "Архив",
-        tasks: [{ id: `ap_arch_${iso}`, tag: "Leisure", text: "✅ Экзамен AP Calculus BC завершён 10.05.2027. Часы переданы на IELTS." }]
+        tasks: [{ id: `ap_arch_${iso}`, tag: "Leisure", text: "✅ Экзамен AP Calculus BC завершён 10.05.2027. Часы переданы на IELTS.", tier: "min", isMinCore: true }]
       });
     } else if (dayKey === "Fri" && !isThreeBlockDay) {
       apSlots.push({
@@ -2120,17 +2265,44 @@ function buildMasterPlan() {
         title: "День отдыха от Calculus",
         time: "16:30 – 17:00",
         duration: "—",
-        tasks: [{ id: `ap_${iso}_free`, tag: "Leisure", text: "AP Calculus: разгрузка и ревизия Error Log недели" }]
+        tasks: [
+          { id: `ap_${iso}_free`, tag: "Leisure", text: "AP Calculus: разгрузка и ревизия Error Log недели", tier: "min", isMinCore: true },
+          { id: `ap_200_ext_${iso}`, tag: "AP Calc", text: "Бонус 200%: +2 разминочные задачи MCQ / ревизия формул", tier: "200", mode: "200" }
+        ]
       });
     } else {
       const slotItems = [];
       if (dayCodes.length > 0) {
-        dayCodes.forEach(c => {
+        dayCodes.forEach((c, idx) => {
           const item = AP_CODE_MAP[c];
-          if (item) slotItems.push({ id: item.id, tag: "AP Calc", text: item.title, priority: item.priority });
+          if (item) {
+            const isCore = (idx === 0) || item.priority === 'U' || item.priority === 'SP' || item.priority === 'MOCK';
+            slotItems.push({
+              id: item.id,
+              tag: "AP Calc",
+              text: item.title,
+              priority: item.priority,
+              tier: isCore ? "min" : "100",
+              isMinCore: isCore
+            });
+          }
         });
       } else if (apTaskObj) {
         slotItems.push(apTaskObj);
+      }
+
+      const finalApTasks = slotItems.length > 0
+        ? slotItems
+        : [{ id: `ap_rev_${iso}`, tag: "AP Calc", text: "Повторение слабых тем УЧИТЬ и разбор FRQ", tier: "min", isMinCore: true }];
+
+      if (iso !== "2027-05-10") {
+        finalApTasks.push({
+          id: `ap_200_ext_${iso}`,
+          tag: "AP Calc",
+          text: "Бонус 200%: +2 задачи FRQ (Free Response) по текущей теме с таймером",
+          tier: "200",
+          mode: "200"
+        });
       }
 
       const apTime = isThreeBlockDay
@@ -2144,7 +2316,7 @@ function buildMasterPlan() {
         title: `${isThreeBlockDay ? "1-й блок" : "Основной блок"} (${apTime} | ${apDur})`,
         time: apTime,
         duration: apDur,
-        tasks: slotItems.length > 0 ? slotItems : [{ id: `ap_rev_${iso}`, tag: "AP Calc", text: "Повторение слабых тем УЧИТЬ и разбор FRQ" }]
+        tasks: finalApTasks
       });
     }
 
@@ -2237,11 +2409,13 @@ class DiaryApp {
     this.apChecklistFilter = 'all'; // 'all' | 'U' | 'B' | 'S' | 'SP' | 'MOCK'
 
     // Вкладка IELTS
+    this.IELTS_SECTION_KEY = 'diary_active_ielts_section';
     this.ieltsView = 'week'; // 'week' | 'month' | 'today'
     this.ieltsWeekIndex = this.ssWeekIndex;
     this.ieltsMonthIndex = 0;
     this.ieltsDayFilter = 'all';
     this.ieltsSelectedDate = this.ssSelectedDate;
+    this.activeIeltsSection = 'reading';
 
     // Вкладка Саморазвитие, KOREAN language и K-Drama
     this.selfDevWeekIndex = this.ssWeekIndex;
@@ -2270,6 +2444,9 @@ class DiaryApp {
     // Инициализация и миграция v3 -> v4 до отрисовки
     this.stateV3 = this.initStateV3();
     this.lastRolloverDateISO = this.toISODate(now);
+    this.activeIeltsSection = IELTS_SECTION_ORDER.includes(this.stateV3.activeIeltsSection)
+      ? this.stateV3.activeIeltsSection
+      : (localStorage.getItem(this.IELTS_SECTION_KEY) || 'reading');
 
     // Главные вкладки ('schedule' | 'self-study' | 'ielts' | 'ap-calc' | 'self-dev' | 'korean' | 'k-drama')
     this.activeMainTab = this.stateV3.activeMainTab || localStorage.getItem(this.MAIN_TAB_KEY) || 'schedule';
@@ -2492,23 +2669,29 @@ class DiaryApp {
 
   calcActiveSchoolWeekId(now = new Date()) {
     const nowIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    if (nowIso < SCHOOL_WEEKS[0].startDateStr) {
+      return SCHOOL_WEEKS[0].id;
+    }
+    // Весенние каникулы (22.03 – 28.03) -> ближайшая следующая учебная неделя (29.03 – 02.04)
+    if (nowIso >= '2027-03-20' && nowIso <= '2027-03-28') {
+      const postBreak = SCHOOL_WEEKS.find(w => w.startDateStr >= '2027-03-29');
+      return postBreak ? postBreak.id : SCHOOL_WEEKS[SCHOOL_WEEKS.length - 1].id;
+    }
+    const lastWeek = SCHOOL_WEEKS[SCHOOL_WEEKS.length - 1];
+    if (nowIso > lastWeek.endDateStr) {
+      return lastWeek.id;
+    }
     for (const w of SCHOOL_WEEKS) {
       const mon = new Date(w.monday.getTime());
-      const sun = new Date(w.monday.getTime());
-      sun.setDate(sun.getDate() + 6);
-      const sunIso = `${sun.getFullYear()}-${String(sun.getMonth() + 1).padStart(2, '0')}-${String(sun.getDate()).padStart(2, '0')}`;
+      const endDt = new Date(w.monday.getTime());
+      endDt.setDate(endDt.getDate() + (w.activeDays ? (w.activeDays.length - 1) : 6));
       const monIso = `${mon.getFullYear()}-${String(mon.getMonth() + 1).padStart(2, '0')}-${String(mon.getDate()).padStart(2, '0')}`;
-      if (nowIso >= monIso && nowIso <= sunIso) {
+      const endIso = `${endDt.getFullYear()}-${String(endDt.getMonth() + 1).padStart(2, '0')}-${String(endDt.getDate()).padStart(2, '0')}`;
+      if (nowIso >= monIso && nowIso <= endIso) {
         return w.id;
       }
     }
-    if (now < new Date(2026, 10, 2)) {
-      return 'w1';
-    }
-    if (now > new Date(2027, 0, 3)) {
-      return 'w9';
-    }
-    return 'w9';
+    return lastWeek.id;
   }
 
   getMondayOfWeek(week = this.currentWeek) {
@@ -2516,7 +2699,7 @@ class DiaryApp {
     if (found) {
       return new Date(found.monday.getTime());
     }
-    return new Date(2026, 10, 2, 0, 0, 0, 0); // w1 default (02.11.2026)
+    return new Date(SCHOOL_WEEKS[0].monday.getTime());
   }
 
   getDateForDay(dayKey, week = this.currentWeek) {
@@ -2536,7 +2719,25 @@ class DiaryApp {
     return `${d.getDate()}.${String(d.getMonth() + 1).padStart(2, '0')}`;
   }
 
+  renderWeekSwitcher() {
+    const switcher = document.getElementById('schoolWeekSwitcher') || document.querySelector('.week-switcher');
+    if (!switcher) return;
+    switcher.innerHTML = SCHOOL_WEEKS.map(w => {
+      const isActive = this.currentWeek === w.id;
+      const shortRange = w.datesLabel.replace(/\.2[67]/g, '');
+      return `
+        <button type="button" class="week-tab-btn ${isActive ? 'active' : ''}" id="btnWeek_${w.id}" onclick="app.setWeek('${w.id}')" role="tab" aria-selected="${isActive ? 'true' : 'false'}">
+          <span>${w.name}</span>
+          <span class="week-date-badge" id="weekDateLabel_${w.id}">${shortRange}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
   updateWeekLabels() {
+    this.renderWeekSwitcher();
+
+    const curIdx = SCHOOL_WEEKS.findIndex(w => w.id === this.currentWeek);
     SCHOOL_WEEKS.forEach(w => {
       const btn = document.getElementById(`btnWeek_${w.id}`);
       if (btn) {
@@ -2547,11 +2748,12 @@ class DiaryApp {
           btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         }
       }
-      const label = document.getElementById(`weekDateLabel_${w.id}`);
-      if (label) {
-        label.textContent = w.datesLabel.replace(/\.2[67]/g, '');
-      }
     });
+
+    const prevBtn = document.getElementById('btnPrevSchoolWeek');
+    const nextBtn = document.getElementById('btnNextSchoolWeek');
+    if (prevBtn) prevBtn.disabled = curIdx <= 0;
+    if (nextBtn) nextBtn.disabled = curIdx >= SCHOOL_WEEKS.length - 1;
 
     const badge = document.getElementById('schoolWeekCurrentBadge');
     if (badge) {
@@ -2621,6 +2823,7 @@ class DiaryApp {
       todoList: [],
       completions: {},
       dayMode: {},
+      ssCollapsedOverrides: {},
       rollovers: {},
       customTasks: {},
       notes: {},
@@ -2635,9 +2838,18 @@ class DiaryApp {
         speaking: {}
       },
       ieltsTopProtocol: {
+        wt1Types: {},
         wt2Types: {},
         masterStories: {},
         checklistOpen: false
+      },
+      activeIeltsSection: 'reading',
+      ieltsCustomReasons: {
+        reading: [],
+        listening: [],
+        writing1: [],
+        writing2: [],
+        speaking: []
       },
       selfDevBacklog: {
         youtube: [
@@ -2680,28 +2892,52 @@ class DiaryApp {
     };
     const rawProto = isObj(raw.ieltsTopProtocol) ? raw.ieltsTopProtocol : null;
     const ieltsTopProtocol = {
+      wt1Types: (rawProto && isObj(rawProto.wt1Types)) ? rawProto.wt1Types : {},
       wt2Types: (rawProto && isObj(rawProto.wt2Types)) ? rawProto.wt2Types : {},
       masterStories: (rawProto && isObj(rawProto.masterStories)) ? rawProto.masterStories : {},
       checklistOpen: Boolean(rawProto && rawProto.checklistOpen)
     };
+    const rawCustomReasons = isObj(raw.ieltsCustomReasons) ? raw.ieltsCustomReasons : {};
+    const ieltsCustomReasons = {};
+    IELTS_SECTION_ORDER.forEach(sec => {
+      ieltsCustomReasons[sec] = Array.isArray(rawCustomReasons[sec]) ? rawCustomReasons[sec].filter(Boolean) : [];
+    });
+    const migratedErrorLog = Array.isArray(raw.errorLog)
+      ? raw.errorLog.filter(Boolean).map(entry => {
+          const item = { ...entry };
+          if ((item.subject === 'IELTS' || !item.subject) && !IELTS_SECTION_ORDER.includes(item.ieltsSection)) {
+            item.subject = item.subject || 'IELTS';
+            item.ieltsSection = classifyIeltsErrorSection(item);
+          }
+          return item;
+        })
+      : [];
+    const savedSection = IELTS_SECTION_ORDER.includes(raw.activeIeltsSection)
+      ? raw.activeIeltsSection
+      : (IELTS_SECTION_ORDER.includes(localStorage.getItem(this.IELTS_SECTION_KEY))
+          ? localStorage.getItem(this.IELTS_SECTION_KEY)
+          : 'reading');
     return {
       version: 4,
       migratedFromV2At: raw.migratedFromV2At || null,
       migratedFromV3At: raw.migratedFromV3At || null,
       activeMainTab: ['schedule', 'self-study', 'ielts', 'ap-calc', 'self-dev', 'korean', 'k-drama'].includes(raw.activeMainTab) ? raw.activeMainTab : 'schedule',
+      activeIeltsSection: savedSection,
       sidebarCollapsed: typeof raw.sidebarCollapsed === 'boolean' ? raw.sidebarCollapsed : (localStorage.getItem(this.SIDEBAR_KEY) === 'true'),
       homework: isObj(raw.homework) ? raw.homework : {},
       todoList: Array.isArray(raw.todoList) ? raw.todoList : [],
       completions: isObj(raw.completions) ? raw.completions : {},
       dayMode: isObj(raw.dayMode) ? raw.dayMode : {},
+      ssCollapsedOverrides: isObj(raw.ssCollapsedOverrides) ? raw.ssCollapsedOverrides : {},
       rollovers: isObj(raw.rollovers) ? raw.rollovers : {},
       customTasks: isObj(raw.customTasks) ? raw.customTasks : {},
       notes: isObj(raw.notes) ? raw.notes : {},
       habits: isObj(raw.habits) ? raw.habits : {},
-      errorLog: Array.isArray(raw.errorLog) ? raw.errorLog : [],
+      errorLog: migratedErrorLog,
       ieltsMocks: Array.isArray(raw.ieltsMocks) ? raw.ieltsMocks : [],
       ieltsDiagnostics: isObj(raw.ieltsDiagnostics) ? { ...base.ieltsDiagnostics, ...raw.ieltsDiagnostics } : base.ieltsDiagnostics,
       ieltsTopProtocol,
+      ieltsCustomReasons,
       selfDevBacklog,
       kDrama,
       legacyArchive: isObj(raw.legacyArchive) ? { ...base.legacyArchive, ...raw.legacyArchive } : base.legacyArchive
@@ -3060,7 +3296,8 @@ class DiaryApp {
     if (!state.rollovers[taskId]) return;
     state.rollovers[taskId].date = this.toISODate(new Date());
     this.saveStateV3(state);
-    if (this.activeMainTab === 'self-study') this.renderSelfStudySection();
+    this.refreshStudyViews();
+    if (typeof this.showToast === 'function') this.showToast('📅 Задача перенесена на сегодня');
   }
 
   keepRolloverSunday(taskId) {
@@ -3068,7 +3305,7 @@ class DiaryApp {
     if (!state.rollovers[taskId]) return;
     state.rollovers[taskId].date = this.getNearestBufferSundayISO(this.toISODate(new Date()));
     this.saveStateV3(state);
-    if (this.activeMainTab === 'self-study') this.renderSelfStudySection();
+    this.refreshStudyViews();
   }
 
   dismissRollover(taskId) {
@@ -3076,7 +3313,122 @@ class DiaryApp {
     if (!state.rollovers[taskId]) return;
     state.rollovers[taskId].dismissed = true;
     this.saveStateV3(state);
-    if (this.activeMainTab === 'self-study') this.renderSelfStudySection();
+    this.refreshStudyViews();
+  }
+
+  refreshStudyViews() {
+    if (typeof this.renderSelfStudySection === 'function') this.renderSelfStudySection();
+    if (typeof this.renderIeltsSection === 'function') this.renderIeltsSection();
+    if (typeof this.renderApCalcSection === 'function') this.renderApCalcSection();
+    if (typeof this.renderGlobalKpiBar === 'function') this.renderGlobalKpiBar();
+  }
+
+  resolvePlanTaskMeta(taskId, dateISO, tabScope = 'self-study') {
+    const sources = tabScope === 'ap-calc'
+      ? [AP_CALC_PLAN_DATA[dateISO], SELF_STUDY_PLAN_DATA[dateISO]]
+      : [SELF_STUDY_PLAN_DATA[dateISO], AP_CALC_PLAN_DATA[dateISO]];
+    for (const dayObj of sources) {
+      if (!dayObj || !Array.isArray(dayObj.slots)) continue;
+      for (const slot of dayObj.slots) {
+        const found = (slot.tasks || []).find(t => t && t.id === taskId);
+        if (found) return { task: found, slotId: slot.id };
+      }
+    }
+    const state = this.getStateV3();
+    for (const slotKey in (state.customTasks || {})) {
+      const list = state.customTasks[slotKey];
+      if (Array.isArray(list)) {
+        const found = list.find(t => t && t.id === taskId);
+        if (found) return { task: found, slotId: slotKey.replace(`${dateISO}_`, '') };
+      }
+    }
+    return null;
+  }
+
+  moveTaskToRollover(taskId, dateISO, tabScope = 'self-study') {
+    if (!taskId || !dateISO) return;
+    const state = this.getStateV3();
+    const userData = this.getSsUserData();
+    if (this.isTaskCompleted(taskId, userData)) return;
+
+    const meta = this.resolvePlanTaskMeta(taskId, dateISO, tabScope);
+    if (!meta) return;
+    const targetSundayISO = this.getNearestBufferSundayISO(this.toISODate(new Date()));
+    const prev = state.rollovers[taskId];
+    const resolvedTab = (tabScope === 'ap-calc' || meta.task.tag === 'AP Calc')
+      ? 'ap-calc'
+      : (this.isIeltsTask(meta.task) ? 'ielts' : 'self-study');
+
+    state.rollovers[taskId] = {
+      id: taskId,
+      title: meta.task.text || taskId,
+      date: targetSundayISO,
+      originalDate: (prev && prev.originalDate) || dateISO,
+      slotId: meta.slotId,
+      tab: resolvedTab,
+      done: false,
+      rolledOver: true,
+      rolloverCount: prev ? ((prev.rolloverCount || 1) + (prev.dismissed ? 0 : 1)) : 1,
+      dismissed: false
+    };
+    this.saveStateV3(state);
+    this.refreshStudyViews();
+    if (typeof this.showToast === 'function') this.showToast('↪ Задача перенесена в Буфер / Долги');
+  }
+
+  moveDayTasksToRollover(dateISO, tabScope = 'self-study') {
+    if (!dateISO) return;
+    const state = this.getStateV3();
+    const userData = this.getSsUserData();
+    const dayMode = this.getDayMode(dateISO);
+    const targetSundayISO = this.getNearestBufferSundayISO(this.toISODate(new Date()));
+    const dayObj = tabScope === 'ap-calc' ? AP_CALC_PLAN_DATA[dateISO] : SELF_STUDY_PLAN_DATA[dateISO];
+    if (!dayObj || !Array.isArray(dayObj.slots)) return;
+
+    let movedCount = 0;
+    dayObj.slots.forEach(slot => {
+      let candidates = this.filterSlotTasksByMode(slot.tasks || [], dayMode, slot.id);
+      if (tabScope === 'ielts') {
+        candidates = candidates.filter(t => this.isIeltsTask(t));
+      }
+      const customs = (tabScope !== 'ielts' && userData.customTasks && userData.customTasks[`${dateISO}_${slot.id}`]) || [];
+
+      [...candidates, ...customs].forEach(task => {
+        if (!task || !task.id) return;
+        const isAuto = Boolean(task.autoCompleted || (typeof KOREAN_AUTO_COMPLETED_IDS !== 'undefined' && KOREAN_AUTO_COMPLETED_IDS.has(task.id)));
+        if (isAuto || task.done || this.isTaskCompleted(task.id, userData)) return;
+
+        const prev = state.rollovers[task.id];
+        const isAlreadyActiveDebt = Boolean(prev && !prev.done && !prev.dismissed && prev.rolledOver);
+        if (isAlreadyActiveDebt) return;
+
+        const resolvedTab = (tabScope === 'ap-calc' || task.tag === 'AP Calc')
+          ? 'ap-calc'
+          : (this.isIeltsTask(task) ? 'ielts' : 'self-study');
+
+        state.rollovers[task.id] = {
+          id: task.id,
+          title: task.text || task.id,
+          date: targetSundayISO,
+          originalDate: (prev && prev.originalDate) || dateISO,
+          slotId: slot.id,
+          tab: resolvedTab,
+          done: false,
+          rolledOver: true,
+          rolloverCount: prev ? (prev.rolloverCount || 1) : 1,
+          dismissed: false
+        };
+        movedCount++;
+      });
+    });
+
+    if (movedCount > 0) {
+      this.saveStateV3(state);
+      this.refreshStudyViews();
+      if (typeof this.showToast === 'function') this.showToast(`↪ Перенесено в Буфер / Долги: ${movedCount}`);
+    } else if (typeof this.showToast === 'function') {
+      this.showToast('Все задачи дня уже выполнены или находятся в Буфере / Долгах');
+    }
   }
 
   buildCompletedTasksProjection(state = this.getStateV3()) {
@@ -3107,24 +3459,63 @@ class DiaryApp {
     return list.filter(e => e && e.subject === subjectFilter);
   }
 
-  addErrorLogEntry({ date, subject, taskType, summary, reason }) {
+  getErrorLogForIeltsSection(secKey) {
+    const key = IELTS_SECTION_ORDER.includes(secKey) ? secKey : 'reading';
+    return this.getErrorLog('IELTS').filter(e => classifyIeltsErrorSection(e) === key);
+  }
+
+  addErrorLogEntry({ date, subject, taskType, summary, reason, ieltsSection }) {
     const cleanSummary = (summary || '').trim();
     if (!cleanSummary) return null;
-    const validReason = ERROR_LOG_REASONS.includes(reason) ? reason : ERROR_LOG_REASONS[0];
+    const cleanReason = (reason || '').trim() || ERROR_LOG_REASONS[0];
+    const cleanSubj = subject || 'IELTS';
+    const cleanType = (taskType || '').trim() || 'Общее';
     const state = this.getStateV3();
     const entry = {
       id: `err_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
       date: date || this.toISODate(new Date()),
-      subject: subject || 'IELTS',
-      taskType: (taskType || '').trim() || 'Общее',
+      subject: cleanSubj,
+      taskType: cleanType,
       summary: cleanSummary,
-      reason: validReason,
+      reason: cleanReason,
       closed: false,
       createdAt: new Date().toISOString()
     };
+    if (cleanSubj === 'IELTS') {
+      entry.ieltsSection = IELTS_SECTION_ORDER.includes(ieltsSection)
+        ? ieltsSection
+        : classifyIeltsErrorSection(entry);
+    }
     state.errorLog.unshift(entry);
     this.saveStateV3(state);
     return entry;
+  }
+
+  changeErrorLogSection(id, secKey) {
+    if (!IELTS_SECTION_ORDER.includes(secKey)) return;
+    const state = this.getStateV3();
+    const item = state.errorLog.find(e => e && e.id === id);
+    if (!item) return;
+    item.subject = 'IELTS';
+    item.ieltsSection = secKey;
+    this.saveStateV3(state);
+    this.renderAllErrorLogs();
+  }
+
+  addIeltsCustomReason(secKey, reasonText) {
+    if (!IELTS_SECTION_ORDER.includes(secKey)) return;
+    const clean = (reasonText || '').trim();
+    if (!clean) return;
+    const cfg = IELTS_SECTION_CONFIGS[secKey];
+    const state = this.getStateV3();
+    if (!state.ieltsCustomReasons) state.ieltsCustomReasons = {};
+    if (!Array.isArray(state.ieltsCustomReasons[secKey])) state.ieltsCustomReasons[secKey] = [];
+    const existsInBuiltIn = cfg && cfg.reasons.includes(clean);
+    const existsCustom = state.ieltsCustomReasons[secKey].includes(clean);
+    if (!existsInBuiltIn && !existsCustom) {
+      state.ieltsCustomReasons[secKey].push(clean);
+      this.saveStateV3(state);
+    }
   }
 
   toggleErrorLogClosed(id) {
@@ -3596,12 +3987,17 @@ class DiaryApp {
             homework: { ...currentState.homework, ...inc.homework },
             completions: { ...currentState.completions, ...inc.completions },
             dayMode: { ...currentState.dayMode, ...inc.dayMode },
+            ssCollapsedOverrides: { ...(currentState.ssCollapsedOverrides || {}), ...(inc.ssCollapsedOverrides || {}) },
             rollovers: { ...currentState.rollovers, ...inc.rollovers },
             customTasks: { ...currentState.customTasks, ...inc.customTasks },
             notes: { ...currentState.notes, ...inc.notes },
             habits: { ...currentState.habits, ...inc.habits },
             ieltsDiagnostics: { ...currentState.ieltsDiagnostics, ...inc.ieltsDiagnostics },
             ieltsTopProtocol: {
+              wt1Types: {
+                ...(currentState.ieltsTopProtocol ? currentState.ieltsTopProtocol.wt1Types : {}),
+                ...(inc.ieltsTopProtocol ? inc.ieltsTopProtocol.wt1Types : {})
+              },
               wt2Types: {
                 ...(currentState.ieltsTopProtocol ? currentState.ieltsTopProtocol.wt2Types : {}),
                 ...(inc.ieltsTopProtocol ? inc.ieltsTopProtocol.wt2Types : {})
@@ -3613,6 +4009,10 @@ class DiaryApp {
               checklistOpen: (inc.ieltsTopProtocol && typeof inc.ieltsTopProtocol.checklistOpen === 'boolean')
                 ? inc.ieltsTopProtocol.checklistOpen
                 : Boolean(currentState.ieltsTopProtocol && currentState.ieltsTopProtocol.checklistOpen)
+            },
+            ieltsCustomReasons: {
+              ...(currentState.ieltsCustomReasons || {}),
+              ...(inc.ieltsCustomReasons || {})
             },
             selfDevBacklog: (parsed.state.selfDevBacklog) ? inc.selfDevBacklog : currentState.selfDevBacklog,
             kDrama: {
@@ -4482,17 +4882,33 @@ class DiaryApp {
     const dayKeys = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const targetDayKeys = [];
 
+    const nowIso = this.toISODate(now);
     const activeWeekId = this.calcActiveSchoolWeekId(now);
+    const activeWeekObj = SCHOOL_WEEKS.find(w => w.id === activeWeekId) || SCHOOL_WEEKS[0];
     const curIdx = SCHOOL_WEEKS.findIndex(w => w.id === activeWeekId);
-    const nextWeekObj = (curIdx >= 0 && curIdx < SCHOOL_WEEKS.length - 1) ? SCHOOL_WEEKS[curIdx + 1] : (SCHOOL_WEEKS[curIdx] || SCHOOL_WEEKS[0]);
+    const nextWeekObj = (curIdx >= 0 && curIdx < SCHOOL_WEEKS.length - 1) ? SCHOOL_WEEKS[curIdx + 1] : activeWeekObj;
     const nextWeekId = nextWeekObj.id;
 
-    if (dayOfWeek >= 1 && dayOfWeek <= 4) {
-      targetDayKeys.push({ key: dayKeys[dayOfWeek], label: 'Сегодня', week: activeWeekId });
-      targetDayKeys.push({ key: dayKeys[dayOfWeek + 1], label: 'Завтра', week: activeWeekId });
+    const isBeforeSchoolStartOrBreak = nowIso < SCHOOL_WEEKS[0].startDateStr || (nowIso >= '2027-03-20' && nowIso <= '2027-03-28');
+    if (isBeforeSchoolStartOrBreak) {
+      targetDayKeys.push({ key: 'Mon', label: 'Понедельник', week: activeWeekId });
+      targetDayKeys.push({ key: 'Tue', label: 'Вторник', week: activeWeekId });
+    } else if (dayOfWeek >= 1 && dayOfWeek <= 4) {
+      const todayKey = dayKeys[dayOfWeek];
+      const tmrwKey = dayKeys[dayOfWeek + 1];
+      if (!activeWeekObj.activeDays || activeWeekObj.activeDays.includes(todayKey)) {
+        targetDayKeys.push({ key: todayKey, label: 'Сегодня', week: activeWeekId });
+      }
+      if (!activeWeekObj.activeDays || activeWeekObj.activeDays.includes(tmrwKey)) {
+        targetDayKeys.push({ key: tmrwKey, label: 'Завтра', week: activeWeekId });
+      } else if (nextWeekObj && nextWeekObj.id !== activeWeekId) {
+        targetDayKeys.push({ key: 'Mon', label: 'Понедельник', week: nextWeekId });
+      }
     } else if (dayOfWeek === 5) {
       targetDayKeys.push({ key: 'Fri', label: 'Сегодня', week: activeWeekId });
-      targetDayKeys.push({ key: 'Mon', label: 'Понедельник', week: nextWeekId });
+      if (nextWeekObj && nextWeekObj.id !== activeWeekId) {
+        targetDayKeys.push({ key: 'Mon', label: 'Понедельник', week: nextWeekId });
+      }
     } else if (dayOfWeek === 6) {
       targetDayKeys.push({ key: 'Mon', label: 'Понедельник', week: nextWeekId });
       targetDayKeys.push({ key: 'Tue', label: 'Вторник', week: nextWeekId });
@@ -4794,7 +5210,7 @@ class DiaryApp {
     this.toggleSsAddForm(dateStr, slotId, false);
   }
 
-  addSsCustomTask(dateStr, slotId, text, tag = 'Своё') {
+  addSsCustomTask(dateStr, slotId, text, tag = 'Своё', tier = '100') {
     const clean = (text || '').trim();
     if (!clean) return;
     const data = this.getSsUserData();
@@ -4806,11 +5222,14 @@ class DiaryApp {
       id: `c_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
       tag: tag || 'Своё',
       text: clean,
+      tier: tier || '100',
       done: false
     };
     data.customTasks[key].push(newTask);
     this.saveSsUserData(data);
     this.renderSelfStudySection();
+    if (typeof this.renderIeltsSection === 'function') this.renderIeltsSection();
+    if (typeof this.renderGlobalKpiBar === 'function') this.renderGlobalKpiBar();
     if (this.currentSsModalDate === dateStr) {
       this.renderSsDayModalContent(dateStr);
     }
@@ -4827,6 +5246,8 @@ class DiaryApp {
     delete state.rollovers[taskId];
     this.saveStateV3(state);
     this.renderSelfStudySection();
+    if (typeof this.renderIeltsSection === 'function') this.renderIeltsSection();
+    if (typeof this.renderGlobalKpiBar === 'function') this.renderGlobalKpiBar();
     if (this.currentSsModalDate === dateStr) {
       this.renderSsDayModalContent(dateStr);
     }
@@ -5125,6 +5546,10 @@ class DiaryApp {
       ? `<button type="button" class="ss-task-delete-btn" title="Удалить свою задачу" onclick="event.stopPropagation(); app.deleteSsCustomTask('${dateStr}', '${slotId}', '${task.id}')">&times;</button>`
       : '';
 
+    const rolloverBtnHtml = (!isDone && !isAutoCompleted && dateStr)
+      ? `<button type="button" class="ss-task-rollover-btn" title="Перенести задачу в Буфер / Долги" aria-label="Перенести задачу в Буфер / Долги" onclick="event.stopPropagation(); app.moveTaskToRollover('${this.escapeJs(task.id)}', '${this.escapeJs(dateStr)}', '${this.escapeJs(task.tab || this.activeMainTab || 'self-study')}')">↪</button>`
+      : '';
+
     let reminderHtml = '';
     const isVocabOrGrammar = (task.tag === 'Vocabulary' || task.tag === 'Grammar');
     if (task.reviewReminder || (!isCustom && isVocabOrGrammar)) {
@@ -5159,6 +5584,7 @@ class DiaryApp {
           ${reminderHtml}
           ${textHtml}
         </div>
+        ${rolloverBtnHtml}
         ${deleteBtnHtml}
       </div>
     `;
@@ -5274,6 +5700,42 @@ class DiaryApp {
     });
   }
 
+  isSsDayCollapsed(dateISO, todayIso = this.toISODate(new Date())) {
+    const state = this.getStateV3();
+    const overrides = state.ssCollapsedOverrides || {};
+    if (typeof overrides[dateISO] === 'boolean') {
+      return overrides[dateISO];
+    }
+    return dateISO < todayIso;
+  }
+
+  toggleSsDayCollapse(dateISO) {
+    const state = this.getStateV3();
+    if (!state.ssCollapsedOverrides || typeof state.ssCollapsedOverrides !== 'object') {
+      state.ssCollapsedOverrides = {};
+    }
+    const nextVal = !this.isSsDayCollapsed(dateISO);
+    state.ssCollapsedOverrides[dateISO] = nextVal;
+    this.saveStateV3(state);
+    this.renderSelfStudySection();
+  }
+
+  getSsDayPendingTasks(day, userData) {
+    const dayMode = this.getDayMode(day.date);
+    const pending = [];
+    (day.slots || []).forEach(slot => {
+      const presets = this.filterSlotTasksByMode(slot.tasks || [], dayMode, slot.id);
+      const customs = (userData.customTasks && userData.customTasks[`${day.date}_${slot.id}`]) || [];
+      presets.forEach(t => {
+        if (!this.isTaskCompleted(t.id, userData)) pending.push(t);
+      });
+      customs.forEach(t => {
+        if (!t.done && !this.isTaskCompleted(t.id, userData)) pending.push(t);
+      });
+    });
+    return pending;
+  }
+
   renderSsWeekView(userData) {
     const container = document.getElementById('ssWeekViewContainer');
     if (!container) return;
@@ -5308,15 +5770,55 @@ class DiaryApp {
       const isToday = (day.date === todayIso);
       const dayMode = this.getDayMode(day.date);
       const dayStats = this.calcDayTaskStats(day, userData, true);
+      const isCollapsed = this.isSsDayCollapsed(day.date, todayIso);
 
       const dayCard = document.createElement('article');
-      dayCard.className = `ss-day-card ${isToday ? 'is-today' : ''} ${day.isWeekend ? 'is-weekend' : ''}`;
+      dayCard.className = `ss-day-card ${isToday ? 'is-today' : ''} ${day.isWeekend ? 'is-weekend' : ''} ${isCollapsed ? 'is-collapsed' : ''}`;
+
+      if (isCollapsed) {
+        const pendingTasks = this.getSsDayPendingTasks(day, userData);
+        const previewItemsHtml = pendingTasks.length > 0
+          ? pendingTasks.map(t => `
+              <div class="ss-collapsed-preview-item" title="${this.escapeHtml(t.text)}">
+                <span class="ss-mini-checkbox-box" aria-hidden="true"></span>
+                <span class="ss-collapsed-task-text">${this.escapeHtml(t.text)}</span>
+              </div>
+            `).join('')
+          : `<div class="ss-collapsed-all-done" title="Все задачи дня выполнены">✓ Всё</div>`;
+
+        dayCard.title = `${day.dayName} (${this.formatShortDateRu(day.date)}) — нажмите, чтобы развернуть`;
+        dayCard.onclick = (e) => {
+          if (e.target.closest('button')) return;
+          this.toggleSsDayCollapse(day.date);
+        };
+        dayCard.innerHTML = `
+          <div class="ss-day-header ss-day-header-collapsed">
+            <button type="button" class="btn-collapse-day ss-collapse-btn" onclick="event.stopPropagation(); app.toggleSsDayCollapse('${day.date}')" title="Развернуть день" aria-label="Развернуть день">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <span class="ss-collapsed-day-label">${this.getDayShort(day.dayKey)}</span>
+            <span class="ss-collapsed-date-label">${this.formatShortDateRu(day.date).slice(0, 5)}</span>
+            <span class="ss-day-progress-pill ${dayStats.isAllDone ? 'is-complete' : ''}">
+              ${dayStats.isAllDone ? '✓' : `${dayStats.completed}/${dayStats.total}`}
+            </span>
+          </div>
+          <div class="ss-collapsed-preview">
+            ${previewItemsHtml}
+          </div>
+        `;
+        grid.appendChild(dayCard);
+        return;
+      }
 
       const headerHtml = `
         <div class="ss-day-header">
           <div class="ss-day-title-group">
+            <button type="button" class="btn-collapse-day ss-collapse-btn" onclick="event.stopPropagation(); app.toggleSsDayCollapse('${day.date}')" title="Свернуть день" aria-label="Свернуть день">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
             <span class="ss-day-name">${day.dayName}</span>
             <span class="ss-day-date">${this.formatShortDateRu(day.date)}</span>
+            <button type="button" class="ss-rollover-day-btn" onclick="event.stopPropagation(); app.moveDayTasksToRollover('${day.date}', 'self-study')" title="Перенести невыполненные задачи дня в Буфер / Долги" aria-label="Перенести задачи дня в Буфер / Долги">↪</button>
           </div>
           <div class="ss-day-meta-group">
             ${isToday ? '<span class="today-badge">Сегодня</span>' : ''}
@@ -5431,12 +5933,199 @@ class DiaryApp {
     container.appendChild(grid);
   }
 
-  renderSsMonthView(userData) {
-    const container = document.getElementById('ssMonthViewContainer');
+  getMonthSummaryMeta(monthInfo, scope = 'self-study') {
+    const key = `${monthInfo.year}-${String(monthInfo.month + 1).padStart(2, '0')}`;
+    const byMonth = {
+      '2027-01': {
+        'self-study': ['04–10.01 Каникулы', 'AP Units 5–6', 'Старт WT2 (10.01)', 'AWL / Hewings'],
+        'ielts': ['04–09.01 WT1 + 3-Step Autopsy', 'Старт WT2 (10.01)', 'Контекстный Vocab (11.01)', 'R/L Evidence-Only'],
+        'ap-calc': ['AP Unit 5 (04–09.01)', 'Старт AP Unit 6 (10.01)', 'Финиш Unit 6 до 31.01', '71 тема УЧИТЬ']
+      },
+      '2027-02': {
+        'self-study': ['Таймерный WT2 (40 мин)', 'L/R разгон 8.0–8.5', 'AP Units 7 & 8', 'Rewrite Loop'],
+        'ielts': ['WT2 40 мин (2x/нед) с 16.02', 'WT1 + Rewrite Loop', 'L 1.2x (0 ошибок Part 1/4)', 'R 15–18–22 тайминг'],
+        'ap-calc': ['AP Unit 7 (Дифф. уравнения)', 'AP Unit 8 (Приложения интегралов)', 'Student Practice', 'Error Log AP']
+      },
+      '2027-03': {
+        'self-study': ['04–18.03 СОР/СОЧ', '20–28.03 Вес. каникулы', 'Старт Speaking (21.03)', 'AP Unit 9'],
+        'ielts': ['04–18.03 IELTS под СОР/СОЧ', 'Старт Speaking (21.03, AREA)', 'Первые Master Stories (Part 2)', '1 WT2/нед + Rewrite'],
+        'ap-calc': ['04–18.03 Поддержка под СОР', 'Старт и база Unit 9', 'Весенние каникулы 20–28.03', 'Закрытие долгов Error Log']
+      },
+      '2027-04': {
+        'self-study': ['AP Unit 10 + Mock #1', '12 Master Stories + PEEC', '26.04+ AP Приоритет №1', 'IELTS MIN'],
+        'ielts': ['12 Master Stories + PEEC (Part 3)', 'L/R на 1.25x + Mock', '2 WT2 + 1 WT1/нед', '26.04+ режим MIN под AP'],
+        'ap-calc': ['AP Unit 10 (Ряды)', 'Past Papers & Mock #1', '26.04+ AP Приоритет №1', 'Полировка 71 темы УЧИТЬ']
+      },
+      '2027-05': {
+        'self-study': ['10.05 Экзамен AP Calc BC', '11–21.05 СОЧ 4 четв.', 'Возврат IELTS на максимум', '22.05+ Финальный спринт'],
+        'ielts': ['01–09.05 MIN под AP', '11–21.05 Связка WT1+WT2 & 14м S', 'L/R 37–39/40 (8.5–9.0)', '22.05+ Симуляции L+R+W'],
+        'ap-calc': ['01–09.05 Финишный спринт FRQ/MCQ', '🎯 10.05.2027 ЭКЗАМЕН AP Calc BC', 'Цель: 5 / 5', 'С 11.05 — Архив курса']
+      },
+      '2027-06': {
+        'self-study': ['L+R+W через день (2ч 40м)', 'Ежедневный Speaking Mock', '08–09.06 Лёгкий повтор', '10–14.06 Экзамен IELTS'],
+        'ielts': ['Симуляции L+R+W 2ч 40м', '3-Step Autopsy + Rewrite Loop', '08–09.06 Master Stories & Error Log', '🎯 10.06 Экзамен IELTS (7.5–8.0)'],
+        'ap-calc': ['Курс AP Calc BC завершён', 'Архив статистики и 142 пунктов']
+      }
+    };
+    const fallback = ['Календарный план подготовки', 'Контроль Error Log'];
+    return (byMonth[key] && byMonth[key][scope]) ? byMonth[key][scope] : fallback;
+  }
+
+  getMonthCellMiniTags(dateIso, dayData, scope = 'self-study') {
+    const tags = [];
+    const pushTag = (label, cls) => {
+      if (tags.length >= 3) return;
+      if (!tags.some(x => x.label === label)) tags.push({ label, cls });
+    };
+
+    if (dateIso === '2027-05-10') {
+      pushTag('🎯 AP 5/5', 'tag-exam');
+    }
+    if (dateIso === '2027-06-10') {
+      pushTag('🎯 IELTS', 'tag-exam');
+    }
+    if (dateIso === '2027-01-10') {
+      pushTag('Старт WT2', 'tag-wt');
+    }
+    if (dateIso === '2027-03-21') {
+      pushTag('Старт Spk', 'tag-sp');
+    }
+    if (dateIso === '2027-06-08' || dateIso === '2027-06-09') {
+      pushTag('Лёгкий повтор', 'tag-break');
+    }
+
+    const phase = getPhaseForDate(dateIso);
+    if (scope !== 'ap-calc' && phase.sorWindow && dayData.dayKey !== 'Sat' && dayData.dayKey !== 'Sun') {
+      pushTag('СОР/СОЧ', 'tag-sor');
+    }
+    if ((dateIso >= '2027-01-04' && dateIso <= '2027-01-10') || (dateIso >= '2027-03-20' && dateIso <= '2027-03-28')) {
+      pushTag('Каникулы', 'tag-break');
+    }
+
+    const allTasks = (dayData.slots || []).flatMap(s => s.tasks || []);
+    if (scope === 'ap-calc' || scope === 'self-study') {
+      const apTasks = allTasks.filter(t => t.tag === 'AP Calc');
+      if (apTasks.some(t => /Mock/i.test(t.text))) {
+        pushTag('AP Mock', 'tag-exam');
+      } else if (apTasks.length > 0) {
+        const uMatch = apTasks[0].text.match(/(\d+)\.\d+/);
+        pushTag(uMatch ? `AP U${uMatch[1]}` : 'AP Calc', 'tag-ap');
+      }
+    }
+
+    if (scope === 'ielts' || scope === 'self-study') {
+      if (allTasks.some(t => t.tag === 'Full Test' && /симуляция|Mock|Full/i.test(t.text))) {
+        pushTag('Mock', 'tag-mock');
+      }
+      if (allTasks.some(t => t.tag === 'IELTS Writing' || /WT2/i.test(t.text))) {
+        pushTag(dateIso >= '2027-01-10' ? 'WT2' : 'WT1', 'tag-wt');
+      }
+      if (allTasks.some(t => t.tag === 'Speaking')) {
+        pushTag('Speaking', 'tag-sp');
+      }
+      if (tags.length === 0 && allTasks.some(t => t.tag === 'Reading' || t.tag === 'Listening')) {
+        pushTag('R/L Drill', 'tag-rl');
+      }
+    }
+
+    if (tags.length === 0) {
+      if (dayData.isRestDay) pushTag('Отдых', 'tag-break');
+      else if (phase.apPriority) pushTag('AP Sprint', 'tag-ap');
+    }
+
+    return tags.slice(0, 3);
+  }
+
+  getMonthScopedDayStats(dateIso, scope, userData) {
+    const dayMode = this.getDayMode(dateIso);
+    if (scope === 'ap-calc') {
+      const apDay = AP_CALC_PLAN_DATA[dateIso];
+      if (!apDay) return { completed: 0, total: 0, percent: 0, isAllDone: false };
+      let total = 0;
+      let completed = 0;
+      (apDay.slots || []).forEach(slot => {
+        const presets = this.filterSlotTasksByMode(slot.tasks || [], dayMode, slot.id);
+        const customs = (userData.customTasks && userData.customTasks[`${dateIso}_${slot.id}`]) || [];
+        presets.forEach(t => {
+          total++;
+          if (this.isTaskCompleted(t.id, userData)) completed++;
+        });
+        customs.forEach(t => {
+          total++;
+          if (t.done || this.isTaskCompleted(t.id, userData)) completed++;
+        });
+      });
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+      return { completed, total, percent, isAllDone: total > 0 && completed === total };
+    }
+
+    if (scope === 'ielts') {
+      const ssDay = SELF_STUDY_PLAN_DATA[dateIso];
+      if (!ssDay) return { completed: 0, total: 0, percent: 0, isAllDone: false };
+      let total = 0;
+      let completed = 0;
+      (ssDay.slots || []).forEach(slot => {
+        const ieltsTasks = (slot.tasks || []).filter(t => this.isIeltsTask(t));
+        const presets = this.filterSlotTasksByMode(ieltsTasks, dayMode, slot.id);
+        const customs = ((userData.customTasks && userData.customTasks[`${dateIso}_${slot.id}`]) || [])
+          .filter(t => this.isIeltsTask(t));
+        presets.forEach(t => {
+          total++;
+          if (this.isTaskCompleted(t.id, userData)) completed++;
+        });
+        customs.forEach(t => {
+          total++;
+          if (t.done || this.isTaskCompleted(t.id, userData)) completed++;
+        });
+      });
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+      return { completed, total, percent, isAllDone: total > 0 && completed === total };
+    }
+
+    const ssDay = SELF_STUDY_PLAN_DATA[dateIso];
+    return ssDay ? this.calcDayTaskStats(ssDay, userData, true) : { completed: 0, total: 0, percent: 0, isAllDone: false };
+  }
+
+  renderUnifiedMonthView(container, monthIndex, scope = 'self-study', userData = this.getSsUserData()) {
     if (!container) return;
     container.innerHTML = '';
 
-    const monthInfo = SELF_STUDY_MONTHS[this.ssMonthIndex] || SELF_STUDY_MONTHS[0];
+    const monthInfo = SELF_STUDY_MONTHS[monthIndex] || SELF_STUDY_MONTHS[0];
+    const now = new Date();
+    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+    let monthTotal = 0;
+    let monthDone = 0;
+    for (let dayNum = 1; dayNum <= monthInfo.days; dayNum++) {
+      const dateIso = `${monthInfo.year}-${String(monthInfo.month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+      if (dateIso >= MASTER_PLAN_START && dateIso <= MASTER_PLAN_END) {
+        const st = this.getMonthScopedDayStats(dateIso, scope, userData);
+        monthTotal += st.total;
+        monthDone += st.completed;
+      }
+    }
+    const monthPct = monthTotal === 0 ? 0 : Math.round((monthDone / monthTotal) * 100);
+    const summaryChips = this.getMonthSummaryMeta(monthInfo, scope);
+    const scopeLabel = scope === 'ielts' ? 'IELTS' : (scope === 'ap-calc' ? 'AP Calc BC' : 'Self-Study');
+
+    const summaryEl = document.createElement('div');
+    summaryEl.className = 'ss-month-summary';
+    summaryEl.innerHTML = `
+      <div class="ss-month-summary-head">
+        <div class="ss-month-summary-title">
+          <span>🗓️</span>
+          <span>${this.escapeHtml(monthInfo.label)} • Сводка (${scopeLabel})</span>
+        </div>
+        <span class="ss-month-summary-progress">Выполнено: ${monthDone} / ${monthTotal} (${monthPct}%)</span>
+      </div>
+      <div class="ss-month-summary-tags">
+        ${summaryChips.map(ch => `<span class="ss-month-summary-chip">${this.escapeHtml(ch)}</span>`).join('')}
+      </div>
+    `;
+    container.appendChild(summaryEl);
+
+    const scrollWrap = document.createElement('div');
+    scrollWrap.className = 'ss-month-scroll-wrap';
 
     const calBox = document.createElement('div');
     calBox.className = 'ss-month-calendar';
@@ -5444,13 +6133,13 @@ class DiaryApp {
     const headerRow = document.createElement('div');
     headerRow.className = 'ss-month-calendar-header';
     const weekdays = [
-      { key: 'Mon', label: 'Пн', isWeekend: false },
-      { key: 'Tue', label: 'Вт', isWeekend: false },
-      { key: 'Wed', label: 'Ср', isWeekend: false },
-      { key: 'Thu', label: 'Чт', isWeekend: false },
-      { key: 'Fri', label: 'Пт', isWeekend: false },
-      { key: 'Sat', label: 'Сб', isWeekend: true },
-      { key: 'Sun', label: 'Вс', isWeekend: true }
+      { label: 'Пн', isWeekend: false },
+      { label: 'Вт', isWeekend: false },
+      { label: 'Ср', isWeekend: false },
+      { label: 'Чт', isWeekend: false },
+      { label: 'Пт', isWeekend: false },
+      { label: 'Сб', isWeekend: true },
+      { label: 'Вс', isWeekend: true }
     ];
     weekdays.forEach(w => {
       const col = document.createElement('div');
@@ -5470,9 +6159,6 @@ class DiaryApp {
       grid.appendChild(emptyCell);
     }
 
-    const now = new Date();
-    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-
     for (let dayNum = 1; dayNum <= monthInfo.days; dayNum++) {
       const mStr = String(monthInfo.month + 1).padStart(2, '0');
       const dStr = String(dayNum).padStart(2, '0');
@@ -5481,37 +6167,38 @@ class DiaryApp {
       const cell = document.createElement('div');
       const isToday = (dateIso === todayIso);
       const isPreStart = (dateIso < MASTER_PLAN_START || dateIso > MASTER_PLAN_END);
-      const dayData = SELF_STUDY_PLAN_DATA[dateIso];
+      const dayData = (scope === 'ap-calc' ? AP_CALC_PLAN_DATA[dateIso] : SELF_STUDY_PLAN_DATA[dateIso]) || SELF_STUDY_PLAN_DATA[dateIso];
+      const weekdayCol = ((emptyCount + dayNum - 1) % 7);
+      const isWeekendCol = weekdayCol >= 5;
 
       if (isPreStart) {
-        cell.className = 'ss-cal-cell is-pre-start';
+        cell.className = `ss-cal-cell is-pre-start ${isWeekendCol ? 'is-weekend' : ''}`;
         cell.innerHTML = `
           <div class="ss-cal-cell-top">
             <span class="ss-cal-day-num">${dayNum}</span>
           </div>
-          <div style="font-size: 10px; color: var(--text-muted); margin-top: 6px;">До старта</div>
+          <div style="font-size: 10px; color: var(--text-muted);">Вне плана</div>
         `;
       } else if (dayData) {
-        const stats = this.calcDayTaskStats(dayData, userData, true);
-        const hasMilestone = Boolean(dayData.milestone);
+        const stats = this.getMonthScopedDayStats(dateIso, scope, userData);
+        const miniTags = this.getMonthCellMiniTags(dateIso, SELF_STUDY_PLAN_DATA[dateIso] || dayData, scope);
+        const hasTasks = stats.total > 0;
 
-        cell.className = `ss-cal-cell ${isToday ? 'is-today' : ''} ${hasMilestone ? 'is-milestone' : ''}`;
-        cell.title = `Кликните, чтобы открыть задачи на ${this.formatRussianDate(dateIso)}`;
+        cell.className = `ss-cal-cell ${isToday ? 'is-today' : ''} ${isWeekendCol ? 'is-weekend' : ''}`;
+        cell.title = `Открыть задачи на ${this.formatRussianDate(dateIso)}`;
         cell.onclick = () => this.openSsDayModal(dateIso);
 
         cell.innerHTML = `
           <div class="ss-cal-cell-top">
             <span class="ss-cal-day-num">${dayNum}</span>
             <span class="ss-cal-progress-badge ${stats.isAllDone ? 'is-done' : ''}">
-              ${stats.isAllDone ? '✓ ' : ''}${stats.completed}/${stats.total}
+              ${stats.isAllDone ? '✓ ' : ''}${hasTasks ? `${stats.completed}/${stats.total}` : '—'}
             </span>
           </div>
 
-          ${hasMilestone ? `
-            <div class="ss-cal-milestone-chip" title="${this.escapeHtml(dayData.milestone)}">
-              ${this.escapeHtml(dayData.milestone)}
-            </div>
-          ` : '<div style="flex: 1;"></div>'}
+          <div class="ss-cal-tags-list">
+            ${miniTags.map(tag => `<span class="ss-cal-tag ${tag.cls}">${this.escapeHtml(tag.label)}</span>`).join('')}
+          </div>
 
           <div class="ss-cal-cell-bottom">
             <div class="ss-cal-mini-track">
@@ -5520,7 +6207,7 @@ class DiaryApp {
           </div>
         `;
       } else {
-        cell.className = 'ss-cal-cell';
+        cell.className = `ss-cal-cell ${isWeekendCol ? 'is-weekend' : ''}`;
         cell.innerHTML = `
           <div class="ss-cal-cell-top">
             <span class="ss-cal-day-num">${dayNum}</span>
@@ -5532,7 +6219,13 @@ class DiaryApp {
     }
 
     calBox.appendChild(grid);
-    container.appendChild(calBox);
+    scrollWrap.appendChild(calBox);
+    container.appendChild(scrollWrap);
+  }
+
+  renderSsMonthView(userData) {
+    const container = document.getElementById('ssMonthViewContainer');
+    this.renderUnifiedMonthView(container, this.ssMonthIndex, 'self-study', userData);
   }
 
   renderSsTodayView(userData) {
@@ -5560,6 +6253,7 @@ class DiaryApp {
         <div class="ss-day-title-group">
           <span class="ss-day-name">${day.dayName}</span>
           <span class="ss-day-date">${this.formatRussianDate(day.date)}</span>
+          <button type="button" class="ss-rollover-day-btn" onclick="event.stopPropagation(); app.moveDayTasksToRollover('${day.date}', 'self-study')" title="Перенести невыполненные задачи дня в Буфер / Долги" aria-label="Перенести задачи дня в Буфер / Долги">↪</button>
         </div>
         <div class="ss-day-meta-group">
           ${isToday ? '<span class="today-badge">Сегодня</span>' : ''}
@@ -5986,8 +6680,11 @@ class DiaryApp {
   updateStats() {
     let totalAssigned = 0;
     let completedCount = 0;
+    const currentWeekObj = SCHOOL_WEEKS.find(w => w.id === this.currentWeek) || SCHOOL_WEEKS[0];
+    const allowedDays = Array.isArray(currentWeekObj.activeDays) ? currentWeekObj.activeDays : null;
 
     Object.entries(scheduleData).forEach(([dayKey, day]) => {
+      if (allowedDays && !allowedDays.includes(dayKey)) return;
       const dateStr = this.getDateForDay(dayKey, this.currentWeek);
       day.lessons.forEach(l => {
         if (!NO_HW_SUBJECTS.has(l.subject)) {
@@ -6024,13 +6721,17 @@ class DiaryApp {
     const grid = document.getElementById('scheduleGrid');
     if (!grid) return;
     grid.innerHTML = '';
+    grid.classList.toggle('is-single-day-filtered', this.activeDayFilter !== 'all');
 
     const now = new Date();
     const todayDayIndex = now.getDay();
     const nowIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const currentWeekObj = SCHOOL_WEEKS.find(w => w.id === this.currentWeek) || SCHOOL_WEEKS[0];
+    const allowedDays = Array.isArray(currentWeekObj.activeDays) ? currentWeekObj.activeDays : null;
     let totalRenderedDays = 0;
 
     Object.entries(scheduleData).forEach(([dayKey, day]) => {
+      if (allowedDays && !allowedDays.includes(dayKey)) return;
       const dateStr = this.getDateForDay(dayKey, this.currentWeek);
       const isSelectedDay = this.activeDayFilter === 'all' || this.activeDayFilter === dayKey;
       const activeWeekKey = this.calcActiveSchoolWeekId(now);
@@ -6075,7 +6776,7 @@ class DiaryApp {
 
   renderDayColumn(dayKey, day, dateStr, isToday, isCollapsed, isSelectedDay) {
     const col = document.createElement('div');
-    col.className = `day-column ${isToday ? 'is-today' : ''} ${isCollapsed ? 'is-collapsed' : ''} ${!isSelectedDay ? 'hide-mobile' : ''}`;
+    col.className = `day-column ${isToday ? 'is-today' : ''} ${isCollapsed ? 'is-collapsed' : ''} ${!isSelectedDay ? 'hide-mobile is-filtered-out' : ''}`;
     col.id = `col-${dayKey}`;
 
     const dateParts = dateStr.split('-');
@@ -6337,29 +7038,35 @@ class DiaryApp {
 
   getTomorrowSchoolDay() {
     const now = new Date();
+    const nowIso = this.toISODate(now);
     const dayOfWeek = now.getDay(); // 0: Sun, 1: Mon, ... 6: Sat
     const dayKeys = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
     const activeWeekId = this.calcActiveSchoolWeekId(now);
+    const activeWeekObj = SCHOOL_WEEKS.find(w => w.id === activeWeekId) || SCHOOL_WEEKS[0];
     const curIdx = SCHOOL_WEEKS.findIndex(w => w.id === activeWeekId);
-    const nextWeekObj = (curIdx >= 0 && curIdx < SCHOOL_WEEKS.length - 1) ? SCHOOL_WEEKS[curIdx + 1] : (SCHOOL_WEEKS[curIdx] || SCHOOL_WEEKS[0]);
+    const nextWeekObj = (curIdx >= 0 && curIdx < SCHOOL_WEEKS.length - 1) ? SCHOOL_WEEKS[curIdx + 1] : activeWeekObj;
     const nextWeekId = nextWeekObj.id;
 
     let targetDayKey = 'Mon';
     let targetWeek = activeWeekId;
 
-    // Пн - Чт (1–4): следующий учебный день — завтра текущей недели
-    if (dayOfWeek >= 1 && dayOfWeek <= 4) {
-      targetDayKey = dayKeys[dayOfWeek + 1];
+    if (nowIso < SCHOOL_WEEKS[0].startDateStr || (nowIso >= '2027-03-20' && nowIso <= '2027-03-28')) {
+      targetDayKey = 'Mon';
       targetWeek = activeWeekId;
-    } 
-    // Пт (5) или Сб (6): следующий учебный день — понедельник следующей недели
-    else if (dayOfWeek === 5 || dayOfWeek === 6) {
+    } else if (dayOfWeek >= 1 && dayOfWeek <= 4) {
+      const candidateKey = dayKeys[dayOfWeek + 1];
+      if (!activeWeekObj.activeDays || activeWeekObj.activeDays.includes(candidateKey)) {
+        targetDayKey = candidateKey;
+        targetWeek = activeWeekId;
+      } else {
+        targetDayKey = 'Mon';
+        targetWeek = nextWeekId;
+      }
+    } else if (dayOfWeek === 5 || dayOfWeek === 6) {
       targetDayKey = 'Mon';
       targetWeek = nextWeekId;
-    } 
-    // Вс (0): следующий учебный день — понедельник текущей недели
-    else {
+    } else {
       targetDayKey = 'Mon';
       targetWeek = activeWeekId;
     }
@@ -7812,6 +8519,10 @@ class DiaryApp {
       return;
     }
 
+    if (typeof this.renderDayModeBar === 'function') {
+      this.renderDayModeBar('ap-calc', 'apDayModeBar');
+    }
+
     // 3. Режим Расписания по дням: кнопки переключения вида
     const btnWeek = document.getElementById('apBtnViewWeek');
     const btnMonth = document.getElementById('apBtnViewMonth');
@@ -7887,7 +8598,8 @@ class DiaryApp {
 
     filteredDays.forEach(day => {
       const isToday = (day.date === todayIso);
-      const dayStats = this.calcDayTaskStats(day, userData);
+      const dayMode = this.getDayMode(day.date);
+      const dayStats = this.calcDayTaskStats(day, userData, true);
 
       const dayCard = document.createElement('article');
       dayCard.className = `ss-day-card ${isToday ? 'is-today' : ''} ${day.isWeekend ? 'is-weekend' : ''}`;
@@ -7897,9 +8609,11 @@ class DiaryApp {
           <div class="ss-day-title-group">
             <span class="ss-day-name">${day.dayName}</span>
             <span class="ss-day-date">${this.formatShortDateRu(day.date)}</span>
+            <button type="button" class="ss-rollover-day-btn" onclick="event.stopPropagation(); app.moveDayTasksToRollover('${day.date}', 'ap-calc')" title="Перенести невыполненные задачи AP дня в Буфер / Долги" aria-label="Перенести задачи дня в Буфер / Долги">↪</button>
           </div>
           <div class="ss-day-meta-group">
             ${isToday ? '<span class="today-badge">Сегодня</span>' : ''}
+            <button type="button" class="kpi-mode-chip is-clickable" onclick="app.cycleDayMode('${day.date}')" title="Кликните, чтобы переключить режим дня (MIN / 100% / 200%)">${dayMode === 'min' ? 'MIN' : (dayMode === '200' ? '200%' : '100%')}</button>
             <span class="ss-day-progress-pill ${dayStats.isAllDone ? 'is-complete' : ''}" title="Прогресс задач AP дня">
               ${dayStats.isAllDone ? '✓ ' : ''}${dayStats.completed}/${dayStats.total}
             </span>
@@ -7920,10 +8634,13 @@ class DiaryApp {
       `;
 
       let slotsHtml = '<div class="ss-day-body">';
+      let renderedSlots = 0;
 
       day.slots.forEach(slot => {
-        const presets = slot.tasks || [];
+        const presets = this.filterSlotTasksByMode(slot.tasks || [], dayMode, slot.id);
         const customs = (userData.customTasks && userData.customTasks[`${day.date}_${slot.id}`]) || [];
+        if (presets.length === 0 && customs.length === 0) return;
+        renderedSlots++;
 
         slotsHtml += `
           <div class="ss-slot-block" data-slot-id="${slot.id}" data-slot-date="${day.date}">
@@ -7952,6 +8669,10 @@ class DiaryApp {
         `;
       });
 
+      if (renderedSlots === 0) {
+        slotsHtml += `<div style="padding: 12px; text-align: center; color: var(--text-muted); font-size: 12px;">В режиме <strong>${dayMode.toUpperCase()}</strong> обязательных задач AP нет.</div>`;
+      }
+
       slotsHtml += '</div>';
 
       dayCard.innerHTML = headerHtml + slotsHtml;
@@ -7963,76 +8684,7 @@ class DiaryApp {
 
   renderApMonthView(userData) {
     const container = document.getElementById('apMonthViewContainer');
-    if (!container) return;
-    container.innerHTML = '';
-
-    const monthInfo = SELF_STUDY_MONTHS[this.apMonthIndex] || SELF_STUDY_MONTHS[0];
-
-    const calCard = document.createElement('div');
-    calCard.className = 'ss-calendar-card';
-
-    const header = document.createElement('div');
-    header.className = 'ss-cal-header';
-    header.innerHTML = `
-      <div class="ss-cal-title-group">
-        <span class="ss-cal-title">${monthInfo.label}</span>
-        <span class="ss-cal-subtitle">Календарная сетка подготовки AP Calculus BC</span>
-      </div>
-    `;
-    calCard.appendChild(header);
-
-    const weekdaysRow = document.createElement('div');
-    weekdaysRow.className = 'ss-cal-weekdays';
-    ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].forEach(name => {
-      const span = document.createElement('span');
-      span.textContent = name;
-      weekdaysRow.appendChild(span);
-    });
-    calCard.appendChild(weekdaysRow);
-
-    const grid = document.createElement('div');
-    grid.className = 'ss-cal-grid';
-
-    for (let i = 1; i < monthInfo.firstWeekday; i++) {
-      const empty = document.createElement('div');
-      empty.className = 'ss-cal-day-empty';
-      grid.appendChild(empty);
-    }
-
-    const now = new Date();
-    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-
-    for (let dayNum = 1; dayNum <= monthInfo.days; dayNum++) {
-      const dateIso = `${monthInfo.year}-${String(monthInfo.month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
-      const isToday = (dateIso === todayIso);
-      const isPreStart = (dateIso < MASTER_PLAN_START || dateIso > MASTER_PLAN_END);
-      const dayData = AP_CALC_PLAN_DATA[dateIso];
-
-      const cell = document.createElement('div');
-      if (isPreStart) {
-        cell.className = 'ss-cal-day is-prestart';
-        cell.innerHTML = `<span class="ss-cal-num">${dayNum}</span><span class="ss-cal-meta">До старта</span>`;
-      } else if (!dayData) {
-        cell.className = 'ss-cal-day is-empty';
-        cell.innerHTML = `<span class="ss-cal-num">${dayNum}</span>`;
-      } else {
-        const stats = this.calcDayTaskStats(dayData, userData);
-        cell.className = `ss-cal-day ${isToday ? 'is-today' : ''} ${stats.isAllDone ? 'is-complete' : ''}`;
-        cell.onclick = () => {
-          this.apSelectedDate = dateIso;
-          this.setApView('today');
-        };
-
-        cell.innerHTML = `
-          <span class="ss-cal-num">${dayNum}</span>
-          <span class="ss-cal-ratio ${stats.isAllDone ? 'is-done' : ''}">${stats.completed}/${stats.total}</span>
-        `;
-      }
-      grid.appendChild(cell);
-    }
-
-    calCard.appendChild(grid);
-    container.appendChild(calCard);
+    this.renderUnifiedMonthView(container, this.apMonthIndex, 'ap-calc', userData);
   }
 
   renderApTodayView(userData) {
@@ -8043,7 +8695,8 @@ class DiaryApp {
     const day = AP_CALC_PLAN_DATA[this.apSelectedDate] || AP_CALC_PLAN_DATA[MASTER_PLAN_START];
     if (!day) return;
 
-    const dayStats = this.calcDayTaskStats(day, userData);
+    const dayMode = this.getDayMode(day.date);
+    const dayStats = this.calcDayTaskStats(day, userData, true);
     const dayCard = document.createElement('article');
     dayCard.className = 'ss-day-card is-single-day';
 
@@ -8052,8 +8705,10 @@ class DiaryApp {
         <div class="ss-day-title-group">
           <span class="ss-day-name">${day.dayName}</span>
           <span class="ss-day-date">${this.formatShortDateRu(day.date)}</span>
+          <button type="button" class="ss-rollover-day-btn" onclick="event.stopPropagation(); app.moveDayTasksToRollover('${day.date}', 'ap-calc')" title="Перенести невыполненные задачи AP дня в Буфер / Долги" aria-label="Перенести задачи дня в Буфер / Долги">↪</button>
         </div>
         <div class="ss-day-meta-group">
+          <button type="button" class="kpi-mode-chip is-clickable" onclick="app.cycleDayMode('${day.date}')" title="Кликните, чтобы переключить режим дня (MIN / 100% / 200%)">${dayMode === 'min' ? 'MIN' : (dayMode === '200' ? '200%' : '100%')}</button>
           <span class="ss-day-progress-pill ${dayStats.isAllDone ? 'is-complete' : ''}">
             ${dayStats.isAllDone ? '✓ ' : ''}${dayStats.completed}/${dayStats.total}
           </span>
@@ -8074,9 +8729,12 @@ class DiaryApp {
     `;
 
     let slotsHtml = '<div class="ss-day-body">';
+    let renderedSlots = 0;
     day.slots.forEach(slot => {
-      const presets = slot.tasks || [];
+      const presets = this.filterSlotTasksByMode(slot.tasks || [], dayMode, slot.id);
       const customs = (userData.customTasks && userData.customTasks[`${day.date}_${slot.id}`]) || [];
+      if (presets.length === 0 && customs.length === 0) return;
+      renderedSlots++;
 
       slotsHtml += `
         <div class="ss-slot-block" data-slot-id="${slot.id}" data-slot-date="${day.date}">
@@ -8303,7 +8961,6 @@ class DiaryApp {
     const dayMode = this.getDayMode(activeDate);
     const modeLabel = dayMode === 'min' ? 'MIN' : (dayMode === '200' ? '200%' : '100%');
 
-    const streak = this.calcDailyStreak(userData);
     const debts = this.getActiveRollovers();
     const apStats = this.calcApOverallStats(userData);
     const apDaysLeft = this.daysUntilISO('2027-05-10');
@@ -8325,12 +8982,6 @@ class DiaryApp {
         <div class="kpi-label"><span>Сегодня</span><span class="kpi-mode-chip">${modeLabel}</span></div>
         <div class="kpi-value">${dayStats.completed} / ${dayStats.total} <span class="kpi-sub">(${dayStats.percent}%)</span></div>
         <div class="kpi-sub">${this.formatShortDateRu(activeDate)}</div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-label"><span>Стрик</span></div>
-        <div class="kpi-value">${streak} ${this.pluralize(streak, ['день', 'дня', 'дней'])}</div>
-        <div class="kpi-sub">Непрерывная серия</div>
       </div>
 
       <div class="kpi-card is-clickable ${debts.length > 0 ? 'has-debt' : ''}" onclick="app.scrollToRollovers()" title="Перейти к блоку Буфер / Долги">
@@ -8445,47 +9096,56 @@ class DiaryApp {
     `;
   }
 
-  getDayModeTargetDate() {
+  getDayModeTargetDate(scope = this.activeMainTab || 'self-study') {
     const todayISO = this.toISODate(new Date());
-    if (this.ssView === 'today' && this.ssSelectedDate) {
-      return this.ssSelectedDate;
+    const view = scope === 'ielts' ? this.ieltsView : (scope === 'ap-calc' ? this.apView : this.ssView);
+    const selDate = scope === 'ielts' ? this.ieltsSelectedDate : (scope === 'ap-calc' ? this.apSelectedDate : this.ssSelectedDate);
+    const wkIdx = scope === 'ielts' ? this.ieltsWeekIndex : (scope === 'ap-calc' ? this.apWeekIndex : this.ssWeekIndex);
+    const mIdx = scope === 'ielts' ? this.ieltsMonthIndex : (scope === 'ap-calc' ? this.apMonthIndex : this.ssMonthIndex);
+    const planMap = scope === 'ap-calc' ? AP_CALC_PLAN_DATA : SELF_STUDY_PLAN_DATA;
+
+    if (view === 'today' && selDate) {
+      return selDate;
     }
-    if (this.ssView === 'week') {
-      const todayDay = SELF_STUDY_PLAN_DATA[todayISO];
-      if (todayDay && todayDay.weekIndex === this.ssWeekIndex) {
+    if (view === 'week') {
+      const todayDay = planMap[todayISO];
+      if (todayDay && todayDay.weekIndex === wkIdx) {
         return todayISO;
       }
-      const firstInWeek = Object.values(SELF_STUDY_PLAN_DATA)
-        .filter(d => d.weekIndex === this.ssWeekIndex)
+      const firstInWeek = Object.values(planMap)
+        .filter(d => d.weekIndex === wkIdx)
         .sort((a, b) => a.date.localeCompare(b.date))[0];
       if (firstInWeek) return firstInWeek.date;
     }
-    if (this.ssView === 'month') {
-      const monthInfo = SELF_STUDY_MONTHS[this.ssMonthIndex] || SELF_STUDY_MONTHS[0];
-      if (SELF_STUDY_PLAN_DATA[todayISO] && todayISO >= monthInfo.start && todayISO <= monthInfo.end) {
+    if (view === 'month') {
+      const monthInfo = SELF_STUDY_MONTHS[mIdx] || SELF_STUDY_MONTHS[0];
+      if (planMap[todayISO] && todayISO >= monthInfo.start && todayISO <= monthInfo.end) {
         return todayISO;
       }
-      const firstInMonth = Object.values(SELF_STUDY_PLAN_DATA)
+      const firstInMonth = Object.values(planMap)
         .filter(d => d.date >= monthInfo.start && d.date <= monthInfo.end)
         .sort((a, b) => a.date.localeCompare(b.date))[0];
       if (firstInMonth) return firstInMonth.date;
     }
-    return SELF_STUDY_PLAN_DATA[todayISO] ? todayISO : (this.ssSelectedDate || MASTER_PLAN_START);
+    return planMap[todayISO] ? todayISO : (selDate || MASTER_PLAN_START);
   }
 
-  selectDayMode(mode) {
+  selectDayMode(mode, scope = this.activeMainTab || 'self-study') {
     if (!['min', '100', '200'].includes(mode)) return;
-    const targetDate = this.getDayModeTargetDate();
+    const targetDate = this.getDayModeTargetDate(scope);
     const state = this.getStateV3();
+    const view = scope === 'ielts' ? this.ieltsView : (scope === 'ap-calc' ? this.apView : this.ssView);
+    const wkIdx = scope === 'ielts' ? this.ieltsWeekIndex : (scope === 'ap-calc' ? this.apWeekIndex : this.ssWeekIndex);
+    const mIdx = scope === 'ielts' ? this.ieltsMonthIndex : (scope === 'ap-calc' ? this.apMonthIndex : this.ssMonthIndex);
 
-    if (this.ssView === 'week') {
+    if (view === 'week') {
       Object.values(SELF_STUDY_PLAN_DATA).forEach(d => {
-        if (d.weekIndex === this.ssWeekIndex) {
+        if (d.weekIndex === wkIdx) {
           state.dayMode[d.date] = mode;
         }
       });
-    } else if (this.ssView === 'month') {
-      const monthInfo = SELF_STUDY_MONTHS[this.ssMonthIndex] || SELF_STUDY_MONTHS[0];
+    } else if (view === 'month') {
+      const monthInfo = SELF_STUDY_MONTHS[mIdx] || SELF_STUDY_MONTHS[0];
       Object.values(SELF_STUDY_PLAN_DATA).forEach(d => {
         if (d.date >= monthInfo.start && d.date <= monthInfo.end) {
           state.dayMode[d.date] = mode;
@@ -8494,28 +9154,39 @@ class DiaryApp {
     }
     state.dayMode[targetDate] = mode;
     this.saveStateV3(state);
-    this.renderSelfStudySection();
+    this.refreshStudyViews();
   }
 
   cycleDayMode(dateStr) {
     const cur = this.getDayMode(dateStr);
     const next = cur === '100' ? 'min' : (cur === 'min' ? '200' : '100');
     this.setDayMode(dateStr, next);
-    this.renderSelfStudySection();
+    this.refreshStudyViews();
   }
 
-  renderDayModeBar() {
-    const el = document.getElementById('ssDayModeBar');
+  renderDayModeBar(scope = 'self-study', targetId = 'ssDayModeBar') {
+    const el = document.getElementById(targetId);
     if (!el) return;
-    const targetDate = this.getDayModeTargetDate();
+    const view = scope === 'ielts' ? this.ieltsView : (scope === 'ap-calc' ? this.apView : this.ssView);
+    const wkIdx = scope === 'ielts' ? this.ieltsWeekIndex : (scope === 'ap-calc' ? this.apWeekIndex : this.ssWeekIndex);
+    const mIdx = scope === 'ielts' ? this.ieltsMonthIndex : (scope === 'ap-calc' ? this.apMonthIndex : this.ssMonthIndex);
+    const targetDate = this.getDayModeTargetDate(scope);
     const activeMode = this.getDayMode(targetDate);
-    const scopeLabel = this.ssView === 'week'
-      ? `Неделя ${this.ssWeekIndex + 1}`
-      : (this.ssView === 'month' ? ((SELF_STUDY_MONTHS[this.ssMonthIndex] || {}).label || 'Месяц') : this.formatShortDateRu(targetDate));
+    const scopeLabel = view === 'week'
+      ? `Неделя ${wkIdx + 1}`
+      : (view === 'month' ? ((SELF_STUDY_MONTHS[mIdx] || {}).label || 'Месяц') : this.formatShortDateRu(targetDate));
     const descMap = {
-      min: 'MIN: утренний вокабуляр + 1 ключевая задача IELTS/AP + отчёт 15 мин',
+      min: scope === 'ap-calc'
+        ? 'MIN: только ключевые темы УЧИТЬ / Mock'
+        : (scope === 'ielts'
+          ? 'MIN: только обязательные IELTS-задачи дня'
+          : 'MIN: утренний вокабуляр + 1 ключевая задача IELTS/AP + отчёт 15 мин'),
       '100': '100%: полный плановый объём дня',
-      '200': '200%: рывок — доп. секции, FRQ-наборы и расширенный разбор ошибок'
+      '200': scope === 'ap-calc'
+        ? '200%: плановые темы + доп. FRQ задачи'
+        : (scope === 'ielts'
+          ? '200%: полный объём + доп. секции / Passage 3 / Speaking'
+          : '200%: рывок — доп. секции, FRQ-наборы и расширенный разбор ошибок')
     };
 
     el.innerHTML = `
@@ -8523,9 +9194,9 @@ class DiaryApp {
         <strong>Режим дня (${scopeLabel}):</strong> ${descMap[activeMode]}
       </div>
       <div class="day-mode-pills" role="group" aria-label="Режим нагрузки">
-        <button type="button" class="day-mode-pill mode-min ${activeMode === 'min' ? 'active' : ''}" onclick="app.selectDayMode('min')">MIN</button>
-        <button type="button" class="day-mode-pill mode-100 ${activeMode === '100' ? 'active' : ''}" onclick="app.selectDayMode('100')">100%</button>
-        <button type="button" class="day-mode-pill mode-200 ${activeMode === '200' ? 'active' : ''}" onclick="app.selectDayMode('200')">200%</button>
+        <button type="button" class="day-mode-pill mode-min ${activeMode === 'min' ? 'active' : ''}" onclick="app.selectDayMode('min', '${scope}')">MIN</button>
+        <button type="button" class="day-mode-pill mode-100 ${activeMode === '100' ? 'active' : ''}" onclick="app.selectDayMode('100', '${scope}')">100%</button>
+        <button type="button" class="day-mode-pill mode-200 ${activeMode === '200' ? 'active' : ''}" onclick="app.selectDayMode('200', '${scope}')">200%</button>
       </div>
     `;
   }
@@ -8707,8 +9378,9 @@ class DiaryApp {
 
   renderAllErrorLogs() {
     this.renderErrorLogPanel('ssErrorLogMount', 'all');
-    this.renderErrorLogPanel('ieltsErrorLogMount', 'IELTS');
     this.renderErrorLogPanel('apErrorLogMount', 'AP Calc');
+    if (typeof this.renderIeltsSubtabsNav === 'function') this.renderIeltsSubtabsNav();
+    if (typeof this.renderIeltsSectionWorkspace === 'function') this.renderIeltsSectionWorkspace();
   }
 
   isIeltsTask(task) {
@@ -8766,7 +9438,7 @@ class DiaryApp {
     if (!state.ieltsDiagnostics[sectionKey]) state.ieltsDiagnostics[sectionKey] = {};
     state.ieltsDiagnostics[sectionKey][chipKey] = !state.ieltsDiagnostics[sectionKey][chipKey];
     this.saveStateV3(state);
-    this.renderIeltsDiagnostics();
+    this.renderIeltsSectionWorkspace();
   }
 
   renderIeltsDiagnostics() {
@@ -8930,28 +9602,49 @@ class DiaryApp {
     `;
   }
 
+  toggleWt1TypeStruct(typeId) {
+    const state = this.getStateV3();
+    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt1Types: {}, wt2Types: {}, masterStories: {}, checklistOpen: false };
+    if (!state.ieltsTopProtocol.wt1Types) state.ieltsTopProtocol.wt1Types = {};
+    const cur = state.ieltsTopProtocol.wt1Types[typeId] || { structDone: false, count: 0 };
+    state.ieltsTopProtocol.wt1Types[typeId] = { ...cur, structDone: !cur.structDone };
+    this.saveStateV3(state);
+    this.renderIeltsSectionWorkspace();
+  }
+
+  adjustWt1TypeCount(typeId, delta) {
+    const state = this.getStateV3();
+    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt1Types: {}, wt2Types: {}, masterStories: {}, checklistOpen: false };
+    if (!state.ieltsTopProtocol.wt1Types) state.ieltsTopProtocol.wt1Types = {};
+    const cur = state.ieltsTopProtocol.wt1Types[typeId] || { structDone: false, count: 0 };
+    const nextCount = Math.max(0, (Number(cur.count) || 0) + delta);
+    state.ieltsTopProtocol.wt1Types[typeId] = { ...cur, count: nextCount };
+    this.saveStateV3(state);
+    this.renderIeltsSectionWorkspace();
+  }
+
   toggleWt2TypeStruct(typeId) {
     const state = this.getStateV3();
-    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt2Types: {}, masterStories: {}, checklistOpen: false };
+    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt1Types: {}, wt2Types: {}, masterStories: {}, checklistOpen: false };
     const cur = state.ieltsTopProtocol.wt2Types[typeId] || { structDone: false, count: 0 };
     state.ieltsTopProtocol.wt2Types[typeId] = { ...cur, structDone: !cur.structDone };
     this.saveStateV3(state);
-    this.renderIeltsTopProtocol();
+    this.renderIeltsSectionWorkspace();
   }
 
   adjustWt2TypeCount(typeId, delta) {
     const state = this.getStateV3();
-    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt2Types: {}, masterStories: {}, checklistOpen: false };
+    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt1Types: {}, wt2Types: {}, masterStories: {}, checklistOpen: false };
     const cur = state.ieltsTopProtocol.wt2Types[typeId] || { structDone: false, count: 0 };
     const nextCount = Math.max(0, (Number(cur.count) || 0) + delta);
     state.ieltsTopProtocol.wt2Types[typeId] = { ...cur, count: nextCount };
     this.saveStateV3(state);
-    this.renderIeltsTopProtocol();
+    this.renderIeltsSectionWorkspace();
   }
 
   updateMasterStoryTitle(storyId, title) {
     const state = this.getStateV3();
-    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt2Types: {}, masterStories: {}, checklistOpen: false };
+    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt1Types: {}, wt2Types: {}, masterStories: {}, checklistOpen: false };
     const cur = state.ieltsTopProtocol.masterStories[storyId] || { title: '', rehearsed: false };
     state.ieltsTopProtocol.masterStories[storyId] = { ...cur, title: (title || '').trim() };
     this.saveStateV3(state);
@@ -8959,55 +9652,284 @@ class DiaryApp {
 
   toggleMasterStoryRehearsed(storyId) {
     const state = this.getStateV3();
-    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt2Types: {}, masterStories: {}, checklistOpen: false };
+    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt1Types: {}, wt2Types: {}, masterStories: {}, checklistOpen: false };
     const cur = state.ieltsTopProtocol.masterStories[storyId] || { title: '', rehearsed: false };
     state.ieltsTopProtocol.masterStories[storyId] = { ...cur, rehearsed: !cur.rehearsed };
     this.saveStateV3(state);
-    this.renderIeltsTopProtocol();
+    this.renderIeltsSectionWorkspace();
   }
 
-  toggleIeltsChecklist() {
+  setActiveIeltsSection(secKey) {
+    if (!IELTS_SECTION_ORDER.includes(secKey)) return;
+    this.activeIeltsSection = secKey;
     const state = this.getStateV3();
-    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt2Types: {}, masterStories: {}, checklistOpen: false };
-    state.ieltsTopProtocol.checklistOpen = !state.ieltsTopProtocol.checklistOpen;
+    state.activeIeltsSection = secKey;
     this.saveStateV3(state);
-    this.renderIeltsTopProtocol();
+    localStorage.setItem(this.IELTS_SECTION_KEY, secKey);
+    this.renderIeltsSubtabsNav();
+    this.renderIeltsSectionWorkspace();
   }
 
-  renderIeltsTopProtocol() {
-    const mount = document.getElementById('ieltsTopProtocolMount');
+  renderIeltsSubtabsNav() {
+    const nav = document.getElementById('ieltsSubtabsNav');
+    if (!nav) return;
+
+    nav.innerHTML = IELTS_SECTION_ORDER.map(secKey => {
+      const cfg = IELTS_SECTION_CONFIGS[secKey];
+      const openCount = this.getErrorLogForIeltsSection(secKey).filter(e => !e.closed).length;
+      const isActive = this.activeIeltsSection === secKey;
+      return `
+        <button
+          type="button"
+          class="ielts-subtab-btn ${isActive ? 'active' : ''}"
+          id="ieltsSubtabBtn_${secKey}"
+          role="tab"
+          aria-selected="${isActive ? 'true' : 'false'}"
+          onclick="app.setActiveIeltsSection('${secKey}')"
+        >
+          <span>${this.escapeHtml(cfg.label)}</span>
+          ${openCount > 0 ? `<span class="ielts-subtab-badge" title="Открытых ошибок в секции: ${openCount}">${openCount}</span>` : ''}
+        </button>
+      `;
+    }).join('');
+  }
+
+  buildIeltsVerdictRecommendation(secKey, topType, topReason) {
+    if (!topType || !topReason) {
+      return 'Чистый лист: после ближайшего теста или практики занеси сюда промахи, и система сама подсветит слабое место.';
+    }
+    const typeLabel = topType.label;
+    const reasonLabel = topReason.label;
+
+    if (secKey === 'listening') {
+      if (/mcq/i.test(typeLabel) || /дистрактор/i.test(reasonLabel)) {
+        return 'Сделай 2 сета Part 2–3 MCQ на 1.15x с 3-Step Audio Autopsy: фиксируй контрастные маркеры (but, actually, however) до выбора варианта.';
+      }
+      if (/part\s*4|part\s*1|notes|form/i.test(typeLabel) && /орфограф|ослыша|быстрая/i.test(reasonLabel)) {
+        return '10 мин Micro-Dictation по Part 4 (или Part 1) + проверка ед./мн. числа и орфографии выписанных слов.';
+      }
+      return `Проработай "${typeLabel}" с 3-Step Audio Autopsy (1.2x → без скрипта → скрипт) с акцентом на причину: «${reasonLabel}».`;
+    }
+
+    if (secKey === 'reading') {
+      if (/matching/i.test(typeLabel)) {
+        return `Evidence-Only дрилл по "${typeLabel}" без полного теста: подчёркивай точный парафраз в абзаце перед выбором ответа.`;
+      }
+      if (/t\/f\/ng|y\/n\/ng|false/i.test(typeLabel) || /false и not given/i.test(reasonLabel)) {
+        return 'Разбор 15 вопросов T/F/NG (или Y/N/NG): выписывай рядом цитату-противоречие для False и подтверждай отсутствие факта для Not Given.';
+      }
+      return `Возьми 1 Passage 3 (до 20 мин) в режиме Evidence-Only с фокусом на "${typeLabel}" и устранение причины «${reasonLabel}».`;
+    }
+
+    if (secKey === 'writing1') {
+      return `Возьми последний график (${typeLabel}) и сделай Rewrite Loop по слабому критерию: «${reasonLabel}».`;
+    }
+
+    if (secKey === 'writing2') {
+      return `Возьми последнее эссе (${typeLabel}), сделай 5-мин план с нуля и Rewrite Loop по слабому критерию: «${reasonLabel}».`;
+    }
+
+    if (secKey === 'speaking') {
+      return `Запиши 3 ответа по «${typeLabel}» на диктофон, переслушай и перезапиши без причины «${reasonLabel}».`;
+    }
+
+    return `Точечная проработка "${typeLabel}" с фокусом на «${reasonLabel}».`;
+  }
+
+  computeIeltsSectionAnalysis(secKey) {
+    const items = this.getErrorLogForIeltsSection(secKey);
+    const total = items.length;
+    const openItems = items.filter(e => !e.closed);
+    const openCount = openItems.length;
+    const closedCount = total - openCount;
+
+    const aggregateCounts = (list, field, fallback) => {
+      const counts = new Map();
+      list.forEach(item => {
+        const key = (item[field] || '').trim() || fallback;
+        counts.set(key, (counts.get(key) || 0) + 1);
+      });
+      return Array.from(counts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .map(([label, count]) => ({
+          label,
+          count,
+          percent: list.length === 0 ? 0 : Math.round((count / list.length) * 100)
+        }));
+    };
+
+    const topTypes = aggregateCounts(openItems, 'taskType', 'Общее');
+    const topReasons = aggregateCounts(openItems, 'reason', 'Другое');
+    const topType = topTypes[0] || null;
+    const topReason = topReasons[0] || null;
+    const verdict = this.buildIeltsVerdictRecommendation(secKey, topType, topReason);
+
+    return {
+      total,
+      openCount,
+      closedCount,
+      topTypes,
+      topReasons,
+      topType,
+      topReason,
+      verdict
+    };
+  }
+
+  addIeltsAnalysisTaskToday(secKey) {
+    const cfg = IELTS_SECTION_CONFIGS[secKey];
+    if (!cfg) return;
+    const analysis = this.computeIeltsSectionAnalysis(secKey);
+    const todayISO = this.toISODate(new Date());
+    const targetDate = SELF_STUDY_PLAN_DATA[todayISO]
+      ? todayISO
+      : (this.ieltsSelectedDate || this.ssSelectedDate || MASTER_PLAN_START);
+    const dayObj = SELF_STUDY_PLAN_DATA[targetDate];
+    const preferredSlot = dayObj && Array.isArray(dayObj.slots)
+      ? (dayObj.slots.find(s => s.id === 'slot2' || s.id === 'block2' || s.id === 'slot_evening' || s.id === 'slot1') || dayObj.slots[0])
+      : null;
+    const slotId = preferredSlot ? preferredSlot.id : 'slot2';
+    const taskText = analysis.openCount > 0
+      ? `[${cfg.shortLabel}] ${analysis.verdict}`
+      : `[${cfg.shortLabel}] Практика по протоколу ${cfg.label} + фиксация ошибок в Error Log`;
+
+    this.addSsCustomTask(targetDate, slotId, taskText, cfg.taskTag, 'min');
+    this.showToast(`⚡ Добавлено в задачи (${this.formatShortDateRu(targetDate)})`);
+  }
+
+  onIeltsErrorTypeChange(secKey) {
+    const sel = document.getElementById(`ieltsErrType_${secKey}`);
+    const customInp = document.getElementById(`ieltsErrTypeCustom_${secKey}`);
+    if (!sel || !customInp) return;
+    const isOther = sel.value === '__other__';
+    customInp.style.display = isOther ? 'block' : 'none';
+    if (isOther) customInp.focus();
+  }
+
+  onIeltsErrorReasonChange(secKey) {
+    const sel = document.getElementById(`ieltsErrReason_${secKey}`);
+    const customInp = document.getElementById(`ieltsErrReasonCustom_${secKey}`);
+    if (!sel || !customInp) return;
+    const isCustom = sel.value === '__custom__';
+    customInp.style.display = isCustom ? 'block' : 'none';
+    if (isCustom) customInp.focus();
+  }
+
+  submitIeltsSectionErrorForm(secKey) {
+    const date = document.getElementById(`ieltsErrDate_${secKey}`)?.value;
+    const typeSel = document.getElementById(`ieltsErrType_${secKey}`);
+    const typeCustom = document.getElementById(`ieltsErrTypeCustom_${secKey}`);
+    const summaryInp = document.getElementById(`ieltsErrSummary_${secKey}`);
+    const reasonSel = document.getElementById(`ieltsErrReason_${secKey}`);
+    const reasonCustom = document.getElementById(`ieltsErrReasonCustom_${secKey}`);
+
+    let taskType = typeSel ? typeSel.value : 'Общее';
+    if (taskType === '__other__') {
+      taskType = (typeCustom && typeCustom.value.trim()) || 'Другое';
+    }
+
+    let reason = reasonSel ? reasonSel.value : '';
+    if (reason === '__custom__') {
+      const customText = reasonCustom ? reasonCustom.value.trim() : '';
+      if (!customText) {
+        if (reasonCustom) reasonCustom.focus();
+        this.showToast('Введите свою причину ошибки');
+        return;
+      }
+      this.addIeltsCustomReason(secKey, customText);
+      reason = customText;
+    }
+
+    const summary = summaryInp ? summaryInp.value.trim() : '';
+    if (!summary) return;
+
+    this.addErrorLogEntry({
+      date,
+      subject: 'IELTS',
+      taskType,
+      summary,
+      reason,
+      ieltsSection: secKey
+    });
+    this.renderAllErrorLogs();
+    this.showToast(`📌 Ошибка добавлена в ${IELTS_SECTION_CONFIGS[secKey]?.label || 'IELTS'}`);
+  }
+
+  renderIeltsSectionWorkspace() {
+    const mount = document.getElementById('ieltsSectionWorkspace');
     if (!mount) return;
 
-    const proto = this.getStateV3().ieltsTopProtocol || { wt2Types: {}, masterStories: {}, checklistOpen: false };
-    const wt2Map = proto.wt2Types || {};
-    const storiesMap = proto.masterStories || {};
+    const secKey = IELTS_SECTION_ORDER.includes(this.activeIeltsSection) ? this.activeIeltsSection : 'reading';
+    const cfg = IELTS_SECTION_CONFIGS[secKey];
+    const state = this.getStateV3();
+    const diag = (state.ieltsDiagnostics && state.ieltsDiagnostics[cfg.diagKey]) || {};
+    const proto = state.ieltsTopProtocol || { wt1Types: {}, wt2Types: {}, masterStories: {} };
+    const todayISO = this.toISODate(new Date());
 
-    let wt2StructDone = 0;
-    let wt2TotalEssays = 0;
-    IELTS_WT2_TYPES.forEach(t => {
-      const rec = wt2Map[t.id] || {};
-      if (rec.structDone) wt2StructDone++;
-      wt2TotalEssays += Number(rec.count) || 0;
-    });
-
-    let storiesRehearsed = 0;
-    IELTS_MASTER_STORIES.forEach(s => {
-      const rec = storiesMap[s.id] || {};
-      if (rec.rehearsed) storiesRehearsed++;
-    });
-
-    mount.innerHTML = `
-      <div class="ielts-protocol-head" style="margin-bottom: -2px;">
-        <h3 class="error-log-title">Протокол топ-скореров (8.5–9.0 L/R &bull; 7.0 W/S)</h3>
-        <span class="kpi-sub">WT2 старт: 10.01.2027 &bull; Speaking старт: 21.03.2027</span>
-      </div>
-
-      <div class="ielts-protocol-grid">
-        <!-- 1. Трекер 5 типов Writing Task 2 -->
-        <article class="ielts-protocol-card">
+    let trackerHtml = '';
+    if (secKey === 'reading' || secKey === 'listening') {
+      trackerHtml = `
+        <div>
+          <div class="kpi-sub" style="margin-bottom: 6px;">Фокусы отработки (нажми, чтобы отметить проработанный элемент):</div>
+          <div class="ielts-diag-checks">
+            ${cfg.chips.map(ch => {
+              const active = Boolean(diag[ch]);
+              return `<button type="button" class="ielts-diag-chip ${active ? 'is-active' : ''}" onclick="app.toggleIeltsDiagChip('${cfg.diagKey}', '${this.escapeJs(ch)}')">${active ? '✓ ' : ''}${this.escapeHtml(ch)}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    } else if (secKey === 'writing1') {
+      const wt1Map = proto.wt1Types || {};
+      let wt1Done = 0;
+      let wt1Count = 0;
+      IELTS_WT1_TYPES.forEach(t => {
+        const rec = wt1Map[t.id] || {};
+        if (rec.structDone) wt1Done++;
+        wt1Count += Number(rec.count) || 0;
+      });
+      trackerHtml = `
+        <div class="ielts-protocol-card" style="padding: 10px 12px;">
+          <div class="ielts-protocol-head">
+            <h4 class="ielts-protocol-title">📊 7 типов графиков Writing Task 1</h4>
+            <span class="ielts-target-badge">Освоил: ${wt1Done}/7 &bull; Работ: ${wt1Count}</span>
+          </div>
+          <div class="ielts-wt2-list">
+            ${IELTS_WT1_TYPES.map(t => {
+              const rec = wt1Map[t.id] || { structDone: false, count: 0 };
+              const done = Boolean(rec.structDone);
+              const count = Number(rec.count) || 0;
+              return `
+                <div class="ielts-wt2-row ${done ? 'is-struct-done' : ''}">
+                  <label class="kd-ep-step-label" style="flex: 1;" title="Отметить: Освоил формат">
+                    <input type="checkbox" class="hw-checkbox" ${done ? 'checked' : ''} onchange="app.toggleWt1TypeStruct('${t.id}')" />
+                    <span>${this.escapeHtml(t.label)}</span>
+                  </label>
+                  <div class="ielts-count-ctrl" title="Количество написанных работ WT1">
+                    <button type="button" class="ielts-count-btn" onclick="app.adjustWt1TypeCount('${t.id}', -1)" aria-label="Уменьшить счётчик">&minus;</button>
+                    <span class="ielts-count-val">${count}</span>
+                    <button type="button" class="ielts-count-btn" onclick="app.adjustWt1TypeCount('${t.id}', 1)" aria-label="Увеличить счётчик">+</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    } else if (secKey === 'writing2') {
+      const wt2Map = proto.wt2Types || {};
+      let wt2Done = 0;
+      let wt2Essays = 0;
+      IELTS_WT2_TYPES.forEach(t => {
+        const rec = wt2Map[t.id] || {};
+        if (rec.structDone) wt2Done++;
+        wt2Essays += Number(rec.count) || 0;
+      });
+      trackerHtml = `
+        <div class="ielts-protocol-card" style="padding: 10px 12px;">
           <div class="ielts-protocol-head">
             <h4 class="ielts-protocol-title">✍️ 5 типов Writing Task 2</h4>
-            <span class="ielts-target-badge">Структура: ${wt2StructDone}/5 &bull; Эссе: ${wt2TotalEssays}</span>
+            <span class="ielts-target-badge">Структура: ${wt2Done}/5 &bull; Эссе: ${wt2Essays}</span>
           </div>
           <div class="ielts-wt2-list">
             ${IELTS_WT2_TYPES.map(t => {
@@ -9029,10 +9951,16 @@ class DiaryApp {
               `;
             }).join('')}
           </div>
-        </article>
-
-        <!-- 2. Трекер 12 Master Stories Speaking Part 2 -->
-        <article class="ielts-protocol-card">
+        </div>
+      `;
+    } else if (secKey === 'speaking') {
+      const storiesMap = proto.masterStories || {};
+      let storiesRehearsed = 0;
+      IELTS_MASTER_STORIES.forEach(s => {
+        if ((storiesMap[s.id] || {}).rehearsed) storiesRehearsed++;
+      });
+      trackerHtml = `
+        <div class="ielts-protocol-card" style="padding: 10px 12px;">
           <div class="ielts-protocol-head">
             <h4 class="ielts-protocol-title">🎙️ 12 Master Stories (Speaking Part 2)</h4>
             <span class="ielts-target-badge">${storiesRehearsed} / 12 на диктофон</span>
@@ -9061,31 +9989,149 @@ class DiaryApp {
               `;
             }).join('')}
           </div>
-        </article>
-      </div>
+        </div>
+      `;
+    }
 
-      <!-- 3. Памятка-чеклист активного разбора (сворачиваемый блок) -->
-      <article class="ielts-protocol-card">
-        <button type="button" class="ielts-checklist-toggle" onclick="app.toggleIeltsChecklist()" aria-expanded="${proto.checklistOpen ? 'true' : 'false'}">
-          <span>📋 Памятка-чеклист активного разбора (L 8.5–9.0 · R 8.5–9.0 · W 6.5–7.0 · S 6.5–7.0)</span>
-          <span>${proto.checklistOpen ? '▲ Свернуть' : '▼ Развернуть'}</span>
-        </button>
-        ${proto.checklistOpen ? `
-          <div class="ielts-checklist-grid">
-            <div class="ielts-checklist-item">
-              <strong>L (8.5–9.0):</strong> <code>1.15x–1.25x</code> на Part 3–4 &rarr; <strong>3-Step Audio Autopsy</strong> (тест &rarr; переслушать без скрипта &rarr; скрипт и дистракторы) &rarr; <strong>Micro-Dictation</strong> 30–45 сек.
-            </div>
-            <div class="ielts-checklist-item">
-              <strong>R (8.5–9.0):</strong> тайминг <code>15–18–22 (+5 мин)</code> &rarr; правило <strong>Evidence-Only</strong> (запрет угадывать) &rarr; парафраз-таблица в Error Log.
-            </div>
-            <div class="ielts-checklist-item">
-              <strong>W (6.5–7.0):</strong> 5-мин план до письма &rarr; самоаудит <code>TR/CC/LR/GRA</code> &rarr; <strong>Rewrite Loop</strong> (переписать слабый абзац заново на следующий день).
-            </div>
-            <div class="ielts-checklist-item">
-              <strong>S (6.5–7.0):</strong> запись на диктофон &rarr; прослушка и правка пауз/времён &rarr; <code>AREA</code> (Part 1), <code>12 Master Stories</code> (Part 2), <code>PEEC</code> (Part 3).
-            </div>
+    const analysis = this.computeIeltsSectionAnalysis(secKey);
+    const renderMiniBars = (arr, emptyMsg) => {
+      if (!arr || arr.length === 0) return `<div class="kpi-sub">${emptyMsg}</div>`;
+      return arr.slice(0, 5).map(item => `
+        <div class="error-reason-stat">
+          <div class="error-reason-top">
+            <span>${this.escapeHtml(item.label)}</span>
+            <span class="error-reason-pct">${item.percent}% (${item.count})</span>
           </div>
-        ` : ''}
+          <div class="error-reason-track">
+            <div class="error-reason-fill" style="width: ${item.percent}%;"></div>
+          </div>
+        </div>
+      `).join('');
+    };
+
+    const items = this.getErrorLogForIeltsSection(secKey);
+    const customReasons = (state.ieltsCustomReasons && Array.isArray(state.ieltsCustomReasons[secKey]))
+      ? state.ieltsCustomReasons[secKey]
+      : [];
+    const allReasons = [...cfg.reasons, ...customReasons.filter(r => !cfg.reasons.includes(r))];
+
+    mount.innerHTML = `
+      <!-- Блок А. План, протокол и трекер секции -->
+      <article class="ielts-workspace-card">
+        <div class="ielts-workspace-head">
+          <div>
+            <h3 class="ielts-workspace-title">${this.escapeHtml(cfg.label)} • Протокол и трекер</h3>
+            <div class="kpi-sub">${this.escapeHtml(cfg.subtitle)}</div>
+          </div>
+          <span class="ielts-target-badge">${this.escapeHtml(cfg.target)}</span>
+        </div>
+
+        <div class="ielts-protocol-steps">
+          ${cfg.protocolSteps.map(step => `<span class="ielts-protocol-step-pill">${this.escapeHtml(step)}</span>`).join('')}
+        </div>
+
+        ${trackerHtml}
+
+        <div class="ielts-phase-strip">
+          ${cfg.phases.map(p => `
+            <div class="ielts-phase-box">
+              <strong>${this.escapeHtml(p.period)}</strong>
+              <span>${this.escapeHtml(p.text)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </article>
+
+      <!-- Блок Б. Авто-анализ ошибок и план работы -->
+      <article class="ielts-auto-analysis">
+        <div class="ielts-analysis-head">
+          <div>
+            <h3 class="error-log-title">Авто-анализ ошибок и план работы (${this.escapeHtml(cfg.label)})</h3>
+            <div class="kpi-sub">Аналитика пересчитывается автоматически по открытым ошибкам этой секции</div>
+          </div>
+          <div class="ielts-analysis-counters">
+            <span class="ielts-stat-chip">Всего: ${analysis.total}</span>
+            <span class="ielts-stat-chip is-open">Открыто: ${analysis.openCount}</span>
+            <span class="ielts-stat-chip is-closed">Закрыто: ${analysis.closedCount}</span>
+          </div>
+        </div>
+
+        <div class="ielts-analysis-grid">
+          <div class="ielts-analysis-col">
+            <div class="ielts-analysis-col-title">Топ проблемных типов заданий (открытые)</div>
+            ${renderMiniBars(analysis.topTypes, 'Нет открытых ошибок по типам заданий')}
+          </div>
+          <div class="ielts-analysis-col">
+            <div class="ielts-analysis-col-title">Топ причин потери баллов (открытые)</div>
+            ${renderMiniBars(analysis.topReasons, 'Нет открытых причин потери баллов')}
+          </div>
+        </div>
+
+        <div class="ielts-verdict-box ${analysis.openCount === 0 ? 'is-clean' : ''}">
+          <div class="ielts-verdict-copy">
+            <strong>Что делать сейчас${analysis.topType ? ` • #1 ${this.escapeHtml(analysis.topType.label)} + ${this.escapeHtml(analysis.topReason?.label || '')}` : ''}</strong>
+            <span>${this.escapeHtml(analysis.verdict)}</span>
+          </div>
+          <button type="button" class="ielts-verdict-btn" onclick="app.addIeltsAnalysisTaskToday('${secKey}')" title="Добавить рекомендацию как задачу на сегодня">
+            <span>⚡ В задачи сегодня</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Блок В. Изолированный Error Log секции -->
+      <article class="error-log-card">
+        <div class="error-log-header">
+          <div>
+            <h3 class="error-log-title">Error Log — ${this.escapeHtml(cfg.label)}</h3>
+            <div class="kpi-sub">Показаны и добавляются записи только для секции ${this.escapeHtml(cfg.label)}</div>
+          </div>
+        </div>
+
+        <form class="ielts-err-form" onsubmit="event.preventDefault(); app.submitIeltsSectionErrorForm('${secKey}')">
+          <input type="date" id="ieltsErrDate_${secKey}" class="error-log-input" value="${todayISO}" required />
+
+          <div class="ielts-err-field-col">
+            <select id="ieltsErrType_${secKey}" class="error-log-select" onchange="app.onIeltsErrorTypeChange('${secKey}')" aria-label="Тип задания">
+              ${cfg.taskTypes.map(t => `<option value="${this.escapeHtml(t)}">${this.escapeHtml(t)}</option>`).join('')}
+              <option value="__other__">Другое (ввести вручную)</option>
+            </select>
+            <input type="text" id="ieltsErrTypeCustom_${secKey}" class="error-log-input ielts-err-custom-input" placeholder="Свой тип задания..." style="display: none;" />
+          </div>
+
+          <input type="text" id="ieltsErrSummary_${secKey}" class="error-log-input" placeholder="Суть ошибки / парафраз / правильный вариант..." required />
+
+          <div class="ielts-err-field-col">
+            <select id="ieltsErrReason_${secKey}" class="error-log-select" onchange="app.onIeltsErrorReasonChange('${secKey}')" aria-label="Причина ошибки">
+              ${allReasons.map(r => `<option value="${this.escapeHtml(r)}">${this.escapeHtml(r)}</option>`).join('')}
+              <option value="__custom__">+ Своя причина...</option>
+            </select>
+            <input type="text" id="ieltsErrReasonCustom_${secKey}" class="error-log-input ielts-err-custom-input" placeholder="Новая причина (сохранится)..." style="display: none;" />
+          </div>
+
+          <button type="submit" class="error-log-submit">+ Добавить</button>
+        </form>
+
+        <div class="error-log-list">
+          ${items.length === 0
+            ? `<div class="kpi-sub">В секции ${this.escapeHtml(cfg.label)} записей пока нет.</div>`
+            : items.map(e => `
+              <div class="error-log-row ${e.closed ? 'is-closed' : ''}">
+                <div class="error-log-row-main">
+                  <input type="checkbox" ${e.closed ? 'checked' : ''} onchange="app.toggleErrorLogClosed('${e.id}'); app.renderAllErrorLogs();" title="Закрыто / Проработано" />
+                  <span class="kpi-sub">${this.formatShortDateRu(e.date)}</span>
+                  <span class="error-log-pill">${this.escapeHtml(e.taskType)}</span>
+                  <span>${this.escapeHtml(e.summary)}</span>
+                  <span class="error-log-reason-pill">${this.escapeHtml(e.reason)}</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                  <select class="ielts-err-sec-select" onchange="app.changeErrorLogSection('${e.id}', this.value)" title="Перенести запись в другую секцию IELTS" aria-label="Секция IELTS">
+                    ${IELTS_SECTION_ORDER.map(sk => `<option value="${sk}" ${sk === secKey ? 'selected' : ''}>${IELTS_SECTION_CONFIGS[sk].shortLabel}</option>`).join('')}
+                  </select>
+                  <button type="button" class="rollover-btn is-danger" onclick="app.deleteErrorLogEntry('${e.id}'); app.renderAllErrorLogs();" title="Удалить запись">&times;</button>
+                </div>
+              </div>
+            `).join('')}
+        </div>
       </article>
     `;
   }
@@ -9098,10 +10144,12 @@ class DiaryApp {
     const cdTag = document.getElementById('ieltsCountdownTag');
     if (cdTag) cdTag.textContent = daysLeft > 0 ? `До 10.06.2027: ${daysLeft} дн.` : 'Окно 10–14.06.2027';
 
-    this.renderIeltsDiagnostics();
     this.renderIeltsMocksPanel();
-    this.renderErrorLogPanel('ieltsErrorLogMount', 'IELTS');
-    this.renderIeltsTopProtocol();
+    this.renderIeltsSubtabsNav();
+    this.renderIeltsSectionWorkspace();
+    if (typeof this.renderDayModeBar === 'function') {
+      this.renderDayModeBar('ielts', 'ieltsDayModeBar');
+    }
 
     const btnW = document.getElementById('ieltsBtnViewWeek');
     const btnM = document.getElementById('ieltsBtnViewMonth');
@@ -9124,10 +10172,19 @@ class DiaryApp {
     const countIeltsDay = (day) => {
       let tot = 0;
       let done = 0;
+      const dayMode = this.getDayMode(day.date);
       (day.slots || []).forEach(slot => {
-        (slot.tasks || []).filter(t => this.isIeltsTask(t)).forEach(t => {
+        const ieltsTasks = (slot.tasks || []).filter(t => this.isIeltsTask(t));
+        const visibleTasks = this.filterSlotTasksByMode(ieltsTasks, dayMode, slot.id);
+        const customs = ((userData.customTasks && userData.customTasks[`${day.date}_${slot.id}`]) || [])
+          .filter(t => this.isIeltsTask(t));
+        visibleTasks.forEach(t => {
           tot++;
           if (this.isTaskCompleted(t.id, userData)) done++;
+        });
+        customs.forEach(t => {
+          tot++;
+          if (t.done || this.isTaskCompleted(t.id, userData)) done++;
         });
       });
       return { tot, done };
@@ -9157,7 +10214,7 @@ class DiaryApp {
         ieltsTotal += st.tot;
         ieltsDone += st.done;
       });
-      this.renderIeltsDaysGrid(cM, days, userData);
+      this.renderUnifiedMonthView(cM, this.ieltsMonthIndex, 'ielts', userData);
     } else {
       const day = SELF_STUDY_PLAN_DATA[this.ieltsSelectedDate] || Object.values(SELF_STUDY_PLAN_DATA)[0];
       if (day) {
@@ -9194,18 +10251,24 @@ class DiaryApp {
     const todayISO = this.toISODate(new Date());
 
     days.forEach(day => {
-      const ieltsSlots = (day.slots || []).map(slot => ({
-        ...slot,
-        tasks: (slot.tasks || []).filter(t => this.isIeltsTask(t))
-      })).filter(slot => slot.tasks.length > 0);
-
-      if (ieltsSlots.length === 0) return;
+      const dayMode = this.getDayMode(day.date);
+      const ieltsSlots = (day.slots || []).map(slot => {
+        const presets = this.filterSlotTasksByMode((slot.tasks || []).filter(t => this.isIeltsTask(t)), dayMode, slot.id)
+          .map(t => ({ ...t, _isCustom: false }));
+        const customs = ((userData.customTasks && userData.customTasks[`${day.date}_${slot.id}`]) || [])
+          .filter(t => this.isIeltsTask(t))
+          .map(t => ({ ...t, _isCustom: true }));
+        return {
+          ...slot,
+          tasks: [...presets, ...customs]
+        };
+      }).filter(slot => slot.tasks.length > 0);
 
       let tot = 0;
       let done = 0;
       ieltsSlots.forEach(s => s.tasks.forEach(t => {
         tot++;
-        if (this.isTaskCompleted(t.id, userData)) done++;
+        if (t._isCustom ? (t.done || this.isTaskCompleted(t.id, userData)) : this.isTaskCompleted(t.id, userData)) done++;
       }));
 
       const card = document.createElement('article');
@@ -9215,23 +10278,25 @@ class DiaryApp {
           <div class="ss-day-title-group">
             <span class="ss-day-name">${day.dayName}</span>
             <span class="ss-day-date">${this.formatShortDateRu(day.date)}</span>
+            <button type="button" class="ss-rollover-day-btn" onclick="event.stopPropagation(); app.moveDayTasksToRollover('${day.date}', 'ielts')" title="Перенести невыполненные задачи IELTS дня в Буфер / Долги" aria-label="Перенести задачи дня в Буфер / Долги">↪</button>
           </div>
           <div class="ss-day-meta-group">
+            <button type="button" class="kpi-mode-chip is-clickable" onclick="app.cycleDayMode('${day.date}')" title="Кликните, чтобы переключить режим дня (MIN / 100% / 200%)">${dayMode === 'min' ? 'MIN' : (dayMode === '200' ? '200%' : '100%')}</button>
             <span class="ss-day-progress-pill ${tot > 0 && done === tot ? 'is-complete' : ''}">${done}/${tot}</span>
           </div>
         </div>
         <div class="ss-day-body">
-          ${ieltsSlots.map(slot => `
+          ${ieltsSlots.length > 0 ? ieltsSlots.map(slot => `
             <div class="ss-slot-block">
               <div class="ss-slot-header">
                 <span class="ss-slot-title-text"><span>📘</span><span>${this.escapeHtml(slot.title)}</span></span>
                 <span class="ss-slot-duration-badge">${slot.duration}</span>
               </div>
               <div class="ss-tasks-list">
-                ${slot.tasks.map(t => this.renderSsTaskItemHtml(t, false, day.date, slot.id, userData)).join('')}
+                ${slot.tasks.map(t => this.renderSsTaskItemHtml(t, Boolean(t._isCustom), day.date, slot.id, userData)).join('')}
               </div>
             </div>
-          `).join('')}
+          `).join('') : `<div style="padding: 12px; text-align: center; color: var(--text-muted); font-size: 12px;">В режиме <strong>${dayMode.toUpperCase()}</strong> обязательных IELTS-задач нет.</div>`}
         </div>
       `;
       grid.appendChild(card);
