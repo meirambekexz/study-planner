@@ -451,7 +451,7 @@ const PHASE_RULES = [
     start: "2027-01-11",
     end: "2027-01-31",
     title: "Старт 3-й четверти",
-    milestone: "Старт 3-й четверти • Контекстный Vocab (IELTS R/L + AWL) • M. Hewings • WT2 & Speaking • Финиш AP Unit 6",
+    milestone: "Старт 3-й четверти • Контекстный Vocab (IELTS R/L + AWL) • M. Hewings • WT2 активен • Финиш AP Unit 6",
     isBreak3Blocks: false,
     sorWindow: false,
     apPriority: false
@@ -531,7 +531,7 @@ const PHASE_RULES = [
     start: "2027-06-10",
     end: "2027-06-14",
     title: "Окно экзамена IELTS Academic",
-    milestone: "🎯 10–14.06.2027: Окно экзамена IELTS Academic (L/R 8.0+, W/S 7.0+)",
+    milestone: "🎯 10–14.06.2027: Окно экзамена IELTS Academic (L/R 8.5–9.0, W/S 6.5–7.0, Overall 7.5–8.0)",
     isBreak3Blocks: false,
     sorWindow: false,
     apPriority: false
@@ -956,11 +956,766 @@ function buildApDateAssignments() {
   return map;
 }
 
+const IELTS_WT2_TYPES = [
+  { id: 'opinion', label: 'Opinion (Agree/Disagree)' },
+  { id: 'discussion', label: 'Discussion (Both views)' },
+  { id: 'adv_dis', label: 'Advantages / Disadvantages' },
+  { id: 'prob_sol', label: 'Problem / Solution' },
+  { id: 'two_part', label: 'Two-part Question' }
+];
+
+const IELTS_MASTER_STORIES = [
+  { id: 1, label: '1) Вдохновляющий человек' },
+  { id: 2, label: '2) Место/город' },
+  { id: 3, label: '3) Важное событие/победа' },
+  { id: 4, label: '4) Трудное решение/ошибка' },
+  { id: 5, label: '5) Полезное приложение/вещь' },
+  { id: 6, label: '6) Навык, которому научился' },
+  { id: 7, label: '7) Книга/фильм/дорама' },
+  { id: 8, label: '8) Учебный/пет-проект' },
+  { id: 9, label: '9) Спорт/физическая цель' },
+  { id: 10, label: '10) Поездка/путешествие' },
+  { id: 11, label: '11) Помощь кому-то / волонтёрство' },
+  { id: 12, label: '12) Цель на будущее' }
+];
+
+const KOREAN_ROADMAP = [
+  {
+    badge: "Месяцы 1–3",
+    title: "База и вход в дорамы (Хангыль + 500 частых слов)",
+    desc: "Хэёчхе (-아요/-어요), панмаль, 3 времени. Метод: Korean → EN (RU). Просмотр ромкомов/школьных дорам с двойными сабами (KR+EN) + shadowing."
+  },
+  {
+    badge: "Месяцы 4–9",
+    title: "Разговорная база и погружение (1 500 слов)",
+    desc: "TTMIK Levels 2–4, косвенная речь (-다고/-냐고), разговорные сокращения (그건, 뭘). Переход на KR-only субтитры в знакомых сценах + подкаст TTMIK Iyagi."
+  },
+  {
+    badge: "Месяцы 10–18+",
+    title: "Свободные дорамы (TOPIK 3–4, 2 500–4 000 слов)",
+    desc: "Sentence mining сложных жанров, просмотр повседневных дорам без субтитров и пересказ сцен вслух."
+  }
+];
+
+const KOREAN_RESOURCES = [
+  {
+    title: "1. Старт (Хангыль и чтение)",
+    items: [
+      "Метод связки: Korean → EN (RU только если английское слово незнакомое)",
+      "Go! Billy Korean — YouTube: Learn Hangul in 90 Minutes",
+      "HowToStudyKorean — Unit 0 (патчим и ассимиляция)",
+      "King Sejong Institute — базовые курсы"
+    ]
+  },
+  {
+    title: "2. Грамматика (база → средний)",
+    items: [
+      "Talk To Me In Korean (TTMIK) — Levels 1–5",
+      "Go! Billy Korean — учебник и видеоразборы"
+    ]
+  },
+  {
+    title: "3. Словарь и интервальное повторение",
+    items: [
+      "Naver Dictionary — KR-EN с озвучкой",
+      "Papago — точный перевод фраз (KR → EN, при необходимости RU)",
+      "Anki — Evita Core 500/2000 + личная колода Sentence Mining из дорам"
+    ]
+  },
+  {
+    title: "4. Дорамы и аудирование",
+    items: [
+      "Language Reactor — двойные сабы (KR+EN) для YouTube / Netflix",
+      "Rakuten Viki (Learn Mode) — разбор сцен по репликам",
+      "TTMIK Iyagi (подкасты) • YouTube / Netflix shadowing (Korean → EN / RU)"
+    ]
+  }
+];
+
+const KOREAN_STAGES_META = [
+  { id: 1, label: "Этап 1: Старт (27–29.12.2026)", desc: "По 30 мин/день: хангыль, патчим и первые 15 слов из дорам" },
+  { id: 2, label: "Этап 2: Новогодний отдых (30.12 – 02.01)", desc: "Полная пауза без учебников и карточек" },
+  { id: 3, label: "Этап 3: Интенсив (03–09.01.2027)", desc: "По 1–1,5 ч/день: 30–40 мин теория + 20–25 мин слова + 20–25 мин сцена" },
+  { id: 4, label: "Этап 4: Ритм 2 ч/нед (с 10.01.2027)", desc: "Ср, Чт, Сб, Вс по 30 мин (KR → EN/RU) • AP пауза: 14.04–10.05" }
+];
+
+const KDRAMA_TASK_PRESETS = [
+  "💪 Физ. сет / прыжок 15 мин",
+  "📐 AP тест / 2 задачи (20 мин)",
+  "🎧 IELTS 1 пассаж / часть (20 мин)",
+  "🇰🇷 Корейский 20 мин",
+  "✍️ Своё задание ≤25 мин"
+];
+
+const KDRAMA_CATALOG = [
+  // Приоритет 1 — смотреть первыми (старт с 11.01.2027)
+  { id: "kd_dear_x", title: "Dear X", episodes: 12, priority: 1 },
+  { id: "kd_perfect_crown", title: "Perfect Crown", episodes: 12, priority: 1 },
+  { id: "kd_resident_playbook", title: "Resident Playbook", episodes: 12, priority: 1 },
+  { id: "kd_my_demon", title: "My Demon", episodes: 16, priority: 1 },
+  { id: "kd_sweet_home", title: "Милый дом (Sweet Home S1–S3)", episodes: 28, priority: 1, partsNote: "S1: 1–10 • S2: 11–20 • S3: 21–28" },
+  { id: "kd_red_sky", title: "Lovers of the Red Sky", episodes: 16, priority: 1 },
+  { id: "kd_glory", title: "Слава (The Glory, ч. 1–2)", episodes: 16, priority: 1, partsNote: "ч. 1: 1–8 • ч. 2: 9–16" },
+  // Приоритет 2 — основная очередь
+  { id: "kd_moving", title: "В движении (Moving)", episodes: 20, priority: 2 },
+  { id: "kd_psycho", title: "Псих, но всё в порядке", episodes: 16, priority: 2 },
+  { id: "kd_undercover_love", title: "Любовь под прикрытием", episodes: 12, priority: 2 },
+  { id: "kd_recharge", title: "Подзаряди меня (Take Charge of My Heart / Recharge Me, 2026)", episodes: 10, priority: 2, rating: "~8.0" },
+  { id: "kd_soundtrack", title: "Саундтрек (Soundtrack)", episodes: 4, priority: 2 },
+  { id: "kd_family_choice", title: "Семья по выбору (Family by Choice, 2024)", episodes: 16, priority: 2, rating: "~8.2" },
+  { id: "kd_watermelon", title: "Мерцающий арбуз (Twinkling Watermelon, 2023)", episodes: 16, priority: 2, rating: "~8.9" },
+  { id: "kd_lovely_runner", title: "Хватай Сон-джэ и беги (Lovely Runner, 2024)", episodes: 16, priority: 2, rating: "~8.8" },
+  { id: "kd_2521", title: "Двадцать пять, двадцать один / 2521 (2022)", episodes: 16, priority: 2, rating: "~8.7" },
+  { id: "kd_dots", title: "Потомки солнца (Descendants of the Sun, 2016)", episodes: 16, priority: 2, rating: "~8.3" },
+  { id: "kd_kingdom", title: "Королевство (Kingdom, S1–S2)", episodes: 12, priority: 2, partsNote: "S1: 1–6 • S2: 7–12", rating: "~8.2" },
+  { id: "kd_shop_killers", title: "Магазин для убийц (A Shop for Killers, 2024)", episodes: 8, priority: 2, rating: "~8.1" },
+  { id: "kd_queen_mantis", title: "Богомол: Первородный грех (Queen Mantis, 2025)", episodes: 8, priority: 2, rating: "~8.1" },
+  { id: "kd_strangers_hell", title: "Незнакомцы из ада (Strangers from Hell, 2019)", episodes: 10, priority: 2, rating: "~8.1" },
+  { id: "kd_light_shop", title: "Магазин ламп (Light Shop, 2024)", episodes: 8, priority: 2, rating: "~8.0" }
+];
+
+function buildKoreanPlan() {
+  const plan = {};
+  const toIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  const parseIso = (s) => {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(y, m - 1, d, 0, 0, 0, 0);
+  };
+
+  const fixedDays = {
+    "2026-12-27": { stage: 1, time: "19:30 – 20:00", dur: "30 мин", text: "10 базовых гласных (ㅏ,ㅓ,ㅗ,ㅜ,ㅡ,ㅣ,ㅑ,ㅕ,ㅛ,ㅠ) + 7 согласных (ㄱ,ㄴ,ㄷ,ㄹ,ㅁ,ㅂ,ㅅ), чтение слогов (가,나,다,마,바,사)" },
+    "2026-12-28": { stage: 1, time: "19:30 – 20:00", dur: "30 мин", text: "Оставшиеся 7 согласных (ㅇ,ㅈ,ㅊ,ㅋ,ㅌ,ㅍ,ㅎ), придыхательные и двойные (ㄲ,ㄸ,ㅃ,ㅆ,ㅉ), различение 가 / 카 / 까" },
+    "2026-12-29": { stage: 1, time: "19:30 – 20:00", dur: "30 мин", text: "Сложные гласные (ㅐ,ㅔ,ㅘ,ㅝ,ㅟ,ㅢ) + патчим (밥, 집, 한국) + 15 слов из дорам (사랑, 친구, 학교, 진짜, 대박 и др.)" },
+    "2026-12-30": { stage: 2, rest: true, time: "Весь день", dur: "Пауза", text: "Новогодний отдых: полная пауза без учебников и карточек" },
+    "2026-12-31": { stage: 2, rest: true, time: "Весь день", dur: "Пауза", text: "Новогодний отдых: полная пауза без учебников и карточек" },
+    "2027-01-01": { stage: 2, rest: true, time: "Весь день", dur: "Пауза", text: "Новогодний отдых: полная пауза без учебников и карточек" },
+    "2027-01-02": { stage: 2, rest: true, time: "Весь день", dur: "Пауза", text: "Новогодний отдых: полная пауза без учебников и карточек" },
+    "2027-01-03": { stage: 3, time: "18:30 – 19:45", dur: "75 мин", text: "Повтор хангыля, озвончение/ассимиляция (입니다), 20 базовых глаголов (가다, 오다, 먹다, 마시다, 보다, 듣다, 하다, 알다, 모르다 и др.)" },
+    "2027-01-04": { stage: 3, time: "18:30 – 19:45", dur: "75 мин", text: "Порядок слов SOV + частицы 은/는, 이/가, 을/를 + 10 фраз о себе (30–40м теория + 20м слова + 20м сцена)" },
+    "2027-01-05": { stage: 3, time: "18:30 – 19:45", dur: "75 мин", text: "Настоящее время хэёчхе (-아요 / -어요) + переход в панмаль (убрать -요)" },
+    "2027-01-06": { stage: 3, time: "18:30 – 19:45", dur: "75 мин", text: "Отрицание (안, 못), вопрос, 있다 / 없다 + разбор 1–2 мин диалога с корейскими субтитрами" },
+    "2027-01-07": { stage: 3, time: "18:30 – 19:45", dur: "75 мин", text: "Прошедшее время (-았어요 / -었어요), связки 에, 에서, 부터, 까지 + повтор слов недели вслух" },
+    "2027-01-08": { stage: 3, time: "18:30 – 19:45", dur: "75 мин", text: "Разговорные окончания из дорам (-지, -거든, -는데, -(으)니까) + работа со сценой" },
+    "2027-01-09": { stage: 3, time: "18:30 – 19:45", dur: "75 мин", text: "Практика без новой теории: 5–10 мин современной дорамы (двойные сабы → только корейские)" }
+  };
+
+  const masterStartDt = parseIso(MASTER_PLAN_START);
+  const startDt = parseIso("2026-12-27");
+  const endDt = parseIso(MASTER_PLAN_END);
+
+  for (let cur = new Date(startDt); cur <= endDt; cur.setDate(cur.getDate() + 1)) {
+    const iso = toIso(cur);
+    const dayKey = DAY_KEYS[cur.getDay()];
+    const dayName = DAY_NAMES[dayKey];
+    const diffMasterDays = Math.floor((cur.getTime() - masterStartDt.getTime()) / 86400000);
+    const weekIndex = diffMasterDays >= 0 ? Math.floor(diffMasterDays / 7) : -1;
+
+    if (fixedDays[iso]) {
+      const cfg = fixedDays[iso];
+      plan[iso] = {
+        date: iso,
+        dayKey,
+        dayName,
+        stage: cfg.stage,
+        weekIndex,
+        isWeekend: dayKey === "Sat" || dayKey === "Sun",
+        isRestDay: Boolean(cfg.rest),
+        milestone: cfg.stage === 1
+          ? "Этап 1 • Старт перед НГ (30 мин)"
+          : (cfg.stage === 2 ? "Этап 2 • Новогодняя пауза" : "Этап 3 • Интенсив (1–1,5 ч)"),
+        slots: [
+          {
+            id: "slot_korean",
+            num: 1,
+            title: cfg.rest ? "Новогодний отдых" : `KOREAN • ${cfg.time}`,
+            time: cfg.time,
+            duration: cfg.dur,
+            tasks: [
+              {
+                id: `kr_${iso}`,
+                tag: cfg.rest ? "Leisure" : "Korean",
+                text: cfg.text,
+                tier: "100",
+                tab: "korean"
+              }
+            ]
+          }
+        ]
+      };
+      continue;
+    }
+
+    // Этап 4 (с 10.01.2027): перерыв перед AP Calculus BC (14.04–10.05) + ритм 2 ч/нед (Ср, Чт, Сб, Вс)
+    if (iso >= "2027-04-14" && iso <= "2027-05-10") {
+      plan[iso] = {
+        date: iso,
+        dayKey,
+        dayName,
+        stage: 4,
+        weekIndex,
+        isApBreak: true,
+        autoCompleted: true,
+        isWeekend: dayKey === "Sat" || dayKey === "Sun",
+        isRestDay: true,
+        milestone: "⏸️ Перерыв • Приоритет AP Calculus BC (автогалочка)",
+        slots: [
+          {
+            id: "slot_korean",
+            num: 1,
+            title: "KOREAN • Перерыв перед AP",
+            time: "Пауза",
+            duration: "Пауза",
+            tasks: [
+              {
+                id: `kr_${iso}`,
+                tag: "Korean",
+                text: "Перерыв перед AP Calculus BC: корейский на паузе, задача отмечена автоматически",
+                tier: "100",
+                tab: "korean",
+                autoCompleted: true
+              }
+            ]
+          }
+        ]
+      };
+      continue;
+    }
+
+    if (["Wed", "Thu", "Sat", "Sun"].includes(dayKey)) {
+      let text = "";
+      if (dayKey === "Wed") {
+        text = "TTMIK (1 тема) + 5 живых фраз вслух (KR → EN, если непонятно — RU)";
+      } else if (dayKey === "Thu") {
+        text = "Anki (Evita / свои карточки): 15–20 слов KR → EN (RU) + shadowing примеров";
+      } else if (dayKey === "Sat") {
+        text = "Sentence Mining: разбор 2–3 мин сцены из дорамы (KR+EN сабы) + выписать 3–5 фраз в тетрадь/Anki";
+      } else {
+        text = "Повтор Anki за неделю + пересмотр субботней сцены с KR-сабами или без текста (shadowing)";
+      }
+
+      const time = (dayKey === "Sat" || dayKey === "Sun") ? "19:30 – 20:00" : "21:10 – 21:40";
+      const dur = "30 мин";
+
+      plan[iso] = {
+        date: iso,
+        dayKey,
+        dayName,
+        stage: 4,
+        weekIndex,
+        isApBreak: false,
+        autoCompleted: false,
+        isWeekend: dayKey === "Sat" || dayKey === "Sun",
+        isRestDay: false,
+        milestone: "Этап 4 • Погружение 2 ч/нед (KR → EN / RU)",
+        slots: [
+          {
+            id: "slot_korean",
+            num: 1,
+            title: `KOREAN • ${time}`,
+            time,
+            duration: dur,
+            tasks: [
+              {
+                id: `kr_${iso}`,
+                tag: "Korean",
+                text,
+                tier: "100",
+                tab: "korean"
+              }
+            ]
+          }
+        ]
+      };
+    }
+  }
+
+  return plan;
+}
+
+function buildIeltsDayConfig(ctx) {
+  const {
+    iso,
+    dayKey,
+    dayCursor,
+    phase,
+    apTaskObj,
+    wt1Focus,
+    wt2Focus,
+    vocabTaskText,
+    grammarTaskText
+  } = ctx;
+
+  const wt2Active = (iso >= "2027-01-10" && iso <= "2027-06-10");
+  const speakingActive = (iso >= "2027-03-21" && iso <= "2027-06-10");
+  const isFinalLight = (iso === "2027-06-08" || iso === "2027-06-09");
+  const isIeltsExamDay = (iso === "2027-06-10");
+  const isPostExamReserve = (iso >= "2027-06-11");
+
+  const effectiveVocabText = phase.apPriority
+    ? "IELTS MIN (15 мин): утренний повтор AWL и парафразов из Error Log"
+    : vocabTaskText;
+
+  if (isIeltsExamDay) {
+    return {
+      mode: "exam",
+      slots: [
+        {
+          id: "slot1",
+          num: 1,
+          title: "Утро • Лёгкая разминка (07:30 – 07:50 | 20 мин)",
+          time: "07:30 – 07:50",
+          duration: "20 мин",
+          tasks: [{ id: `ss_voc_${iso}`, tag: "Vocabulary", text: "Лёгкая разминка: просмотр ключевых парафразов и AWL (10–15 мин)", tier: "min", isMinCore: true }]
+        },
+        {
+          id: "slot2",
+          num: 2,
+          title: "Экзамен • IELTS Academic (09:00 – 13:00)",
+          time: "09:00 – 13:00",
+          duration: "4 ч",
+          tasks: [
+            {
+              id: "ielts_exam_day_2027_06_10",
+              tag: "Full Test",
+              text: "🎯 ЭКЗАМЕН IELTS Academic (Цель: L/R 8.5–9.0, W/S 6.5–7.0, Overall 7.5–8.0)",
+              tier: "min",
+              isMinCore: true
+            }
+          ]
+        },
+        {
+          id: "slot_evening",
+          num: 3,
+          title: "Вечер • Speaking разминка / рефлексия (19:00 – 20:00)",
+          time: "19:00 – 20:00",
+          duration: "60 мин",
+          tasks: [
+            { id: `ielts_sp_${iso}`, tag: "Speaking", text: "Speaking разминка: 12 Master Stories + PEEC (если устная часть в другой день окна)", tier: "100" },
+            { id: `ielts_err_${iso}`, tag: "Error Analysis", text: "Финальная рефлексия дня и закрытие трека подготовки", tier: "100" }
+          ]
+        }
+      ]
+    };
+  }
+
+  if (isPostExamReserve) {
+    return {
+      mode: "post_reserve",
+      slots: [
+        {
+          id: "slot1",
+          num: 1,
+          title: "Утро • Свободное чтение (07:30 – 08:00 | 30 мин)",
+          time: "07:30 – 08:00",
+          duration: "30 мин",
+          tasks: [{ id: `ss_voc_${iso}`, tag: "Vocabulary", text: "Лёгкое чтение на английском и просмотр AWL без нагрузки", tier: "min", isMinCore: true }]
+        },
+        {
+          id: "slot2",
+          num: 2,
+          title: "Дневной резерв окна IELTS (16:30 – 17:30 | 60 мин)",
+          time: "16:30 – 17:30",
+          duration: "60 мин",
+          tasks: [
+            { id: `ielts_res_${iso}`, tag: "Reading", text: "Резервный день экзаменационного окна: лёгкий просмотр Error Log и подкаст C1 без тестов", tier: "min", isMinCore: true },
+            { id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" }
+          ]
+        }
+      ]
+    };
+  }
+
+  // Трёхблочный день (зима 04–10.01, весна 20–28.03, все Сб/Вс)
+  const b1Tasks = [];
+  if (apTaskObj && iso <= "2027-05-10") {
+    b1Tasks.push(apTaskObj);
+  } else if (iso >= "2027-05-11" && !isFinalLight) {
+    b1Tasks.push({
+      id: `ielts_w_${iso}`,
+      tag: "IELTS Writing",
+      text: (iso >= "2027-05-22" && dayCursor % 2 === 1)
+        ? `Rewrite Loop (WT1 + WT2): переписать слабые абзацы по критериям TR/CC/LR/GRA`
+        : `Полная связка Writing WT1 (${wt1Focus}) + WT2 (${wt2Focus}) за 60 мин + самоаудит`,
+      tier: "min",
+      isMinCore: true
+    });
+  }
+  b1Tasks.push({ id: `ss_voc_${iso}`, tag: "Vocabulary", text: effectiveVocabText, tier: "min", isMinCore: true });
+  b1Tasks.push({ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" });
+
+  const b2Tasks = [];
+  const b2Tier = apTaskObj ? "100" : "min";
+  const b2MinCore = !apTaskObj;
+  if (phase.apPriority) {
+    b2Tasks.push({
+      id: `ielts_min_${iso}`,
+      tag: "Listening",
+      text: "IELTS MIN (20 мин): короткая секция Listening (1.2x) или 1 Passage 3 + 5-мин план WT2",
+      tier: "min",
+      isMinCore: true
+    });
+    if (speakingActive) {
+      b2Tasks.push({
+        id: `ielts_sp_${iso}`,
+        tag: "Speaking",
+        text: "Speaking MIN (5 мин вслух): 1 вопрос Part 1 (AREA) / shadowing",
+        tier: "min",
+        isMinCore: true
+      });
+    }
+  } else if (isFinalLight) {
+    b2Tasks.push({
+      id: `ielts_light_${iso}`,
+      tag: "Reading",
+      text: "Разгрузочный просмотр Error Log и 12 Master Stories без тяжёлых тестов",
+      tier: b2Tier,
+      isMinCore: b2MinCore
+    });
+  } else if (iso <= "2027-01-09") {
+    b2Tasks.push({
+      id: `ielts_rl_${iso}`,
+      tag: "Full Test",
+      text: (dayCursor % 2 === 0)
+        ? "Listening (1.15x Part 3–4 + 3-Step Audio Autopsy + Micro-Dictation 10 мин) + Reading (тайминг 15–18–22, Evidence-Only)"
+        : `Full Reading (15–18–22 + таблица парафразов) + WT1 (${wt1Focus}: Maps/Process/Charts) + Rewrite Loop`,
+      tier: b2Tier,
+      isMinCore: b2MinCore
+    });
+  } else if (iso === "2027-01-10") {
+    b2Tasks.push({
+      id: `ielts_wt2_start_${iso}`,
+      tag: "IELTS Writing",
+      text: "Старт WT2: разбор 5 типов эссе, структура PEEL и 4 критерия (TR/CC/LR/GRA) + 1-й 5-мин план",
+      tier: "min",
+      isMinCore: true
+    });
+    b2Tasks.push({
+      id: `ielts_rl_${iso}`,
+      tag: "Full Test",
+      text: "Reading (15–18–22, Evidence-Only) + Listening (1.15x Part 3–4 + 3-Step Audio Autopsy)",
+      tier: b2Tier,
+      isMinCore: b2MinCore
+    });
+  } else if (iso <= "2027-02-15") {
+    b2Tasks.push({
+      id: `ielts_mock_${iso}`,
+      tag: "Full Test",
+      text: (dayKey === "Sat")
+        ? "Full Listening (1.15x + 3-Step Audio Autopsy) + таблица парафразов Passage 3 (Evidence-Only)"
+        : `Full Reading (15–18–22, Evidence-Only) + 1 полное WT2 (${wt2Focus}) + Error Log`,
+      tier: b2Tier,
+      isMinCore: b2MinCore
+    });
+  } else if (iso <= "2027-03-03") {
+    b2Tasks.push({
+      id: `ielts_mock_${iso}`,
+      tag: "Full Test",
+      text: (dayKey === "Sat")
+        ? `Full Listening (1.2x, цель 0 ошибок Part 1/4 + 3-Step Autopsy) + WT1 (${wt1Focus}) + Rewrite Loop`
+        : `Full Reading (15–18–22, Evidence-Only) + таймерное WT2 40 мин (${wt2Focus}, 270–300 слов) + Rewrite Loop`,
+      tier: b2Tier,
+      isMinCore: b2MinCore
+    });
+  } else if (iso <= "2027-03-18") {
+    b2Tasks.push({
+      id: `ielts_mock_${iso}`,
+      tag: "Full Test",
+      text: (dayKey === "Sat")
+        ? "Listening Mock (1.2x + 3-Step Audio Autopsy, 0 ошибок Part 1/4)"
+        : `Reading (15–18–22, Evidence-Only) + таймерное WT2 40 мин (${wt2Focus}) + Rewrite Loop`,
+      tier: b2Tier,
+      isMinCore: b2MinCore
+    });
+  } else if (iso <= "2027-04-25") {
+    if (iso === "2027-03-21") {
+      b2Tasks.push({
+        id: `ielts_sp_start_${iso}`,
+        tag: "Speaking",
+        text: "Старт Speaking: настройка диктофона, схема AREA для Part 1 + первые 2 из 12 Master Stories (Part 2)",
+        tier: "min",
+        isMinCore: true
+      });
+    } else if (speakingActive) {
+      b2Tasks.push({
+        id: `ielts_sp_${iso}`,
+        tag: "Speaking",
+        text: (iso <= "2027-04-10")
+          ? "Speaking 15 мин (диктофон): Part 1 (AREA) + 12 Master Stories (Part 2) + правка пауз и времён"
+          : "Speaking 20 мин (диктофон): полные 2-мин ответы Part 2 (1 мин подготовка) + Part 3 (PEEC)",
+        tier: "min",
+        isMinCore: true
+      });
+    }
+    b2Tasks.push({
+      id: `ielts_mock_${iso}`,
+      tag: "Full Test",
+      text: (dayKey === "Sat")
+        ? `Еженедельный Mock L + R (1.25x, цель 8.0–8.5+ + 3-Step Audio Autopsy) + WT1 (${wt1Focus})`
+        : `Full Reading (15–18–22, Evidence-Only) + таймерное WT2 40 мин (${wt2Focus}) + Rewrite Loop`,
+      tier: b2Tier,
+      isMinCore: b2MinCore
+    });
+  } else if (iso <= "2027-05-21") {
+    b2Tasks.push({
+      id: `ielts_mock_${iso}`,
+      tag: "Full Test",
+      text: "Полная симуляция Listening + Reading (цель 37–39/40 = 8.5–9.0, 1.2x + Evidence-Only)",
+      tier: "min",
+      isMinCore: true
+    });
+    b2Tasks.push({
+      id: `ielts_sp_${iso}`,
+      tag: "Speaking",
+      text: "Speaking Mock 14 мин (Part 1+2+3, диктофон + аудит пауз и времён)",
+      tier: "min",
+      isMinCore: true
+    });
+  } else {
+    b2Tasks.push({
+      id: `ielts_sim_${iso}`,
+      tag: "Full Test",
+      text: (dayKey === "Sat")
+        ? "Полная непрерывная симуляция L + R + W (2 ч 40 мин, строгий тайминг)"
+        : "3-Step Audio Autopsy + Evidence-Only Reading + Rewrite Loop слабого абзаца Writing",
+      tier: "min",
+      isMinCore: true
+    });
+    b2Tasks.push({
+      id: `ielts_sp_${iso}`,
+      tag: "Speaking",
+      text: "Ежедневный Speaking Mock 14 мин (Part 1–3 по актуальным топикам, диктофон + правки)",
+      tier: "min",
+      isMinCore: true
+    });
+  }
+
+  const b3Tasks = [
+    {
+      id: `ielts_err_${iso}`,
+      tag: "Error Analysis",
+      text: (dayKey === "Sun")
+        ? "Разбор Error Log (парафразы R + скрипты L + Rewrite Loop) + закрытие буфера долгов"
+        : "Error Log: 3-Step Audio Autopsy / парафраз-таблица Evidence-Only",
+      tier: "100"
+    },
+    phase.apPriority
+      ? { id: `ap_200_${iso}`, tag: "AP Calc", text: "Доп. FRQ-сет (200% рывок)", tier: "200", mode: "200" }
+      : (speakingActive
+          ? { id: `ielts_sp200_${iso}`, tag: "Speaking", text: "Доп. Speaking Part 2–3 (PEEC) + аудит парафразов (200%)", tier: "200", mode: "200" }
+          : { id: `ielts_rl200_${iso}`, tag: "Listening", text: "Доп. Micro-Dictation (15 мин) + глубокая таблица парафразов Passage 3 (200%)", tier: "200", mode: "200" })
+  ];
+
+  // Пятница
+  const friEveningTasks = [
+    { id: `ss_weekrep_${iso}`, tag: "Error Analysis", text: "Отчёт за неделю, закрытие топ-причин из Error Log и восстановление", tier: "100" }
+  ];
+  if (iso >= "2027-05-22" && iso <= "2027-06-07") {
+    friEveningTasks.unshift({
+      id: `ielts_sim_${iso}`,
+      tag: "Full Test",
+      text: "Полная непрерывная симуляция IELTS L + R + W (2 ч 40 мин, строгий тайминг)",
+      tier: "min",
+      isMinCore: true
+    });
+  }
+  if (speakingActive) {
+    friEveningTasks.push({
+      id: `ielts_sp_${iso}`,
+      tag: "Speaking",
+      text: phase.apPriority
+        ? "Speaking MIN (5 мин вслух): 1 вопрос Part 1 (AREA) / shadowing"
+        : (iso >= "2027-05-22"
+            ? "Ежедневный Speaking Mock 14 мин (диктофон + аудит пауз и лексики)"
+            : "Speaking (10 мин, диктофон): прогон 1 из 12 Master Stories"),
+      tier: (phase.apPriority || iso >= "2027-05-22") ? "min" : "100",
+      isMinCore: (phase.apPriority || iso >= "2027-05-22")
+    });
+  }
+
+  // Будни: Пн–Чт
+  let afternoonTitle = "";
+  let afternoonDuration = "20 мин";
+  let afternoonTime = "15:40 – 16:00";
+  let afternoonTask = null;
+
+  if (dayKey === "Mon") {
+    afternoonTitle = "После обеда • Лексика (15:20 – 15:40 | 20 мин)";
+    afternoonTime = "15:20 – 15:40";
+    afternoonTask = phase.apPriority
+      ? { id: `ielts_para_${iso}`, tag: "Vocabulary", text: "IELTS MIN (15 мин): повтор AWL и парафразов из Error Log", tier: "min", isMinCore: true }
+      : { id: `ielts_para_${iso}`, tag: "Vocabulary", text: "Повтор контекстной лексики и парафразов из R/L + 10 мин Micro-Dictation", tier: "100" };
+  } else if (dayKey === "Tue") {
+    afternoonTitle = "После обеда (15:40 – 16:00 | 20 мин)";
+    afternoonTime = "15:40 – 16:00";
+    afternoonTask = phase.apPriority
+      ? { id: `ielts_para_${iso}`, tag: "Reading", text: "IELTS MIN (15 мин): экспресс-повтор парафразов и ловушек R/L", tier: "min", isMinCore: true }
+      : (isFinalLight
+          ? { id: `ielts_para_${iso}`, tag: "Reading", text: "Разгрузочный просмотр парафраз-таблицы в Error Log (без тестов)", tier: "min", isMinCore: true }
+          : { id: `ielts_para_${iso}`, tag: "Reading", text: "Evidence-Only Paraphrase Hunt + разбор дистракторов L/R", tier: "100" });
+  } else if (dayKey === "Wed") {
+    afternoonTitle = "После обеда (15:00 – 16:00 | 60 мин)";
+    afternoonTime = "15:00 – 16:00";
+    afternoonDuration = "60 мин";
+    if (phase.apPriority) {
+      afternoonTask = { id: `ielts_w_${iso}`, tag: "IELTS Writing", text: "IELTS MIN: только 5-мин план WT2 (без написания полного текста)", tier: "min", isMinCore: true };
+    } else if (isFinalLight) {
+      afternoonTask = { id: `ielts_w_${iso}`, tag: "Reading", text: "Разгрузочный просмотр Error Log и 12 Master Stories без тяжёлых тестов", tier: "min", isMinCore: true };
+    } else if (!wt2Active) {
+      afternoonTask = { id: `ielts_w_${iso}`, tag: "IELTS Writing", text: `WT1 (${wt1Focus}): 20-мин отчёт без шаблонов + самоаудит TR/CC/LR/GRA`, tier: "100" };
+    } else if (iso < "2027-02-16") {
+      afternoonTask = { id: `ielts_w_${iso}`, tag: "IELTS Writing", text: `WT2 (${wt2Focus}): 5-мин план + полное эссе (без таймера) + чек-лист TR/CC/LR/GRA`, tier: "100" };
+    } else if (iso < "2027-05-11") {
+      afternoonTask = { id: `ielts_w_${iso}`, tag: "IELTS Writing", text: `Таймерное WT2 40 мин (${wt2Focus}, 270–300 слов) + 5-мин план перед стартом`, tier: "100" };
+    } else {
+      afternoonTask = { id: `ielts_w_${iso}`, tag: "IELTS Writing", text: `Полная 60-мин связка WT1 (${wt1Focus}) + WT2 (${wt2Focus}) подряд + самоаудит TR/CC/LR/GRA`, tier: "min", isMinCore: true };
+    }
+  } else if (dayKey === "Thu") {
+    afternoonTitle = "После обеда • IELTS Writing & Rewrite (15:00 – 16:00 | 60 мин)";
+    afternoonTime = "15:00 – 16:00";
+    afternoonDuration = "60 мин";
+    if (phase.apPriority) {
+      afternoonTask = { id: `ielts_rw_${iso}`, tag: "IELTS Writing", text: "IELTS MIN: только 5-мин план WT2 (2-я тема недели, без полного эссе)", tier: "min", isMinCore: true };
+    } else if (!wt2Active) {
+      afternoonTask = { id: `ielts_rw_${iso}`, tag: "IELTS Writing", text: "Rewrite Loop (WT1): переписать слабый абзац + Evidence-Only Reading Drill (Passage 3)", tier: "100" };
+    } else if (iso < "2027-02-16") {
+      afternoonTask = { id: `ielts_rw_${iso}`, tag: "IELTS Writing", text: "Самоаудит вчерашнего WT2 по TR/CC/LR/GRA + Rewrite Loop (переписать слабый абзац)", tier: "100" };
+    } else if (iso < "2027-05-11") {
+      afternoonTask = { id: `ielts_rw_${iso}`, tag: "IELTS Writing", text: `WT1 (${wt1Focus}, 20 мин) + Rewrite Loop (переписать слабый абзац WT2)`, tier: "100" };
+    } else {
+      afternoonTask = { id: `ielts_rw_${iso}`, tag: "IELTS Writing", text: "Rewrite Loop (переписать слабый абзац WT1/WT2) + Evidence-Only Passage 3 из Error Log", tier: "100" };
+    }
+  }
+
+  // Основной блок 16:30 – 18:00 для Пн–Чт
+  const mainTasks = [];
+  if (phase.apPriority && apTaskObj) {
+    mainTasks.push(apTaskObj);
+    mainTasks.push({ id: `ap_drill_${iso}`, tag: "AP Calc", text: "Тайминг Past Papers FRQ/MCQ (фокус 71 УЧИТЬ)", tier: "100" });
+    mainTasks.push({ id: `ap_bonus_${iso}`, tag: "AP Calc", text: "Доп. FRQ-набор (200%)", tier: "200", mode: "200" });
+  } else {
+    if (dayKey !== "Wed") {
+      mainTasks.push({ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" });
+    }
+    let mainObj;
+    const mainTier = apTaskObj ? "100" : "min";
+    const mainMin = !apTaskObj;
+    if (isFinalLight) {
+      mainObj = { id: `ielts_main_${iso}`, tag: "Reading", text: "Разгрузочный просмотр Error Log и 12 Master Stories без тяжёлых тестов", tier: "min", isMinCore: true };
+    } else if (iso >= "2027-05-22") {
+      mainObj = (dayKey === "Mon" || dayKey === "Wed")
+        ? { id: `ielts_main_${iso}`, tag: "Full Test", text: "Полная непрерывная симуляция L + R + W (2 ч 40 мин, строгий тайминг)", tier: "min", isMinCore: true }
+        : { id: `ielts_main_${iso}`, tag: "Reading", text: "3-Step Audio Autopsy + Evidence-Only Reading + Rewrite Loop слабого абзаца + Error Log", tier: "min", isMinCore: true };
+    } else if (iso >= "2027-05-11") {
+      mainObj = (dayKey === "Mon" || dayKey === "Wed")
+        ? { id: `ielts_main_${iso}`, tag: "Full Test", text: "Полная симуляция Listening + Reading (цель 37–39/40 = 8.5–9.0, 1.2x + Evidence-Only)", tier: "min", isMinCore: true }
+        : { id: `ielts_main_${iso}`, tag: "IELTS Writing", text: `Полная связка Writing WT1 + WT2 (60 мин) + Rewrite Loop по TR/CC/LR/GRA`, tier: "min", isMinCore: true };
+    } else if (iso >= "2027-03-21") {
+      mainObj = (dayKey === "Mon" || dayKey === "Wed")
+        ? { id: `ielts_main_${iso}`, tag: "Reading", text: "Reading Passage 3 (тайминг 15–18–22, Evidence-Only, 8.5+) + парафраз-таблица", tier: mainTier, isMinCore: mainMin }
+        : { id: `ielts_main_${iso}`, tag: "Listening", text: "Listening Part 3–4 (1.25x + 3-Step Audio Autopsy) + Micro-Dictation 30–45с", tier: mainTier, isMinCore: mainMin };
+    } else {
+      mainObj = (dayKey === "Mon" || dayKey === "Wed")
+        ? { id: `ielts_main_${iso}`, tag: "Reading", text: "Точечный Reading Drill (T/F/NG, Y/N/NG, Matching Headings) + парафразы Passage 3 (15–18–22, Evidence-Only)", tier: mainTier, isMinCore: mainMin }
+        : { id: `ielts_main_${iso}`, tag: "Listening", text: "Listening Part 3–4 на 1.2x + 3-Step Audio Autopsy + орфография Part 1/4", tier: mainTier, isMinCore: mainMin };
+    }
+    mainTasks.push(mainObj);
+
+    // Speaking в будни только с 21.03 по 10.06
+    if (speakingActive && !isFinalLight) {
+      const needSpeaking =
+        (iso <= "2027-04-10" && (dayKey === "Mon" || dayKey === "Wed" || dayKey === "Thu")) ||
+        (iso >= "2027-04-11" && iso <= "2027-04-25") ||
+        (iso >= "2027-05-11" && iso <= "2027-05-21" && (dayKey === "Mon" || dayKey === "Wed" || dayKey === "Thu")) ||
+        (iso >= "2027-05-22");
+      if (needSpeaking) {
+        let spText = "Speaking 15 мин (диктофон): Part 1 (AREA) + 12 Master Stories + правка пауз и времён";
+        let spTier = "100";
+        if (iso >= "2027-04-11" && iso <= "2027-04-25") {
+          spText = "Speaking 20 мин (диктофон): полные 2-мин ответы Part 2 + Part 3 (PEEC)";
+        } else if (iso >= "2027-05-11" && iso <= "2027-05-21") {
+          spText = "Speaking Mock 14 мин (Part 1+2+3, диктофон + аудит пауз и времён)";
+          spTier = "min";
+        } else if (iso >= "2027-05-22") {
+          spText = "Ежедневный Speaking Mock 14 мин по актуальным топикам (диктофон + правки)";
+          spTier = "min";
+        }
+        mainTasks.push({
+          id: `ielts_sp_${iso}`,
+          tag: "Speaking",
+          text: spText,
+          tier: spTier,
+          isMinCore: spTier === "min"
+        });
+      }
+    }
+
+    if (apTaskObj) mainTasks.push(apTaskObj);
+    mainTasks.push({
+      id: `ss_bonus_${iso}`,
+      tag: "Full Test",
+      text: speakingActive
+        ? "Доп. секция Reading/Listening (1.25x) или Speaking Mock (200%)"
+        : "Доп. секция Listening (1.2x) / Reading Passage 3 парафразы (200%)",
+      tier: "200",
+      mode: "200"
+    });
+  }
+
+  // Вечерний слот slot3 (20:00–21:00 или 20:10–21:00 в СОР/СОЧ)
+  const slot3Tasks = [];
+  if (phase.sorWindow) {
+    slot3Tasks.push({ id: `ss_sor_${iso}`, tag: "СОР/СОЧ", text: "Строгий резерв: подготовка к БЖБ / ТЖБ (СОР/СОЧ)", tier: "100" });
+    if (speakingActive) {
+      slot3Tasks.push({ id: `ielts_sp200_${iso}`, tag: "Speaking", text: "Speaking Part 2–3 (PEEC) / Error Log (15 мин)", tier: "200", mode: "200" });
+    } else {
+      slot3Tasks.push({ id: `ielts_rl200_${iso}`, tag: "Listening", text: "Доп. Micro-Dictation 30–45с + Error Log парафразы (15 мин)", tier: "200", mode: "200" });
+    }
+  } else if (phase.apPriority) {
+    if (dayKey === "Mon" || dayKey === "Wed") {
+      slot3Tasks.push({ id: `ielts_eve_${iso}`, tag: "Listening", text: "AP Error Log + IELTS MIN: 1 короткая секция Listening (1.2x) или 1 Passage 3", tier: "min", isMinCore: true });
+    } else {
+      slot3Tasks.push({ id: `ap_err_${iso}`, tag: "AP Calc", text: "AP Error Log (разбор ошибок Past Papers)", tier: "min", isMinCore: true });
+    }
+    if (speakingActive) {
+      slot3Tasks.push({ id: `ielts_sp_${iso}`, tag: "Speaking", text: "Speaking MIN (5 мин вслух): 1 вопрос Part 1 (AREA) / shadowing", tier: "min", isMinCore: true });
+    }
+  } else if (isFinalLight) {
+    slot3Tasks.push({ id: `ielts_eve_${iso}`, tag: "Error Analysis", text: "Спокойный просмотр Error Log и 12 Master Stories без перегруза", tier: "100" });
+  } else {
+    slot3Tasks.push({
+      id: `ielts_eve_${iso}`,
+      tag: "Listening",
+      text: (dayKey === "Mon" || dayKey === "Wed")
+        ? "Micro-Dictation (30–45 сек, точное восстановление) + орфография Part 1/4 + Error Log"
+        : "3-Step Audio Autopsy (тест → переслушать без скрипта → скрипт и дистракторы) + Error Log",
+      tier: "100"
+    });
+  }
+
+  return {
+    mode: "standard",
+    effectiveVocabText,
+    b1Tasks,
+    b2Tasks,
+    b3Tasks,
+    friEveningTasks,
+    afternoonTitle,
+    afternoonTime,
+    afternoonDuration,
+    afternoonTask,
+    mainTasks,
+    slot3Tasks
+  };
+}
+
 function buildMasterPlan() {
   const selfStudyPlan = {};
   const apCalcPlan = {};
+  const selfDevPlan = {};
+  const koreanPlan = buildKoreanPlan();
   const compoundSubtasks = {};
   const apAssignments = buildApDateAssignments();
+  let selfDevCounter = 0;
 
   const toIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
   const parseIso = (s) => {
@@ -1002,6 +1757,7 @@ function buildMasterPlan() {
         text: subIds[0] === "ap_mock_1"
           ? "Full AP Calculus BC Mock Exam #1 (Past Papers & Timed 5/5)"
           : `AP Calc: ${titles.join(", ")} (фокус на УЧИТЬ)`,
+        tier: "min",
         isMinCore: true
       };
     } else if (iso === "2027-05-10") {
@@ -1009,6 +1765,7 @@ function buildMasterPlan() {
         id: "ap_exam_day_2027_05_10",
         tag: "AP Calc",
         text: "🎯 ЭКЗАМЕН AP Calculus BC (Цель: 5/5)",
+        tier: "min",
         isMinCore: true
       };
     } else if (iso > "2027-05-10") {
@@ -1018,6 +1775,7 @@ function buildMasterPlan() {
         id: `ap_sprint_${iso}`,
         tag: "AP Calc",
         text: "AP Past Papers (FRQ/MCQ) + полировка 71 темы УЧИТЬ и Error Log",
+        tier: "min",
         isMinCore: true
       };
     } else if (iso >= "2027-03-15" && iso <= "2027-04-25") {
@@ -1025,6 +1783,7 @@ function buildMasterPlan() {
         id: `ap_errfix_${iso}`,
         tag: "AP Calc",
         text: "Закрытие слабых тем/юнитов AP по Error Log (целевой дрилл УЧИТЬ)",
+        tier: "min",
         isMinCore: true
       };
     } else if (phase.id === "q3_sor_soch") {
@@ -1032,6 +1791,7 @@ function buildMasterPlan() {
         id: `ap_maint_${iso}`,
         tag: "AP Calc",
         text: "AP поддержка: 3–4 задачи FRQ/MCQ по темам УЧИТЬ",
+        tier: "min",
         isMinCore: true
       };
     }
@@ -1054,18 +1814,32 @@ function buildMasterPlan() {
     const ssSlots = [];
     const addJumpAndReportTasks = () => {
       const list = [
-        { id: `ss_jump_${iso}`, tag: "Body", text: "Вертикальный прыжок (+15 мин ежедневно)" },
-        { id: `ss_report_${iso}`, tag: "Report", text: "Ежедневный отчёт в ТГК in borderland (15 мин)", isMinCore: true }
+        { id: `ss_jump_${iso}`, tag: "Body", text: "Вертикальный прыжок (+15 мин ежедневно)", tier: "100" },
+        { id: `ss_report_${iso}`, tag: "Report", text: "Ежедневный отчёт в ТГК in borderland (15 мин)", tier: "min", isMinCore: true }
       ];
       if (dayKey === "Mon" || dayKey === "Thu") {
         list.splice(1, 0, {
           id: `ss_clubs_${iso}`,
           tag: "Clubs",
-          text: "Посты (10 мин): BIL Finance Club + Calisthenics Club"
+          text: "Посты (10 мин): BIL Finance Club + Calisthenics Club",
+          tier: "100"
         });
       }
       return list;
     };
+
+    const ieltsDay = buildIeltsDayConfig({
+      iso,
+      dayKey,
+      dayCursor,
+      weekIndex,
+      phase,
+      apTaskObj,
+      wt1Focus,
+      wt2Focus,
+      vocabTaskText,
+      grammarTaskText
+    });
 
     if (iso === "2027-05-10") {
       // День экзамена AP Calculus BC
@@ -1075,7 +1849,7 @@ function buildMasterPlan() {
         title: "Утро • Настройка + AWL (20 мин)",
         time: "07:30 – 07:50",
         duration: "20 мин",
-        tasks: [{ id: `ss_voc_${iso}`, tag: "Vocabulary", text: vocabTaskText, isMinCore: true }]
+        tasks: [{ id: `ss_voc_${iso}`, tag: "Vocabulary", text: ieltsDay.effectiveVocabText, tier: "min", isMinCore: true }]
       });
       ssSlots.push({
         id: "slot2",
@@ -1093,51 +1867,25 @@ function buildMasterPlan() {
         duration: "40 мин",
         tasks: addJumpAndReportTasks()
       });
+    } else if (ieltsDay.mode === "exam" || ieltsDay.mode === "post_reserve") {
+      ieltsDay.slots.forEach(s => ssSlots.push(s));
+      ssSlots.push({
+        id: "slot_routine",
+        num: ieltsDay.slots.length + 1,
+        title: "Ежедневный минимум (прыжок + отчёт)",
+        time: "21:00 – 21:40",
+        duration: dayKey === "Mon" || dayKey === "Thu" ? "40 мин" : "30 мин",
+        tasks: addJumpAndReportTasks()
+      });
     } else if (isThreeBlockDay) {
       // Зимние каникулы (04–10.01), Весенние каникулы (20–28.03) и Сб/Вс
-      const b1Tasks = [];
-      if (apTaskObj && !phase.apPriority && iso <= "2027-05-10") {
-        b1Tasks.push(apTaskObj);
-      } else if (phase.apPriority && apTaskObj) {
-        b1Tasks.push(apTaskObj);
-      } else {
-        b1Tasks.push({ id: `ielts_w_${iso}`, tag: "IELTS Writing", text: `Writing: WT1 (${wt1Focus}) + WT2 (${wt2Focus})`, isMinCore: true });
-      }
-      b1Tasks.push({ id: `ss_voc_${iso}`, tag: "Vocabulary", text: vocabTaskText, isMinCore: true });
-      b1Tasks.push({ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText });
-
-      const isFinalLight = (iso === "2027-06-08" || iso === "2027-06-09");
-      let b2Task;
-      if (phase.apPriority) {
-        b2Task = { id: `ielts_min_${iso}`, tag: "Reading", text: "IELTS MIN (15–20 мин): AWL / 1 короткий Passage или Speaking" };
-      } else if (isFinalLight) {
-        b2Task = { id: `ielts_light_${iso}`, tag: "Reading", text: "Лёгкий финальный обзор IELTS (без перегруза перед экзаменом)" };
-      } else if (iso >= "2027-05-22") {
-        b2Task = { id: `ielts_sim_${iso}`, tag: "Full Test", text: (dayCursor % 2 === 0) ? "Полная симуляция IELTS R + L + W (строгий тайминг)" : "Speaking Mock (Part 1–3) + точечный дрилл L/R", isMinCore: true };
-      } else if (iso <= "2027-01-10") {
-        b2Task = { id: `ielts_rl_${iso}`, tag: "Full Test", text: (dayCursor % 2 === 0) ? "IELTS Reading + Listening Full Test + WT1" : "IELTS Listening Full Test + Reading Drill + WT1", isMinCore: true };
-      } else {
-        b2Task = { id: `ielts_mock_${iso}`, tag: "Full Test", text: (dayKey === "Sat") ? "Full IELTS Mock: Listening (8.0+) + Reading (8.0+) + Speaking" : "Full IELTS Test: Reading (60 мин) + WT1 + WT2", isMinCore: true };
-      }
-
-      const b3Tasks = [
-        {
-          id: `ielts_err_${iso}`,
-          tag: "Error Analysis",
-          text: (dayKey === "Sun")
-            ? "Разбор Error Log + закрытие воскресного буфера долгов"
-            : "Error Log: построчный разбор ошибок и парафразов (4 причины)"
-        },
-        ...(phase.apPriority ? [{ id: `ap_200_${iso}`, tag: "AP Calc", text: "Доп. FRQ-сет (200% рывок)", mode: "200" }] : [])
-      ];
-
       ssSlots.push({
         id: "block1",
         num: 1,
         title: "1-й блок (10:00 – 13:00 | 3 ч чистыми)",
         time: "10:00 – 13:00",
         duration: "3 ч",
-        tasks: b1Tasks
+        tasks: ieltsDay.b1Tasks
       });
       ssSlots.push({
         id: "block2",
@@ -1145,7 +1893,7 @@ function buildMasterPlan() {
         title: "2-й блок (15:00 – 18:00 | 3 ч чистыми)",
         time: "15:00 – 18:00",
         duration: "3 ч",
-        tasks: [b2Task]
+        tasks: ieltsDay.b2Tasks
       });
       ssSlots.push({
         id: "block3",
@@ -1153,7 +1901,7 @@ function buildMasterPlan() {
         title: dayKey === "Sun" ? "3-й блок • Буфер долгов (20:00 – 22:00)" : "3-й блок (20:00 – 22:00 | 2 ч)",
         time: "20:00 – 22:00",
         duration: "2 ч",
-        tasks: b3Tasks
+        tasks: ieltsDay.b3Tasks
       });
       ssSlots.push({
         id: "slot_routine",
@@ -1171,7 +1919,7 @@ function buildMasterPlan() {
         title: "До обеда (07:30 – 08:00 | 30 мин)",
         time: "07:30 – 08:00",
         duration: "30 мин",
-        tasks: [{ id: `ss_voc_${iso}`, tag: "Vocabulary", text: vocabTaskText, isMinCore: true }]
+        tasks: [{ id: `ss_voc_${iso}`, tag: "Vocabulary", text: ieltsDay.effectiveVocabText, tier: "min", isMinCore: true }]
       });
       ssSlots.push({
         id: "slot_evening",
@@ -1180,8 +1928,9 @@ function buildMasterPlan() {
         time: "16:30 – 18:30",
         duration: "2 ч",
         tasks: [
-          { id: `ss_weekrep_${iso}`, tag: "Error Analysis", text: "Отчёт за неделю, разбор Error Log за неделю и восстановление" },
-          { id: `ss_report_${iso}`, tag: "Report", text: "Ежедневный отчёт в ТГК in borderland (15 мин, в рамках отчёта недели)", isMinCore: true }
+          ...ieltsDay.friEveningTasks,
+          { id: `ss_report_${iso}`, tag: "Report", text: "Ежедневный отчёт в ТГК in borderland (15 мин, в рамках отчёта недели)", tier: "min", isMinCore: true },
+          { id: `ss_fri200_${iso}`, tag: "Reading", text: "Бонус (200%): длинное чтение / подкаст C1 без таймера", tier: "200", mode: "200" }
         ]
       });
     } else {
@@ -1192,7 +1941,7 @@ function buildMasterPlan() {
         title: dayKey === "Wed" ? "До обеда • Слот 1 (07:30 – 08:00 | 30 мин)" : "До обеда (07:30 – 08:00 | 30 мин)",
         time: "07:30 – 08:00",
         duration: "30 мин",
-        tasks: [{ id: `ss_voc_${iso}`, tag: "Vocabulary", text: vocabTaskText, isMinCore: true }]
+        tasks: [{ id: `ss_voc_${iso}`, tag: "Vocabulary", text: ieltsDay.effectiveVocabText, tier: "min", isMinCore: true }]
       });
 
       if (dayKey === "Wed") {
@@ -1202,90 +1951,30 @@ function buildMasterPlan() {
           title: "До обеда • Слот 2 с переменой (12:00 – 12:30 | 30 мин)",
           time: "12:00 – 12:30",
           duration: "30 мин",
-          tasks: [{ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText }]
+          tasks: [{ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" }]
         });
       }
 
-      // После обеда
-      if (dayKey === "Mon") {
+      // После обеда (строго до 16:30, включая Саморазвитие Пн/Чт)
+      if (ieltsDay.afternoonTask) {
         ssSlots.push({
           id: "slot_afternoon",
-          num: 2,
-          title: "После обеда (15:40 – 16:00 | 20 мин)",
-          time: "15:40 – 16:00",
-          duration: "20 мин",
-          tasks: [{ id: `ielts_para_${iso}`, tag: "Vocabulary", text: "Повтор лексики дня и парафразы из IELTS R/L" }]
-        });
-      } else if (dayKey === "Tue") {
-        ssSlots.push({
-          id: "slot_afternoon",
-          num: 2,
-          title: "После обеда (15:40 – 16:00 | 20 мин)",
-          time: "15:40 – 16:00",
-          duration: "20 мин",
-          tasks: [{ id: `ielts_para_${iso}`, tag: "Reading", text: "Paraphrase hunt & разбор ловушек IELTS" }]
-        });
-      } else if (dayKey === "Wed") {
-        ssSlots.push({
-          id: "slot_afternoon",
-          num: 3,
-          title: "После обеда (15:00 – 16:00 | 60 мин)",
-          time: "15:00 – 16:00",
-          duration: "60 мин",
-          tasks: [{
-            id: `ielts_w_${iso}`,
-            tag: "IELTS Writing",
-            text: phase.apPriority
-              ? "IELTS MIN (15–20 мин): короткий аудит WT1/WT2 или AWL"
-              : `Writing T1 (${wt1Focus}) + T2 (${wt2Focus}) с самоаудитом`
-          }]
-        });
-      } else if (dayKey === "Thu") {
-        ssSlots.push({
-          id: "slot_afternoon",
-          num: 2,
-          title: "После обеда (14:40 – 16:00 | 80 мин)",
-          time: "14:40 – 16:00",
-          duration: "80 мин",
-          tasks: [{
-            id: `ielts_rw_${iso}`,
-            tag: "Reading",
-            text: phase.apPriority
-              ? "IELTS MIN: 1 короткий Reading Passage или Speaking Part 2–3"
-              : `Reading Drill (8.0+ типы) + Writing T1/T2 переписывание абзацев`
-          }]
+          num: dayKey === "Wed" ? 3 : 2,
+          title: ieltsDay.afternoonTitle,
+          time: ieltsDay.afternoonTime,
+          duration: ieltsDay.afternoonDuration,
+          tasks: [ieltsDay.afternoonTask]
         });
       }
 
       // Основной блок 16:30 – 18:00
-      const mainTasks = [];
-      if (phase.apPriority && apTaskObj) {
-        mainTasks.push(apTaskObj);
-        mainTasks.push({ id: `ap_drill_${iso}`, tag: "AP Calc", text: "Тайминг Past Papers FRQ/MCQ (фокус 71 УЧИТЬ)" });
-        mainTasks.push({ id: `ap_bonus_${iso}`, tag: "AP Calc", text: "Доп. FRQ-набор (200%)", mode: "200" });
-      } else {
-        if (dayKey !== "Wed") {
-          mainTasks.push({ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText });
-        }
-        const ieltsMainText = (iso >= "2027-05-22" && dayCursor % 2 === 0)
-          ? "Финальный спринт: полная симуляция IELTS R + L + W (под тайминг)"
-          : (iso === "2027-06-08" || iso === "2027-06-09")
-            ? "Лёгкий обзор Error Log и стратегий IELTS без перегруза"
-            : (dayKey === "Tue" || dayKey === "Thu")
-              ? `IELTS Reading (34–36/40) + Speaking Part 2–3 (15 мин)`
-              : `IELTS Reading / Listening Full Section (цель 8.0+)`;
-        mainTasks.push({ id: `ielts_main_${iso}`, tag: "Reading", text: ieltsMainText, isMinCore: !apTaskObj });
-        if (apTaskObj) mainTasks.push(apTaskObj);
-        mainTasks.push({ id: `ss_bonus_${iso}`, tag: "Full Test", text: "Доп. секция / Speaking Mock (200%)", mode: "200" });
-      }
-
       ssSlots.push({
         id: "slot2",
         num: dayKey === "Wed" ? 4 : 3,
         title: "Основной блок (16:30 – 18:00 | 90 мин)",
         time: "16:30 – 18:00",
         duration: "90 мин",
-        tasks: mainTasks
+        tasks: ieltsDay.mainTasks
       });
 
       // 2-й блок: 20:10–21:00 СОР/СОЧ в окна 04–18.03 и 11–21.05, иначе 20:00–21:00
@@ -1296,10 +1985,7 @@ function buildMasterPlan() {
           title: "2-й блок • СОР / СОЧ (20:10 – 21:00 | 50 мин)",
           time: "20:10 – 21:00",
           duration: "50 мин",
-          tasks: [
-            { id: `ss_sor_${iso}`, tag: "СОР/СОЧ", text: "Строгий резерв: подготовка к БЖБ / ТЖБ (СОР/СОЧ)" },
-            { id: `ielts_sp_${iso}`, tag: "Speaking", text: "Speaking Part 2–3 / Error Log (15 мин)", mode: "200" }
-          ]
+          tasks: ieltsDay.slot3Tasks
         });
       } else {
         ssSlots.push({
@@ -1308,15 +1994,7 @@ function buildMasterPlan() {
           title: "2-й блок (20:00 – 21:00 | 60 мин)",
           time: "20:00 – 21:00",
           duration: "60 мин",
-          tasks: [
-            {
-              id: `ielts_eve_${iso}`,
-              tag: phase.apPriority ? "AP Calc" : "Listening",
-              text: phase.apPriority
-                ? "AP Error Log + IELTS MIN (15 мин AWL/ошибки)"
-                : ((iso >= "2027-05-22") ? "Ежедневный Speaking Mock + Listening/Reading Error Log" : "Listening (35+/40) / Writing + Error Log")
-            }
-          ]
+          tasks: ieltsDay.slot3Tasks
         });
       }
 
@@ -1330,6 +2008,86 @@ function buildMasterPlan() {
         tasks: addJumpAndReportTasks()
       });
     }
+
+    // 3b. Интеграция «Саморазвитие» (строго Пн, Чт, Пт по 15–20 мин ДО 16:30) и синхронизация с Self-Study
+    if (dayKey === "Mon" || dayKey === "Thu" || dayKey === "Fri") {
+      const isEssay = (selfDevCounter % 2 === 1);
+      selfDevCounter++;
+      const sdTime = isThreeBlockDay
+        ? "14:30 – 14:50"
+        : (dayKey === "Thu" ? "14:40 – 15:00" : "15:40 – 16:00");
+      const sdTask = {
+        id: `sd_${iso}`,
+        tag: isEssay ? "Письмо C1" : "Кругозор",
+        text: isEssay
+          ? "Письмо C1 (рус/каз, 15–20 мин): короткое эссе (тезис → аргументы → вывод)"
+          : "Кругозор (YouTube 10–15 мин): видео из очереди + конспект 1–2 главных мыслей",
+        tier: "100",
+        tab: "self-dev"
+      };
+      const sdSlot = {
+        id: "slot_selfdev",
+        num: 90,
+        title: `Саморазвитие • до 16:30 (${sdTime} | 20 мин)`,
+        time: sdTime,
+        duration: "20 мин",
+        tasks: [sdTask]
+      };
+
+      const insertIdx = ssSlots.findIndex(s => s.id === "slot2" || s.id === "block2" || s.id === "slot_evening");
+      if (insertIdx >= 0) {
+        ssSlots.splice(insertIdx, 0, { ...sdSlot, tasks: [{ ...sdTask }] });
+      } else {
+        ssSlots.push({ ...sdSlot, tasks: [{ ...sdTask }] });
+      }
+
+      selfDevPlan[iso] = {
+        date: iso,
+        dayKey,
+        dayName,
+        weekIndex,
+        phaseId: phase.id,
+        milestone: isEssay ? "Трек: Письмо и мышление C1 (строго до 16:30)" : "Трек: Кругозор YouTube 10–15 мин (строго до 16:30)",
+        isWeekend: false,
+        isRestDay: false,
+        slots: [sdSlot]
+      };
+    }
+
+    // 3c. Синхронизация «KOREAN language» в общий поток Self-Study (дни паузы/отдыха перед AP пропускаются)
+    const krDay = koreanPlan[iso];
+    if (krDay && !krDay.isRestDay && !krDay.isApBreak && Array.isArray(krDay.slots) && krDay.slots.length > 0) {
+      const krSrcSlot = krDay.slots[0];
+      const krSlotCopy = {
+        id: "slot_korean",
+        num: 95,
+        title: `${krSrcSlot.title} (${krSrcSlot.duration})`,
+        time: krSrcSlot.time,
+        duration: krSrcSlot.duration,
+        tasks: krSrcSlot.tasks.map(t => ({ ...t }))
+      };
+      const routineIdx = ssSlots.findIndex(s => s.id === "slot_routine");
+      if (routineIdx >= 0) {
+        ssSlots.splice(routineIdx, 0, krSlotCopy);
+      } else {
+        ssSlots.push(krSlotCopy);
+      }
+    }
+
+    // Нормализация tier и добавление короткого напоминания повтора для Vocabulary и Grammar
+    const vocabGrammarReminder = isWeekend
+      ? "📝 Тест выходного дня: проверь юниты за неделю"
+      : "🔁 Повтор: пробеги глазами вчерашний юнит (3–5 мин)";
+    ssSlots.forEach(slot => {
+      (slot.tasks || []).forEach(task => {
+        if (!task.tier) {
+          task.tier = (task.mode === "200") ? "200" : (task.mode === "min" || task.isMinCore) ? "min" : "100";
+        }
+        if ((task.tag === "Vocabulary" || task.tag === "Grammar") && !task.reviewReminder) {
+          task.reviewReminder = vocabGrammarReminder;
+        }
+      });
+    });
 
     selfStudyPlan[iso] = {
       date: iso,
@@ -1416,15 +2174,30 @@ function buildMasterPlan() {
 
   Object.values(selfStudyPlan).forEach(day => ensureSlotStartEnd(day.slots));
   Object.values(apCalcPlan).forEach(day => ensureSlotStartEnd(day.slots));
+  Object.values(selfDevPlan).forEach(day => ensureSlotStartEnd(day.slots));
+  Object.values(koreanPlan).forEach(day => ensureSlotStartEnd(day.slots));
 
-  return { selfStudyPlan, apCalcPlan, compoundSubtasks };
+  return { selfStudyPlan, apCalcPlan, selfDevPlan, koreanPlan, compoundSubtasks };
 }
 
 const {
   selfStudyPlan: SELF_STUDY_PLAN_DATA,
   apCalcPlan: AP_CALC_PLAN_DATA,
+  selfDevPlan: SELF_DEV_PLAN_DATA,
+  koreanPlan: KOREAN_PLAN_DATA,
   compoundSubtasks: COMPOUND_AP_SUBTASKS
 } = buildMasterPlan();
+
+const KOREAN_AUTO_COMPLETED_IDS = new Set();
+Object.values(KOREAN_PLAN_DATA).forEach(day => {
+  (day.slots || []).forEach(slot => {
+    (slot.tasks || []).forEach(task => {
+      if (day.autoCompleted || task.autoCompleted) {
+        KOREAN_AUTO_COMPLETED_IDS.add(task.id);
+      }
+    });
+  });
+});
 
 console.log('Master Plan days (04.01.2027–14.06.2027):', Object.keys(SELF_STUDY_PLAN_DATA).length, 'Weeks:', SELF_STUDY_WEEKS.length);
 
@@ -1470,26 +2243,35 @@ class DiaryApp {
     this.ieltsDayFilter = 'all';
     this.ieltsSelectedDate = this.ssSelectedDate;
 
+    // Вкладка Саморазвитие, KOREAN language и K-Drama
+    this.selfDevWeekIndex = this.ssWeekIndex;
+    this.koreanStage = this.calcInitialKoreanStage(now);
+    this.koreanWeekIndex = this.ssWeekIndex;
+    this.kDramaFilter = 'all'; // 'all' | 'p1' | 'p2' | 'in-progress' | 'done'
+    this.kDramaExpanded = new Set(['kd_dear_x']);
+
     // Состояние UI-виджетов
     this.habitsDrawerOpen = false;
 
     // Встроенные таймеры Pomodoro для слотов самоподготовки
     this.slotTimers = {};
     
-    // Ключи хранилища в localStorage (v3 + legacy-ключи для миграции)
+    // Ключи хранилища в localStorage (v4 + v3/legacy-ключи для миграции)
+    this.STATE_V4_KEY = 'diary_state_v4';
     this.STATE_V3_KEY = 'diary_state_v3';
     this.STORAGE_KEY = 'diary_homework_v2';
     this.SELF_STUDY_KEY = 'diary_self_study_v1';
     this.SCRATCHPAD_KEY = 'diary_scratchpad_v1';
     this.TODO_LIST_KEY = 'diary_todo_list_v1';
     this.MAIN_TAB_KEY = 'diary_active_main_tab';
+    this.SIDEBAR_KEY = 'diary_sidebar_collapsed';
     this.statsWeekIndex = this.ssWeekIndex;
 
-    // Инициализация и миграция в схему v3 до отрисовки
+    // Инициализация и миграция v3 -> v4 до отрисовки
     this.stateV3 = this.initStateV3();
     this.lastRolloverDateISO = this.toISODate(now);
 
-    // Главные вкладки ('schedule' | 'self-study' | 'ielts' | 'ap-calc')
+    // Главные вкладки ('schedule' | 'self-study' | 'ielts' | 'ap-calc' | 'self-dev' | 'korean' | 'k-drama')
     this.activeMainTab = this.stateV3.activeMainTab || localStorage.getItem(this.MAIN_TAB_KEY) || 'schedule';
 
     // Официальный график каникул 2026–2027
@@ -1501,6 +2283,7 @@ class DiaryApp {
 
   init() {
     this.initTheme();
+    this.initSidebar();
     this.migrateOldStorageIfNeeded();
     this.runRolloverEngine();
     this.updateWeekLabels();
@@ -1525,11 +2308,73 @@ class DiaryApp {
   }
 
   /* --------------------------------------------------------------------------
-     Переключение главных вкладок (Школьное расписание / Self-Study / IELTS / AP Calc BC)
+     Левый сайдбар (сворачивание на десктопе + мобильный drawer)
+     -------------------------------------------------------------------------- */
+
+  initSidebar() {
+    const state = this.getStateV3();
+    const collapsed = typeof state.sidebarCollapsed === 'boolean'
+      ? state.sidebarCollapsed
+      : (localStorage.getItem(this.SIDEBAR_KEY) === 'true');
+    this.applySidebarCollapsed(collapsed);
+  }
+
+  applySidebarCollapsed(collapsed) {
+    const shell = document.getElementById('appShell');
+    const icon = document.getElementById('sidebarToggleIcon');
+    const btn = document.getElementById('btnSidebarToggle');
+    if (shell) {
+      shell.classList.toggle('is-sidebar-collapsed', Boolean(collapsed));
+    }
+    if (icon) {
+      icon.textContent = collapsed ? '▶' : '◀';
+    }
+    if (btn) {
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.title = collapsed ? 'Развернуть панель' : 'Свернуть панель';
+    }
+  }
+
+  toggleSidebar() {
+    const shell = document.getElementById('appShell');
+    const isCollapsed = shell ? !shell.classList.contains('is-sidebar-collapsed') : false;
+    this.applySidebarCollapsed(isCollapsed);
+    const state = this.getStateV3();
+    state.sidebarCollapsed = isCollapsed;
+    this.saveStateV3(state);
+    try {
+      localStorage.setItem(this.SIDEBAR_KEY, isCollapsed ? 'true' : 'false');
+    } catch (e) {}
+  }
+
+  toggleMobileSidebar() {
+    const shell = document.getElementById('appShell');
+    const burger = document.getElementById('btnMobileSidebar');
+    if (!shell) return;
+    const isOpen = shell.classList.toggle('is-mobile-sidebar-open');
+    if (burger) {
+      burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+  }
+
+  closeMobileSidebar() {
+    const shell = document.getElementById('appShell');
+    const burger = document.getElementById('btnMobileSidebar');
+    if (shell) {
+      shell.classList.remove('is-mobile-sidebar-open');
+    }
+    if (burger) {
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Переключение главных вкладок (7 разделов)
      -------------------------------------------------------------------------- */
 
   switchMainTab(tab, save = true) {
-    if (tab !== 'schedule' && tab !== 'self-study' && tab !== 'ielts' && tab !== 'ap-calc') {
+    const validTabs = ['schedule', 'self-study', 'ielts', 'ap-calc', 'self-dev', 'korean', 'k-drama'];
+    if (!validTabs.includes(tab)) {
       tab = 'schedule';
     }
     this.activeMainTab = tab;
@@ -1544,44 +2389,28 @@ class DiaryApp {
       }
     }
 
-    const scheduleContent = document.getElementById('scheduleTabContent');
-    const selfStudyContent = document.getElementById('selfStudyTabContent');
-    const ieltsContent = document.getElementById('ieltsTabContent');
-    const apCalcContent = document.getElementById('apCalcTabContent');
-    const btnSchedule = document.getElementById('tabBtnSchedule');
-    const btnSelfStudy = document.getElementById('tabBtnSelfStudy');
-    const btnIelts = document.getElementById('tabBtnIelts');
-    const btnApCalc = document.getElementById('tabBtnApCalc');
+    const tabMap = {
+      'schedule': { contentId: 'scheduleTabContent', btnId: 'tabBtnSchedule' },
+      'self-study': { contentId: 'selfStudyTabContent', btnId: 'tabBtnSelfStudy' },
+      'ielts': { contentId: 'ieltsTabContent', btnId: 'tabBtnIelts' },
+      'ap-calc': { contentId: 'apCalcTabContent', btnId: 'tabBtnApCalc' },
+      'self-dev': { contentId: 'selfDevTabContent', btnId: 'tabBtnSelfDev' },
+      'korean': { contentId: 'koreanTabContent', btnId: 'tabBtnKorean' },
+      'k-drama': { contentId: 'kDramaTabContent', btnId: 'tabBtnKDrama' }
+    };
 
-    if (scheduleContent) {
-      scheduleContent.style.display = (tab === 'schedule') ? 'block' : 'none';
-    }
-    if (selfStudyContent) {
-      selfStudyContent.style.display = (tab === 'self-study') ? 'block' : 'none';
-    }
-    if (ieltsContent) {
-      ieltsContent.style.display = (tab === 'ielts') ? 'block' : 'none';
-    }
-    if (apCalcContent) {
-      apCalcContent.style.display = (tab === 'ap-calc') ? 'block' : 'none';
-    }
-
-    if (btnSchedule) {
-      btnSchedule.classList.toggle('active', tab === 'schedule');
-      btnSchedule.setAttribute('aria-selected', tab === 'schedule' ? 'true' : 'false');
-    }
-    if (btnSelfStudy) {
-      btnSelfStudy.classList.toggle('active', tab === 'self-study');
-      btnSelfStudy.setAttribute('aria-selected', tab === 'self-study' ? 'true' : 'false');
-    }
-    if (btnIelts) {
-      btnIelts.classList.toggle('active', tab === 'ielts');
-      btnIelts.setAttribute('aria-selected', tab === 'ielts' ? 'true' : 'false');
-    }
-    if (btnApCalc) {
-      btnApCalc.classList.toggle('active', tab === 'ap-calc');
-      btnApCalc.setAttribute('aria-selected', tab === 'ap-calc' ? 'true' : 'false');
-    }
+    Object.entries(tabMap).forEach(([key, cfg]) => {
+      const contentEl = document.getElementById(cfg.contentId);
+      const btnEl = document.getElementById(cfg.btnId);
+      const isActive = (key === tab);
+      if (contentEl) {
+        contentEl.style.display = isActive ? 'block' : 'none';
+      }
+      if (btnEl) {
+        btnEl.classList.toggle('active', isActive);
+        btnEl.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      }
+    });
 
     if (tab === 'self-study') {
       this.renderSelfStudySection();
@@ -1589,7 +2418,15 @@ class DiaryApp {
       this.renderIeltsSection();
     } else if (tab === 'ap-calc') {
       this.renderApCalcSection();
+    } else if (tab === 'self-dev' && typeof this.renderSelfDevSection === 'function') {
+      this.renderSelfDevSection();
+    } else if (tab === 'korean' && typeof this.renderKoreanSection === 'function') {
+      this.renderKoreanSection();
+    } else if (tab === 'k-drama' && typeof this.renderKDramaSection === 'function') {
+      this.renderKDramaSection();
     }
+
+    this.closeMobileSidebar();
 
     // Мгновенное обновление Live-индикатора для активной вкладки
     this.updateLiveIndicator();
@@ -1775,9 +2612,11 @@ class DiaryApp {
 
   createEmptyStateV3() {
     return {
-      version: 3,
+      version: 4,
       migratedFromV2At: null,
+      migratedFromV3At: null,
       activeMainTab: 'schedule',
+      sidebarCollapsed: false,
       homework: {},
       todoList: [],
       completions: {},
@@ -1795,6 +2634,26 @@ class DiaryApp {
         wt2: {},
         speaking: {}
       },
+      ieltsTopProtocol: {
+        wt2Types: {},
+        masterStories: {},
+        checklistOpen: false
+      },
+      selfDevBacklog: {
+        youtube: [
+          { id: 'sdy_1', text: 'Как работает политика', done: false },
+          { id: 'sdy_2', text: 'Как работает компас', done: false },
+          { id: 'sdy_3', text: 'Из чего делают карандаш', done: false },
+          { id: 'sdy_4', text: 'Основы и тактика единоборств', done: false }
+        ],
+        essays: [
+          { id: 'sde_1', text: 'Почему дисциплина важнее мотивации (рус/каз: тезис → аргументы → вывод)', done: false },
+          { id: 'sde_2', text: 'Как технологии меняют глубину чтения и мышления', done: false }
+        ]
+      },
+      kDrama: {
+        episodes: {}
+      },
       legacyArchive: {
         migratedAt: null,
         selfStudyV1: {},
@@ -1808,10 +2667,29 @@ class DiaryApp {
     const base = this.createEmptyStateV3();
     if (!raw || typeof raw !== 'object') return base;
     const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+    const rawBacklog = isObj(raw.selfDevBacklog) ? raw.selfDevBacklog : null;
+    const selfDevBacklog = rawBacklog
+      ? {
+          youtube: Array.isArray(rawBacklog.youtube) ? rawBacklog.youtube : base.selfDevBacklog.youtube,
+          essays: Array.isArray(rawBacklog.essays) ? rawBacklog.essays : base.selfDevBacklog.essays
+        }
+      : base.selfDevBacklog;
+    const rawKDrama = isObj(raw.kDrama) ? raw.kDrama : null;
+    const kDrama = {
+      episodes: (rawKDrama && isObj(rawKDrama.episodes)) ? rawKDrama.episodes : {}
+    };
+    const rawProto = isObj(raw.ieltsTopProtocol) ? raw.ieltsTopProtocol : null;
+    const ieltsTopProtocol = {
+      wt2Types: (rawProto && isObj(rawProto.wt2Types)) ? rawProto.wt2Types : {},
+      masterStories: (rawProto && isObj(rawProto.masterStories)) ? rawProto.masterStories : {},
+      checklistOpen: Boolean(rawProto && rawProto.checklistOpen)
+    };
     return {
-      version: 3,
+      version: 4,
       migratedFromV2At: raw.migratedFromV2At || null,
-      activeMainTab: ['schedule', 'self-study', 'ielts', 'ap-calc'].includes(raw.activeMainTab) ? raw.activeMainTab : 'schedule',
+      migratedFromV3At: raw.migratedFromV3At || null,
+      activeMainTab: ['schedule', 'self-study', 'ielts', 'ap-calc', 'self-dev', 'korean', 'k-drama'].includes(raw.activeMainTab) ? raw.activeMainTab : 'schedule',
+      sidebarCollapsed: typeof raw.sidebarCollapsed === 'boolean' ? raw.sidebarCollapsed : (localStorage.getItem(this.SIDEBAR_KEY) === 'true'),
       homework: isObj(raw.homework) ? raw.homework : {},
       todoList: Array.isArray(raw.todoList) ? raw.todoList : [],
       completions: isObj(raw.completions) ? raw.completions : {},
@@ -1823,21 +2701,43 @@ class DiaryApp {
       errorLog: Array.isArray(raw.errorLog) ? raw.errorLog : [],
       ieltsMocks: Array.isArray(raw.ieltsMocks) ? raw.ieltsMocks : [],
       ieltsDiagnostics: isObj(raw.ieltsDiagnostics) ? { ...base.ieltsDiagnostics, ...raw.ieltsDiagnostics } : base.ieltsDiagnostics,
+      ieltsTopProtocol,
+      selfDevBacklog,
+      kDrama,
       legacyArchive: isObj(raw.legacyArchive) ? { ...base.legacyArchive, ...raw.legacyArchive } : base.legacyArchive
     };
   }
 
   initStateV3() {
+    // 1. Проверка актуальной схемы v4
     try {
-      const existingRaw = localStorage.getItem(this.STATE_V3_KEY);
-      if (existingRaw) {
-        const parsed = JSON.parse(existingRaw);
-        if (parsed && parsed.version === 3) {
-          return this.normalizeStateV3(parsed);
+      const existingV4Raw = localStorage.getItem(this.STATE_V4_KEY);
+      if (existingV4Raw) {
+        const parsedV4 = JSON.parse(existingV4Raw);
+        if (parsedV4 && parsedV4.version === 4) {
+          return this.normalizeStateV3(parsedV4);
         }
       }
     } catch (e) {
-      console.warn('Failed to parse diary_state_v3, running migration:', e);
+      console.warn('Failed to parse diary_state_v4, checking v3 migration:', e);
+    }
+
+    // 2. Аккуратная неразрушающая миграция из v3 (diary_state_v3 -> diary_state_v4)
+    try {
+      const existingV3Raw = localStorage.getItem(this.STATE_V3_KEY);
+      if (existingV3Raw) {
+        const parsedV3 = JSON.parse(existingV3Raw);
+        if (parsedV3 && typeof parsedV3 === 'object') {
+          const upgraded = this.normalizeStateV3({
+            ...parsedV3,
+            migratedFromV3At: new Date().toISOString()
+          });
+          this.saveStateV3(upgraded);
+          return upgraded;
+        }
+      }
+    } catch (e) {
+      console.warn('Failed to migrate diary_state_v3 to v4:', e);
     }
 
     const state = this.createEmptyStateV3();
@@ -1877,7 +2777,7 @@ class DiaryApp {
     // 3. Миграция активной вкладки (diary_active_main_tab)
     try {
       const tabRaw = localStorage.getItem(this.MAIN_TAB_KEY);
-      if (tabRaw && ['schedule', 'self-study', 'ielts', 'ap-calc'].includes(tabRaw)) {
+      if (tabRaw && ['schedule', 'self-study', 'ielts', 'ap-calc', 'self-dev', 'korean', 'k-drama'].includes(tabRaw)) {
         state.activeMainTab = tabRaw;
       }
     } catch (e) {}
@@ -1954,9 +2854,9 @@ class DiaryApp {
   saveStateV3(state) {
     this.stateV3 = this.normalizeStateV3(state);
     try {
-      localStorage.setItem(this.STATE_V3_KEY, JSON.stringify(this.stateV3));
+      localStorage.setItem(this.STATE_V4_KEY, JSON.stringify(this.stateV3));
     } catch (e) {
-      console.warn('Could not save diary_state_v3', e);
+      console.warn('Could not save diary_state_v4', e);
     }
   }
 
@@ -2645,16 +3545,16 @@ class DiaryApp {
      -------------------------------------------------------------------------- */
 
   exportHomeworkJSON() {
-    const stateV3 = this.getStateV3();
+    const stateV4 = this.getStateV3();
     const hwRecords = this.getAllHomeworkRecords();
     const ssRecords = this.getAllSelfStudyRecords();
 
     const payload = {
-      version: 3,
-      appName: "окей 10C + Self-Study + IELTS + AP Calc BC",
+      version: 4,
+      appName: "окей 10C • v4 (Школа + Self-Study + IELTS + AP Calc + Саморазвитие + KOREAN + K-Drama)",
       exportedAt: new Date().toISOString(),
       homeworkCount: Object.keys(hwRecords).length,
-      state: stateV3,
+      state: stateV4,
       records: hwRecords,
       selfStudy: ssRecords,
       selfStudyPlan: this.getSsUserData()
@@ -2669,13 +3569,13 @@ class DiaryApp {
     
     const link = document.createElement("a");
     link.href = url;
-    link.download = `okay_diary_v3_backup_${dateStamp}.json`;
+    link.download = `okay_diary_v4_backup_${dateStamp}.json`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    this.showToast(`📥 Экспортирован бэкап v3 (ДЗ, Self-Study, IELTS, AP Calc BC)`);
+    this.showToast(`📥 Экспортирован бэкап v4 (все 7 вкладок)`);
   }
 
   importHomeworkJSON(file) {
@@ -2688,8 +3588,8 @@ class DiaryApp {
         let importedAny = false;
         let hwCount = 0;
 
-        // 1. Импорт формата v3
-        if (parsed && parsed.version === 3 && parsed.state && typeof parsed.state === 'object') {
+        // 1. Импорт формата v4 и v3
+        if (parsed && (parsed.version === 4 || parsed.version === 3) && parsed.state && typeof parsed.state === 'object') {
           const inc = this.normalizeStateV3(parsed.state);
           const merged = this.normalizeStateV3({
             ...currentState,
@@ -2701,6 +3601,26 @@ class DiaryApp {
             notes: { ...currentState.notes, ...inc.notes },
             habits: { ...currentState.habits, ...inc.habits },
             ieltsDiagnostics: { ...currentState.ieltsDiagnostics, ...inc.ieltsDiagnostics },
+            ieltsTopProtocol: {
+              wt2Types: {
+                ...(currentState.ieltsTopProtocol ? currentState.ieltsTopProtocol.wt2Types : {}),
+                ...(inc.ieltsTopProtocol ? inc.ieltsTopProtocol.wt2Types : {})
+              },
+              masterStories: {
+                ...(currentState.ieltsTopProtocol ? currentState.ieltsTopProtocol.masterStories : {}),
+                ...(inc.ieltsTopProtocol ? inc.ieltsTopProtocol.masterStories : {})
+              },
+              checklistOpen: (inc.ieltsTopProtocol && typeof inc.ieltsTopProtocol.checklistOpen === 'boolean')
+                ? inc.ieltsTopProtocol.checklistOpen
+                : Boolean(currentState.ieltsTopProtocol && currentState.ieltsTopProtocol.checklistOpen)
+            },
+            selfDevBacklog: (parsed.state.selfDevBacklog) ? inc.selfDevBacklog : currentState.selfDevBacklog,
+            kDrama: {
+              episodes: {
+                ...(currentState.kDrama ? currentState.kDrama.episodes : {}),
+                ...(inc.kDrama ? inc.kDrama.episodes : {})
+              }
+            },
             todoList: inc.todoList.length ? inc.todoList : currentState.todoList,
             errorLog: inc.errorLog.length ? inc.errorLog : currentState.errorLog,
             ieltsMocks: inc.ieltsMocks.length ? inc.ieltsMocks : currentState.ieltsMocks
@@ -2917,9 +3837,102 @@ class DiaryApp {
       this.updateSelfStudyLive(banner);
     } else if (activeTab === 'ap-calc') {
       this.updateApCalcLive(banner);
+    } else if (activeTab === 'self-dev') {
+      this.updateCustomPlanLive(banner, SELF_DEV_PLAN_DATA, {
+        pillLabel: '🧠 Саморазвитие',
+        emptyMsg: 'Пн, Чт, Пт по 15–20 мин строго до 16:30 • На сегодня слота саморазвития нет',
+        doneMsg: 'Слот саморазвития на сегодня завершён!'
+      });
+    } else if (activeTab === 'korean') {
+      this.updateCustomPlanLive(banner, KOREAN_PLAN_DATA, {
+        pillLabel: '🇰🇷 KOREAN',
+        emptyMsg: 'Ритм 2 ч/нед (Ср, Чт, Сб, Вс по 30 мин) • Старт с 27.12.2026',
+        doneMsg: 'Корейский слот на сегодня завершён!'
+      });
+    } else if (activeTab === 'k-drama') {
+      banner.className = 'live-status-banner status-ap-calc';
+      banner.innerHTML = `
+        <div class="live-banner-left">
+          <div class="live-indicator-pill live-ap-calc">🎬 K-Drama Unlock</div>
+          <div class="live-banner-text">Старт с 11.01.2027 • Серия открывается после задания &le; 25 мин</div>
+        </div>
+      `;
     } else {
       this.updateSchoolScheduleLive(banner);
     }
+  }
+
+  updateCustomPlanLive(banner, planData, cfg) {
+    const now = new Date();
+    const todayISO = this.toISODate(now);
+    const currentSecTotal = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    const dayData = planData[todayISO];
+
+    if (!dayData || dayData.isRestDay || !dayData.slots || dayData.slots.length === 0) {
+      banner.className = 'live-status-banner status-self-study';
+      banner.innerHTML = `
+        <div class="live-banner-left">
+          <div class="live-indicator-pill live-self-study">${cfg.pillLabel}</div>
+          <div class="live-banner-text">${dayData && dayData.isRestDay ? this.escapeHtml(dayData.slots[0].tasks[0].text) : cfg.emptyMsg}</div>
+        </div>
+      `;
+      return;
+    }
+
+    const slotsWithTimes = dayData.slots.map(s => {
+      const parts = (s.time || '00:00 – 00:00').split(/[-–—]/).map(p => p.trim());
+      const startStr = s.start || parts[0] || '00:00';
+      const endStr = s.end || parts[1] || '00:00';
+      return {
+        ...s,
+        startSec: this.timeToMinutes(startStr) * 60,
+        endSec: this.timeToMinutes(endStr) * 60
+      };
+    }).sort((a, b) => a.startSec - b.startSec);
+
+    const currentSlot = slotsWithTimes.find(s => currentSecTotal >= s.startSec && currentSecTotal < s.endSec);
+    if (currentSlot) {
+      const remSec = currentSlot.endSec - currentSecTotal;
+      const preview = (currentSlot.tasks || []).map(t => this.escapeHtml(t.text)).slice(0, 1).join('');
+      banner.className = 'live-status-banner status-self-study';
+      banner.innerHTML = `
+        <div class="live-banner-left">
+          <div class="live-indicator-pill live-self-study"><span class="pulse-dot"></span>Фокус-сессия идет</div>
+          <div class="live-banner-text">
+            <strong>${this.escapeHtml(currentSlot.title)}</strong> (${currentSlot.time})
+            ${preview ? `<div class="live-slot-task-preview">${preview}</div>` : ''}
+          </div>
+        </div>
+        <div class="live-banner-countdown">Осталось: ${this.formatMinutesAndSeconds(remSec)}</div>
+      `;
+      return;
+    }
+
+    const nextSlot = slotsWithTimes.find(s => s.startSec > currentSecTotal);
+    if (nextSlot) {
+      const diffSec = nextSlot.startSec - currentSecTotal;
+      const preview = (nextSlot.tasks || []).map(t => this.escapeHtml(t.text)).slice(0, 1).join('');
+      banner.className = 'live-status-banner status-self-study';
+      banner.innerHTML = `
+        <div class="live-banner-left">
+          <div class="live-indicator-pill live-self-study"><span class="pulse-dot"></span>Скоро фокус-сессия</div>
+          <div class="live-banner-text">
+            <strong>${this.escapeHtml(nextSlot.title)}</strong> (${nextSlot.time})
+            ${preview ? `<div class="live-slot-task-preview">${preview}</div>` : ''}
+          </div>
+        </div>
+        <div class="live-banner-countdown">${this.formatUpcomingCountdown(diffSec)}</div>
+      `;
+      return;
+    }
+
+    banner.className = 'live-status-banner status-self-study';
+    banner.innerHTML = `
+      <div class="live-banner-left">
+        <div class="live-indicator-pill live-self-study">✨ Завершено</div>
+        <div class="live-banner-text">${cfg.doneMsg}</div>
+      </div>
+    `;
   }
 
   updateSchoolScheduleLive(banner) {
@@ -3679,6 +4692,9 @@ class DiaryApp {
 
   isTaskCompleted(taskId, userData) {
     if (!taskId) return false;
+    if (typeof KOREAN_AUTO_COMPLETED_IDS !== 'undefined' && KOREAN_AUTO_COMPLETED_IDS.has(taskId)) {
+      return true;
+    }
     const completedMap = (userData && userData.completedTasks) ? userData.completedTasks : this.buildCompletedTasksProjection();
     if (COMPOUND_AP_SUBTASKS && COMPOUND_AP_SUBTASKS[taskId]) {
       return COMPOUND_AP_SUBTASKS[taskId].every(subId => Boolean(completedMap[subId]));
@@ -3688,6 +4704,9 @@ class DiaryApp {
 
   toggleSsTask(taskId) {
     if (!taskId) return;
+    if (typeof KOREAN_AUTO_COMPLETED_IDS !== 'undefined' && KOREAN_AUTO_COMPLETED_IDS.has(taskId)) {
+      return;
+    }
     const state = this.getStateV3();
     const userData = this.getSsUserData();
     const dayMode = this.getDayMode(this.ssSelectedDate || this.toISODate(new Date()));
@@ -3736,6 +4755,12 @@ class DiaryApp {
     }
     if (typeof this.renderIeltsSection === 'function' && (this.activeMainTab === 'ielts' || document.getElementById('ieltsTabContent'))) {
       this.renderIeltsSection();
+    }
+    if (typeof this.renderSelfDevSection === 'function' && document.getElementById('selfDevSectionBody')) {
+      this.renderSelfDevSection();
+    }
+    if (typeof this.renderKoreanSection === 'function' && document.getElementById('koreanSectionBody')) {
+      this.renderKoreanSection();
     }
     if (typeof this.renderGlobalKpiBar === 'function') {
       this.renderGlobalKpiBar();
@@ -3969,29 +4994,33 @@ class DiaryApp {
       'Body': 'vocab',
       'Clubs': 'grammar',
       'Report': 'reading',
-      'СОР/СОЧ': 'error'
+      'СОР/СОЧ': 'error',
+      'Кругозор': 'selfdev',
+      'Письмо C1': 'selfdev',
+      'Саморазвитие': 'selfdev',
+      'Korean': 'korean'
     };
     return map[tag] || 'custom';
+  }
+
+  getTaskTier(task) {
+    if (!task) return '100';
+    if (task.tier === 'min' || task.tier === '100' || task.tier === '200') {
+      return task.tier;
+    }
+    if (task.mode === '200') return '200';
+    if (task.mode === 'min' || task.isMinCore) return 'min';
+    return '100';
   }
 
   filterSlotTasksByMode(tasks, dayMode = '100', slotId = '') {
     const list = Array.isArray(tasks) ? tasks : [];
     if (dayMode === '200') return list;
     if (dayMode === '100') {
-      return list.filter(t => t && t.mode !== '200');
+      return list.filter(t => t && this.getTaskTier(t) !== '200');
     }
-    // Режим MIN: обязательное ядро (утренний вокабуляр + 1 короткая задача IELTS или 1 тема AP + отчёт 15 мин)
-    const core = list.filter(t => {
-      if (!t) return false;
-      if (t.mode === 'min' || t.isMinCore) return true;
-      const tag = (t.tag || '').toLowerCase();
-      const txt = (t.text || '').toLowerCase();
-      if (slotId === 'slot1' || tag === 'vocabulary' || txt.includes('отчёт') || txt.includes('отчет')) return true;
-      return false;
-    });
-    if (core.length > 0) return core;
-    // Фоллбэк: если явные метки ещё не проставлены (до Шага 4), берём не более 1 ключевой задачи на слот
-    return list.slice(0, 1);
+    // Режим MIN: строго только задачи с tier === 'min' (пустые слоты скрываются при рендере)
+    return list.filter(t => t && this.getTaskTier(t) === 'min');
   }
 
   calcDayTaskStats(dayData, userData, useDayMode = false) {
@@ -4064,9 +5093,15 @@ class DiaryApp {
   }
 
   renderSsTaskItemHtml(task, isCustom, dateStr, slotId, userData) {
-    const isDone = isCustom
-      ? Boolean(task.done || this.isTaskCompleted(task.id, userData))
-      : Boolean(this.isTaskCompleted(task.id, userData));
+    const isAutoCompleted = Boolean(
+      task.autoCompleted ||
+      (typeof KOREAN_AUTO_COMPLETED_IDS !== 'undefined' && KOREAN_AUTO_COMPLETED_IDS.has(task.id))
+    );
+    const isDone = isAutoCompleted
+      ? true
+      : (isCustom
+        ? Boolean(task.done || this.isTaskCompleted(task.id, userData))
+        : Boolean(this.isTaskCompleted(task.id, userData)));
     const tagClass = this.getSsTagClass(task.tag);
     const bookInfo = this.getSelfStudyTextbook(task.tag, task.text, dateStr);
 
@@ -4090,15 +5125,28 @@ class DiaryApp {
       ? `<button type="button" class="ss-task-delete-btn" title="Удалить свою задачу" onclick="event.stopPropagation(); app.deleteSsCustomTask('${dateStr}', '${slotId}', '${task.id}')">&times;</button>`
       : '';
 
+    let reminderHtml = '';
+    const isVocabOrGrammar = (task.tag === 'Vocabulary' || task.tag === 'Grammar');
+    if (task.reviewReminder || (!isCustom && isVocabOrGrammar)) {
+      const dt = dateStr ? this.parseISODate(dateStr) : new Date();
+      const dow = dt.getDay();
+      const isWknd = (dow === 0 || dow === 6);
+      const reminderText = task.reviewReminder || (isWknd
+        ? '📝 Тест выходного дня: проверь юниты за неделю'
+        : '🔁 Повтор: пробеги глазами вчерашний юнит (3–5 мин)');
+      reminderHtml = `<div class="ss-review-reminder ${isWknd ? 'is-weekend' : ''}">${this.escapeHtml(reminderText)}</div>`;
+    }
+
     return `
       <div class="ss-task-item ${isDone ? 'is-done' : ''}">
-        <label class="hw-checkbox-wrapper" title="${isDone ? 'Снять отметку' : 'Отметить как выполненное'}" onclick="event.stopPropagation()">
+        <label class="hw-checkbox-wrapper" title="${isAutoCompleted ? 'Отмечено автоматически (перерыв перед AP Calculus BC)' : (isDone ? 'Снять отметку' : 'Отметить как выполненное')}" onclick="event.stopPropagation()">
           <input 
             type="checkbox" 
             class="hw-checkbox" 
             ${isDone ? 'checked' : ''} 
+            ${isAutoCompleted ? 'disabled' : ''}
             onclick="event.stopPropagation()"
-            onchange="app.toggleSsTask('${task.id}')"
+            ${isAutoCompleted ? '' : `onchange="app.toggleSsTask('${task.id}')"`}
           />
           <svg class="hw-checkbox-check-icon" viewBox="0 0 24 24">
             <polyline points="20 6 9 17 4 12"></polyline>
@@ -4108,6 +5156,7 @@ class DiaryApp {
           <div class="ss-task-tags-row">
             ${tagBadgeHtml}
           </div>
+          ${reminderHtml}
           ${textHtml}
         </div>
         ${deleteBtnHtml}
@@ -4153,7 +5202,7 @@ class DiaryApp {
 
       Object.values(SELF_STUDY_PLAN_DATA).forEach(day => {
         if (day.weekIndex === this.ssWeekIndex) {
-          const stats = this.calcDayTaskStats(day, userData);
+          const stats = this.calcDayTaskStats(day, userData, true);
           periodTotal += stats.total;
           periodCompleted += stats.completed;
         }
@@ -4166,7 +5215,7 @@ class DiaryApp {
 
       Object.values(SELF_STUDY_PLAN_DATA).forEach(day => {
         if (day.date >= monthInfo.start && day.date <= monthInfo.end) {
-          const stats = this.calcDayTaskStats(day, userData);
+          const stats = this.calcDayTaskStats(day, userData, true);
           periodTotal += stats.total;
           periodCompleted += stats.completed;
         }
@@ -4177,7 +5226,7 @@ class DiaryApp {
       const dayData = SELF_STUDY_PLAN_DATA[this.ssSelectedDate];
       if (dayData) {
         periodLabel = `${dayData.dayName}, ${this.formatRussianDate(dayData.date)}`;
-        const stats = this.calcDayTaskStats(dayData, userData);
+        const stats = this.calcDayTaskStats(dayData, userData, true);
         periodTotal = stats.total;
         periodCompleted = stats.completed;
       } else {
@@ -4271,7 +5320,7 @@ class DiaryApp {
           </div>
           <div class="ss-day-meta-group">
             ${isToday ? '<span class="today-badge">Сегодня</span>' : ''}
-            <span class="kpi-mode-chip" title="Активный режим дня">${dayMode === 'min' ? 'MIN' : (dayMode === '200' ? '200%' : '100%')}</span>
+            <button type="button" class="kpi-mode-chip is-clickable" onclick="app.cycleDayMode('${day.date}')" title="Кликните, чтобы переключить режим дня (MIN / 100% / 200%)">${dayMode === 'min' ? 'MIN' : (dayMode === '200' ? '200%' : '100%')}</button>
             <span class="ss-day-progress-pill ${dayStats.isAllDone ? 'is-complete' : ''}" title="Прогресс задач дня">
               ${dayStats.isAllDone ? '✓ ' : ''}${dayStats.completed}/${dayStats.total}
             </span>
@@ -4292,10 +5341,14 @@ class DiaryApp {
       `;
 
       let slotsHtml = '<div class="ss-day-body">';
+      let renderedSlotCount = 0;
 
       day.slots.forEach(slot => {
         const presets = this.filterSlotTasksByMode(slot.tasks || [], dayMode, slot.id);
         const customs = userData.customTasks[`${day.date}_${slot.id}`] || [];
+        if (presets.length === 0 && customs.length === 0) return;
+
+        renderedSlotCount++;
         const extras = this.renderSlotExtrasHtml(day, slot, presets);
 
         slotsHtml += `
@@ -4439,7 +5492,7 @@ class DiaryApp {
           <div style="font-size: 10px; color: var(--text-muted); margin-top: 6px;">До старта</div>
         `;
       } else if (dayData) {
-        const stats = this.calcDayTaskStats(dayData, userData);
+        const stats = this.calcDayTaskStats(dayData, userData, true);
         const hasMilestone = Boolean(dayData.milestone);
 
         cell.className = `ss-cal-cell ${isToday ? 'is-today' : ''} ${hasMilestone ? 'is-milestone' : ''}`;
@@ -4510,7 +5563,7 @@ class DiaryApp {
         </div>
         <div class="ss-day-meta-group">
           ${isToday ? '<span class="today-badge">Сегодня</span>' : ''}
-          <span class="kpi-mode-chip">${dayMode === 'min' ? 'MIN' : (dayMode === '200' ? '200%' : '100%')}</span>
+          <button type="button" class="kpi-mode-chip is-clickable" onclick="app.cycleDayMode('${day.date}')" title="Кликните, чтобы переключить режим дня (MIN / 100% / 200%)">${dayMode === 'min' ? 'MIN' : (dayMode === '200' ? '200%' : '100%')}</button>
           <span class="ss-day-progress-pill ${dayStats.isAllDone ? 'is-complete' : ''}">
             ${dayStats.isAllDone ? '✓ ' : ''}${dayStats.completed} из ${dayStats.total} выполнено
           </span>
@@ -4529,6 +5582,7 @@ class DiaryApp {
     day.slots.forEach(slot => {
       const presets = this.filterSlotTasksByMode(slot.tasks || [], dayMode, slot.id);
       const customs = userData.customTasks[`${day.date}_${slot.id}`] || [];
+      if (presets.length === 0 && customs.length === 0) return;
       const extras = this.renderSlotExtrasHtml(day, slot, presets);
 
       slotsHtml += `
@@ -4637,11 +5691,13 @@ class DiaryApp {
     if (!day) return;
 
     const userData = this.getSsUserData();
-    const stats = this.calcDayTaskStats(day, userData);
+    const dayMode = this.getDayMode(dateStr);
+    const stats = this.calcDayTaskStats(day, userData, true);
 
     if (footerLeft) {
       footerLeft.innerHTML = `
         <span style="font-size: 13px; font-weight: 600; color: var(--text-secondary);">
+          Режим: <strong>${dayMode === 'min' ? 'MIN' : (dayMode === '200' ? '200%' : '100%')}</strong> &bull;
           Прогресс: <strong>${stats.completed}</strong> из <strong>${stats.total}</strong> выполнено (${stats.percent}%)
         </span>
       `;
@@ -4649,8 +5705,9 @@ class DiaryApp {
 
     let slotsHtml = '';
     day.slots.forEach(slot => {
-      const presets = slot.tasks || [];
+      const presets = this.filterSlotTasksByMode(slot.tasks || [], dayMode, slot.id);
       const customs = userData.customTasks[`${day.date}_${slot.id}`] || [];
+      if (presets.length === 0 && customs.length === 0) return;
 
       slotsHtml += `
         <div class="ss-slot-block" data-slot-id="${slot.id}" data-slot-date="${day.date}">
@@ -4838,9 +5895,10 @@ class DiaryApp {
         return;
       }
 
-      // Escape закрывает модалки, поповер каникул и сбрасывает редактирование
+      // Escape закрывает модалки, сайдбар, поповер каникул и сбрасывает редактирование
       if (e.key === 'Escape') {
         if (this.editingCell) this.cancelEditing();
+        this.closeMobileSidebar();
         this.closeBackpackModal();
         this.closeDailyRoutineModal();
         this.closeHotkeysModal();
@@ -4854,7 +5912,7 @@ class DiaryApp {
 
       const key = e.key.toLowerCase();
 
-      // 1, 2, 3: мгновенное переключение главных вкладок
+      // 1..7: мгновенное переключение главных вкладок
       if (e.key === '1') {
         e.preventDefault();
         this.switchMainTab('schedule');
@@ -4864,6 +5922,18 @@ class DiaryApp {
       } else if (e.key === '3') {
         e.preventDefault();
         this.switchMainTab('ap-calc');
+      } else if (e.key === '4') {
+        e.preventDefault();
+        this.switchMainTab('ielts');
+      } else if (e.key === '5') {
+        e.preventDefault();
+        this.switchMainTab('self-dev');
+      } else if (e.key === '6') {
+        e.preventDefault();
+        this.switchMainTab('korean');
+      } else if (e.key === '7') {
+        e.preventDefault();
+        this.switchMainTab('k-drama');
       }
       // T / е: мгновенный плавный скролл к сегодняшнему дню
       else if (key === 't' || key === 'е') {
@@ -7225,7 +8295,9 @@ class DiaryApp {
 
     const userData = this.getSsUserData();
     const todayISO = this.toISODate(new Date());
-    const activeDate = SELF_STUDY_PLAN_DATA[todayISO] ? todayISO : (this.ssSelectedDate || todayISO);
+    const activeDate = (this.activeMainTab === 'self-study')
+      ? this.getDayModeTargetDate()
+      : (SELF_STUDY_PLAN_DATA[todayISO] ? todayISO : (this.ssSelectedDate || MASTER_PLAN_START));
     const dayData = SELF_STUDY_PLAN_DATA[activeDate];
     const dayStats = dayData ? this.calcDayTaskStats(dayData, userData, true) : { completed: 0, total: 0, percent: 0 };
     const dayMode = this.getDayMode(activeDate);
@@ -7274,9 +8346,9 @@ class DiaryApp {
       </div>
 
       <div class="kpi-card is-clickable" onclick="app.switchMainTab('ielts')">
-        <div class="kpi-label"><span>IELTS Пробник</span></div>
+        <div class="kpi-label"><span>IELTS Пробник</span><span class="kpi-mode-chip">7.5–8.0</span></div>
         <div class="kpi-value" style="font-size: 13.5px;">${mockLine}</div>
-        <div class="kpi-sub">До 10.06.2027: ${ieltsDaysLeft > 0 ? `${ieltsDaysLeft} дн.` : 'Окно экзамена'}</div>
+        <div class="kpi-sub">L/R 8.5–9.0 &bull; W/S 6.5–7.0 &bull; ${ieltsDaysLeft > 0 ? `${ieltsDaysLeft} дн.` : 'Окно'}</div>
       </div>
 
       <div class="kpi-card">
@@ -7373,28 +8445,82 @@ class DiaryApp {
     `;
   }
 
-  selectDayMode(mode) {
+  getDayModeTargetDate() {
     const todayISO = this.toISODate(new Date());
-    const targetDate = (this.ssView === 'today' && this.ssSelectedDate) ? this.ssSelectedDate : (SELF_STUDY_PLAN_DATA[todayISO] ? todayISO : this.ssSelectedDate);
-    this.setDayMode(targetDate, mode);
+    if (this.ssView === 'today' && this.ssSelectedDate) {
+      return this.ssSelectedDate;
+    }
+    if (this.ssView === 'week') {
+      const todayDay = SELF_STUDY_PLAN_DATA[todayISO];
+      if (todayDay && todayDay.weekIndex === this.ssWeekIndex) {
+        return todayISO;
+      }
+      const firstInWeek = Object.values(SELF_STUDY_PLAN_DATA)
+        .filter(d => d.weekIndex === this.ssWeekIndex)
+        .sort((a, b) => a.date.localeCompare(b.date))[0];
+      if (firstInWeek) return firstInWeek.date;
+    }
+    if (this.ssView === 'month') {
+      const monthInfo = SELF_STUDY_MONTHS[this.ssMonthIndex] || SELF_STUDY_MONTHS[0];
+      if (SELF_STUDY_PLAN_DATA[todayISO] && todayISO >= monthInfo.start && todayISO <= monthInfo.end) {
+        return todayISO;
+      }
+      const firstInMonth = Object.values(SELF_STUDY_PLAN_DATA)
+        .filter(d => d.date >= monthInfo.start && d.date <= monthInfo.end)
+        .sort((a, b) => a.date.localeCompare(b.date))[0];
+      if (firstInMonth) return firstInMonth.date;
+    }
+    return SELF_STUDY_PLAN_DATA[todayISO] ? todayISO : (this.ssSelectedDate || MASTER_PLAN_START);
+  }
+
+  selectDayMode(mode) {
+    if (!['min', '100', '200'].includes(mode)) return;
+    const targetDate = this.getDayModeTargetDate();
+    const state = this.getStateV3();
+
+    if (this.ssView === 'week') {
+      Object.values(SELF_STUDY_PLAN_DATA).forEach(d => {
+        if (d.weekIndex === this.ssWeekIndex) {
+          state.dayMode[d.date] = mode;
+        }
+      });
+    } else if (this.ssView === 'month') {
+      const monthInfo = SELF_STUDY_MONTHS[this.ssMonthIndex] || SELF_STUDY_MONTHS[0];
+      Object.values(SELF_STUDY_PLAN_DATA).forEach(d => {
+        if (d.date >= monthInfo.start && d.date <= monthInfo.end) {
+          state.dayMode[d.date] = mode;
+        }
+      });
+    }
+    state.dayMode[targetDate] = mode;
+    this.saveStateV3(state);
+    this.renderSelfStudySection();
+  }
+
+  cycleDayMode(dateStr) {
+    const cur = this.getDayMode(dateStr);
+    const next = cur === '100' ? 'min' : (cur === 'min' ? '200' : '100');
+    this.setDayMode(dateStr, next);
     this.renderSelfStudySection();
   }
 
   renderDayModeBar() {
     const el = document.getElementById('ssDayModeBar');
     if (!el) return;
-    const todayISO = this.toISODate(new Date());
-    const targetDate = (this.ssView === 'today' && this.ssSelectedDate) ? this.ssSelectedDate : (SELF_STUDY_PLAN_DATA[todayISO] ? todayISO : this.ssSelectedDate);
+    const targetDate = this.getDayModeTargetDate();
     const activeMode = this.getDayMode(targetDate);
+    const scopeLabel = this.ssView === 'week'
+      ? `Неделя ${this.ssWeekIndex + 1}`
+      : (this.ssView === 'month' ? ((SELF_STUDY_MONTHS[this.ssMonthIndex] || {}).label || 'Месяц') : this.formatShortDateRu(targetDate));
     const descMap = {
-      min: 'MIN: утренний вокабуляр + 1 короткая задача IELTS или 1 тема AP + отчёт 15 мин',
+      min: 'MIN: утренний вокабуляр + 1 ключевая задача IELTS/AP + отчёт 15 мин',
       '100': '100%: полный плановый объём дня',
       '200': '200%: рывок — доп. секции, FRQ-наборы и расширенный разбор ошибок'
     };
 
     el.innerHTML = `
       <div class="day-mode-info">
-        <strong>Режим дня (${this.formatShortDateRu(targetDate)}):</strong> ${descMap[activeMode]}
+        <strong>Режим дня (${scopeLabel}):</strong> ${descMap[activeMode]}
       </div>
       <div class="day-mode-pills" role="group" aria-label="Режим нагрузки">
         <button type="button" class="day-mode-pill mode-min ${activeMode === 'min' ? 'active' : ''}" onclick="app.selectDayMode('min')">MIN</button>
@@ -7652,34 +8778,34 @@ class DiaryApp {
       {
         key: 'listening',
         title: 'Listening',
-        target: 'Цель: 8.0+',
-        flow: 'Статистика последних тестов → поиск паттерна → точечная проработка проблемных типов вместо слепого нарешивания.',
-        chips: ['Невнимательность', 'Part 3–4', 'Карты (Maps)', 'Множественный выбор', 'Быстрая речь']
+        target: 'Цель: 8.5–9.0 (37–40/40 • старт: 6.5)',
+        flow: '1.15x–1.25x на Part 3–4 → 3-Step Audio Autopsy (тест → переслушать без скрипта → скрипт/дистракторы) → Micro-Dictation 30–45с.',
+        chips: ['Невнимательность', 'Part 3–4 (1.2x)', 'Карты (Maps)', 'Множественный выбор', 'Micro-Dictation']
       },
       {
         key: 'reading',
         title: 'Reading',
-        target: 'Цель: 8.0+',
-        flow: 'Статистика последних тестов → поиск паттерна → точечный дрилл слабых вопросов и парафразов.',
-        chips: ['T/F/NG', 'Y/N/NG', 'Matching Headings', 'Locating Info', 'Summary', 'Тайминг', 'Парафразы']
+        target: 'Цель: 8.5–9.0 (37–40/40 • старт: 7.5)',
+        flow: 'Тайминг 15–18–22 (+5 мин) → правило Evidence-Only (запрет угадывать) → парафраз-таблица в Error Log.',
+        chips: ['T/F/NG', 'Y/N/NG', 'Matching Headings', 'Locating Info', 'Evidence-Only', '15–18–22']
       },
       {
         key: 'wt1',
         title: 'Writing Task 1',
-        target: 'Цель: 7.0+',
-        flow: 'Аудит критериев → переписывание слабых абзацев (без клише).',
-        chips: ['Overview', 'Точность цифр/трендов', 'Связность без клише', 'Карты', 'Процессы', 'Комбо-графики']
+        target: 'Цель: 6.5–7.0 (C1)',
+        flow: '5-мин план до письма → самоаудит TR/CC/LR/GRA → Rewrite Loop (переписать слабый абзац на следующий день).',
+        chips: ['Overview', 'Точность цифр/трендов', 'Связность без клише', 'Карты', 'Процессы', 'Rewrite Loop']
       },
       {
         key: 'wt2',
         title: 'Writing Task 2',
-        target: 'Цель: 7.0+',
-        flow: 'Аудит критериев → разбор и усиление аргументации и структуры.',
-        chips: ['Позиция / Task Response', 'Логика аргументов', 'Академическая лексика', 'Сложная грамматика']
+        target: 'Цель: 6.5–7.0 (старт с нуля 10.01.2027)',
+        flow: '5-мин план до письма → 40 мин (270–300 слов) → аудит TR/CC/LR/GRA → обязательный Rewrite Loop.',
+        chips: ['5-мин план', 'Task Response', 'Логика PEEL', 'Лексика C1', 'Rewrite Loop']
       }
     ];
 
-    const speakingChips = ['Part 1 (беглость)', 'Part 2 (2-мин монолог)', 'Part 3 (абстрактные вопросы)', 'Fluency & Coherence', 'Lexical Resource'];
+    const speakingChips = ['AREA (Part 1)', '12 Master Stories (Part 2)', 'PEEC (Part 3)', 'Диктофон + паузы', 'C1 лексика (с 21.03)'];
 
     mount.innerHTML = `
       <div class="ielts-diag-grid">
@@ -7705,8 +8831,8 @@ class DiaryApp {
 
       <div class="ielts-speaking-strip">
         <div>
-          <strong>Speaking | Цель: 7.0+</strong>
-          <span class="kpi-sub"> &bull; Мини-трекер проработки (Part 1 / 2 / 3, fluency, vocabulary)</span>
+          <strong>Speaking | Цель: 6.5–7.0 (старт с нуля 21.03.2027)</strong>
+          <span class="kpi-sub"> &bull; Запись на диктофон &rarr; правка пауз/времён &rarr; AREA / 12 Stories / PEEC</span>
         </div>
         <div class="ielts-diag-checks">
           ${speakingChips.map(ch => {
@@ -7804,6 +8930,166 @@ class DiaryApp {
     `;
   }
 
+  toggleWt2TypeStruct(typeId) {
+    const state = this.getStateV3();
+    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt2Types: {}, masterStories: {}, checklistOpen: false };
+    const cur = state.ieltsTopProtocol.wt2Types[typeId] || { structDone: false, count: 0 };
+    state.ieltsTopProtocol.wt2Types[typeId] = { ...cur, structDone: !cur.structDone };
+    this.saveStateV3(state);
+    this.renderIeltsTopProtocol();
+  }
+
+  adjustWt2TypeCount(typeId, delta) {
+    const state = this.getStateV3();
+    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt2Types: {}, masterStories: {}, checklistOpen: false };
+    const cur = state.ieltsTopProtocol.wt2Types[typeId] || { structDone: false, count: 0 };
+    const nextCount = Math.max(0, (Number(cur.count) || 0) + delta);
+    state.ieltsTopProtocol.wt2Types[typeId] = { ...cur, count: nextCount };
+    this.saveStateV3(state);
+    this.renderIeltsTopProtocol();
+  }
+
+  updateMasterStoryTitle(storyId, title) {
+    const state = this.getStateV3();
+    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt2Types: {}, masterStories: {}, checklistOpen: false };
+    const cur = state.ieltsTopProtocol.masterStories[storyId] || { title: '', rehearsed: false };
+    state.ieltsTopProtocol.masterStories[storyId] = { ...cur, title: (title || '').trim() };
+    this.saveStateV3(state);
+  }
+
+  toggleMasterStoryRehearsed(storyId) {
+    const state = this.getStateV3();
+    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt2Types: {}, masterStories: {}, checklistOpen: false };
+    const cur = state.ieltsTopProtocol.masterStories[storyId] || { title: '', rehearsed: false };
+    state.ieltsTopProtocol.masterStories[storyId] = { ...cur, rehearsed: !cur.rehearsed };
+    this.saveStateV3(state);
+    this.renderIeltsTopProtocol();
+  }
+
+  toggleIeltsChecklist() {
+    const state = this.getStateV3();
+    if (!state.ieltsTopProtocol) state.ieltsTopProtocol = { wt2Types: {}, masterStories: {}, checklistOpen: false };
+    state.ieltsTopProtocol.checklistOpen = !state.ieltsTopProtocol.checklistOpen;
+    this.saveStateV3(state);
+    this.renderIeltsTopProtocol();
+  }
+
+  renderIeltsTopProtocol() {
+    const mount = document.getElementById('ieltsTopProtocolMount');
+    if (!mount) return;
+
+    const proto = this.getStateV3().ieltsTopProtocol || { wt2Types: {}, masterStories: {}, checklistOpen: false };
+    const wt2Map = proto.wt2Types || {};
+    const storiesMap = proto.masterStories || {};
+
+    let wt2StructDone = 0;
+    let wt2TotalEssays = 0;
+    IELTS_WT2_TYPES.forEach(t => {
+      const rec = wt2Map[t.id] || {};
+      if (rec.structDone) wt2StructDone++;
+      wt2TotalEssays += Number(rec.count) || 0;
+    });
+
+    let storiesRehearsed = 0;
+    IELTS_MASTER_STORIES.forEach(s => {
+      const rec = storiesMap[s.id] || {};
+      if (rec.rehearsed) storiesRehearsed++;
+    });
+
+    mount.innerHTML = `
+      <div class="ielts-protocol-head" style="margin-bottom: -2px;">
+        <h3 class="error-log-title">Протокол топ-скореров (8.5–9.0 L/R &bull; 7.0 W/S)</h3>
+        <span class="kpi-sub">WT2 старт: 10.01.2027 &bull; Speaking старт: 21.03.2027</span>
+      </div>
+
+      <div class="ielts-protocol-grid">
+        <!-- 1. Трекер 5 типов Writing Task 2 -->
+        <article class="ielts-protocol-card">
+          <div class="ielts-protocol-head">
+            <h4 class="ielts-protocol-title">✍️ 5 типов Writing Task 2</h4>
+            <span class="ielts-target-badge">Структура: ${wt2StructDone}/5 &bull; Эссе: ${wt2TotalEssays}</span>
+          </div>
+          <div class="ielts-wt2-list">
+            ${IELTS_WT2_TYPES.map(t => {
+              const rec = wt2Map[t.id] || { structDone: false, count: 0 };
+              const done = Boolean(rec.structDone);
+              const count = Number(rec.count) || 0;
+              return `
+                <div class="ielts-wt2-row ${done ? 'is-struct-done' : ''}">
+                  <label class="kd-ep-step-label" style="flex: 1;" title="Отметить: Разобрал структуру">
+                    <input type="checkbox" class="hw-checkbox" ${done ? 'checked' : ''} onchange="app.toggleWt2TypeStruct('${t.id}')" />
+                    <span>${this.escapeHtml(t.label)}</span>
+                  </label>
+                  <div class="ielts-count-ctrl" title="Количество написанных эссе">
+                    <button type="button" class="ielts-count-btn" onclick="app.adjustWt2TypeCount('${t.id}', -1)" aria-label="Уменьшить счётчик">&minus;</button>
+                    <span class="ielts-count-val">${count}</span>
+                    <button type="button" class="ielts-count-btn" onclick="app.adjustWt2TypeCount('${t.id}', 1)" aria-label="Увеличить счётчик">+</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </article>
+
+        <!-- 2. Трекер 12 Master Stories Speaking Part 2 -->
+        <article class="ielts-protocol-card">
+          <div class="ielts-protocol-head">
+            <h4 class="ielts-protocol-title">🎙️ 12 Master Stories (Speaking Part 2)</h4>
+            <span class="ielts-target-badge">${storiesRehearsed} / 12 на диктофон</span>
+          </div>
+          <div class="ielts-stories-grid">
+            ${IELTS_MASTER_STORIES.map(s => {
+              const rec = storiesMap[s.id] || { title: '', rehearsed: false };
+              const rehearsed = Boolean(rec.rehearsed);
+              return `
+                <div class="ielts-story-row ${rehearsed ? 'is-rehearsed' : ''}">
+                  <div class="ielts-story-top">
+                    <label class="kd-ep-step-label" title="Отрепетировано на диктофон 2 мин">
+                      <input type="checkbox" class="hw-checkbox" ${rehearsed ? 'checked' : ''} onchange="app.toggleMasterStoryRehearsed(${s.id})" />
+                      <span>${this.escapeHtml(s.label)}</span>
+                    </label>
+                    <span class="kpi-sub">${rehearsed ? '🎙️ 2м ✓' : ''}</span>
+                  </div>
+                  <input
+                    type="text"
+                    class="ss-inline-input ielts-story-input"
+                    placeholder="Короткое название истории..."
+                    value="${this.escapeHtml(rec.title || '')}"
+                    onchange="app.updateMasterStoryTitle(${s.id}, this.value)"
+                  />
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </article>
+      </div>
+
+      <!-- 3. Памятка-чеклист активного разбора (сворачиваемый блок) -->
+      <article class="ielts-protocol-card">
+        <button type="button" class="ielts-checklist-toggle" onclick="app.toggleIeltsChecklist()" aria-expanded="${proto.checklistOpen ? 'true' : 'false'}">
+          <span>📋 Памятка-чеклист активного разбора (L 8.5–9.0 · R 8.5–9.0 · W 6.5–7.0 · S 6.5–7.0)</span>
+          <span>${proto.checklistOpen ? '▲ Свернуть' : '▼ Развернуть'}</span>
+        </button>
+        ${proto.checklistOpen ? `
+          <div class="ielts-checklist-grid">
+            <div class="ielts-checklist-item">
+              <strong>L (8.5–9.0):</strong> <code>1.15x–1.25x</code> на Part 3–4 &rarr; <strong>3-Step Audio Autopsy</strong> (тест &rarr; переслушать без скрипта &rarr; скрипт и дистракторы) &rarr; <strong>Micro-Dictation</strong> 30–45 сек.
+            </div>
+            <div class="ielts-checklist-item">
+              <strong>R (8.5–9.0):</strong> тайминг <code>15–18–22 (+5 мин)</code> &rarr; правило <strong>Evidence-Only</strong> (запрет угадывать) &rarr; парафраз-таблица в Error Log.
+            </div>
+            <div class="ielts-checklist-item">
+              <strong>W (6.5–7.0):</strong> 5-мин план до письма &rarr; самоаудит <code>TR/CC/LR/GRA</code> &rarr; <strong>Rewrite Loop</strong> (переписать слабый абзац заново на следующий день).
+            </div>
+            <div class="ielts-checklist-item">
+              <strong>S (6.5–7.0):</strong> запись на диктофон &rarr; прослушка и правка пауз/времён &rarr; <code>AREA</code> (Part 1), <code>12 Master Stories</code> (Part 2), <code>PEEC</code> (Part 3).
+            </div>
+          </div>
+        ` : ''}
+      </article>
+    `;
+  }
+
   renderIeltsSection() {
     if (!document.getElementById('ieltsTabContent')) return;
     const userData = this.getSsUserData();
@@ -7815,6 +9101,7 @@ class DiaryApp {
     this.renderIeltsDiagnostics();
     this.renderIeltsMocksPanel();
     this.renderErrorLogPanel('ieltsErrorLogMount', 'IELTS');
+    this.renderIeltsTopProtocol();
 
     const btnW = document.getElementById('ieltsBtnViewWeek');
     const btnM = document.getElementById('ieltsBtnViewMonth');
@@ -7951,6 +9238,583 @@ class DiaryApp {
     });
 
     container.appendChild(grid);
+  }
+
+  /* --------------------------------------------------------------------------
+     ВКЛАДКА 5: САМОРАЗВИТИЕ (Пн, Чт, Пт по 15–20 мин строго до 16:30 + Бэклог)
+     -------------------------------------------------------------------------- */
+
+  prevSelfDevWeek() {
+    if (this.selfDevWeekIndex > 0) {
+      this.selfDevWeekIndex--;
+      this.renderSelfDevSection();
+    }
+  }
+
+  nextSelfDevWeek() {
+    if (this.selfDevWeekIndex < SELF_STUDY_WEEKS.length - 1) {
+      this.selfDevWeekIndex++;
+      this.renderSelfDevSection();
+    }
+  }
+
+  jumpSelfDevToday() {
+    this.selfDevWeekIndex = this.calcInitialSsWeek();
+    this.renderSelfDevSection();
+  }
+
+  addSelfDevBacklogItem(track) {
+    const inpId = track === 'youtube' ? 'selfDevYoutubeInput' : 'selfDevEssayInput';
+    const inp = document.getElementById(inpId);
+    if (!inp) return;
+    const text = inp.value.trim();
+    if (!text) return;
+
+    const state = this.getStateV3();
+    const list = state.selfDevBacklog[track];
+    if (Array.isArray(list)) {
+      list.unshift({
+        id: `sd_${track}_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+        text,
+        done: false
+      });
+      this.saveStateV3(state);
+    }
+    inp.value = '';
+    this.renderSelfDevSection();
+  }
+
+  toggleSelfDevBacklogItem(track, itemId) {
+    const state = this.getStateV3();
+    const list = state.selfDevBacklog[track];
+    if (!Array.isArray(list)) return;
+    const item = list.find(it => it.id === itemId);
+    if (item) {
+      item.done = !item.done;
+      this.saveStateV3(state);
+      this.renderSelfDevSection();
+    }
+  }
+
+  deleteSelfDevBacklogItem(track, itemId) {
+    const state = this.getStateV3();
+    const list = state.selfDevBacklog[track];
+    if (!Array.isArray(list)) return;
+    state.selfDevBacklog[track] = list.filter(it => it.id !== itemId);
+    this.saveStateV3(state);
+    this.renderSelfDevSection();
+  }
+
+  renderSelfDevSection() {
+    const container = document.getElementById('selfDevSectionBody');
+    if (!container) return;
+
+    const userData = this.getSsUserData();
+    const state = this.getStateV3();
+    const backlog = state.selfDevBacklog || { youtube: [], essays: [] };
+
+    const allDays = Object.values(SELF_DEV_PLAN_DATA).sort((a, b) => a.date.localeCompare(b.date));
+    let totalAll = 0;
+    let doneAll = 0;
+    allDays.forEach(d => {
+      const st = this.calcDayTaskStats(d, userData);
+      totalAll += st.total;
+      doneAll += st.completed;
+    });
+    const pctAll = totalAll === 0 ? 0 : Math.round((doneAll / totalAll) * 100);
+
+    const cntEl = document.getElementById('selfDevProgressCountText');
+    if (cntEl) cntEl.textContent = `Сессий: ${doneAll} из ${totalAll} (${pctAll}%)`;
+    const pctEl = document.getElementById('selfDevProgressPercentBadge');
+    if (pctEl) pctEl.textContent = `${pctAll}%`;
+    const barEl = document.getElementById('selfDevHeaderProgressBar');
+    if (barEl) barEl.style.width = `${pctAll}%`;
+
+    const weekInfo = SELF_STUDY_WEEKS[this.selfDevWeekIndex] || SELF_STUDY_WEEKS[0];
+    const weekDays = allDays.filter(d => d.weekIndex === this.selfDevWeekIndex);
+    const todayISO = this.toISODate(new Date());
+
+    const renderBacklogList = (track, items) => {
+      if (!items || items.length === 0) {
+        return `<div class="kpi-sub">Список пока пуст. Добавьте новую идею выше.</div>`;
+      }
+      return items.map(it => `
+        <div class="selfdev-backlog-item ${it.done ? 'is-done' : ''}">
+          <label class="hw-checkbox-wrapper" title="${it.done ? 'Снять отметку' : 'Отметить выполненным'}">
+            <input type="checkbox" class="hw-checkbox" ${it.done ? 'checked' : ''} onchange="app.toggleSelfDevBacklogItem('${track}', '${this.escapeJs(it.id)}')" />
+            <svg class="hw-checkbox-check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </label>
+          <span style="flex: 1;">${this.escapeHtml(it.text)}</span>
+          <button type="button" class="ss-task-delete-btn" title="Удалить" onclick="app.deleteSelfDevBacklogItem('${track}', '${this.escapeJs(it.id)}')">&times;</button>
+        </div>
+      `).join('');
+    };
+
+    container.innerHTML = `
+      <div class="selfdev-rule-strip">
+        <div>
+          <strong>2 направления (чередование):</strong>
+          1) <strong>Письмо и мышление C1</strong> (короткое эссе рус/каз: тезис &rarr; аргументы &rarr; вывод) &bull;
+          2) <strong>Кругозор</strong> (YouTube 10–15 мин + конспект 1–2 мыслей).
+        </div>
+        <span class="selfdev-rule-pill">⏰ Пн 15:40–16:00 • Чт 14:40–15:00 • Пт 15:40–16:00 (до 16:30)</span>
+      </div>
+
+      <nav class="ss-toolbar" aria-label="Навигация по неделям Саморазвития">
+        <div class="ss-period-navigator">
+          <button type="button" class="ss-nav-arrow-btn" onclick="app.prevSelfDevWeek()" aria-label="Предыдущая неделя">&lsaquo;</button>
+          <span class="ss-period-label-text">${this.escapeHtml(weekInfo.label)}</span>
+          <button type="button" class="ss-nav-arrow-btn" onclick="app.nextSelfDevWeek()" aria-label="Следующая неделя">&rsaquo;</button>
+          <button type="button" class="ss-btn-jump-today" onclick="app.jumpSelfDevToday()">Текущая</button>
+        </div>
+        <span class="kpi-sub">Двусторонняя синхронизация с вкладкой Self-Study включена</span>
+      </nav>
+
+      <div class="ss-days-grid">
+        ${weekDays.map(day => {
+          const st = this.calcDayTaskStats(day, userData);
+          return `
+            <article class="ss-day-card ${day.date === todayISO ? 'is-today' : ''}">
+              <div class="ss-day-header">
+                <div class="ss-day-title-group">
+                  <span class="ss-day-name">${day.dayName}</span>
+                  <span class="ss-day-date">${this.formatShortDateRu(day.date)}</span>
+                </div>
+                <div class="ss-day-meta-group">
+                  ${day.date === todayISO ? '<span class="today-badge">Сегодня</span>' : ''}
+                  <span class="ss-day-progress-pill ${st.isAllDone ? 'is-complete' : ''}">${st.completed}/${st.total}</span>
+                </div>
+              </div>
+              ${day.milestone ? `<div class="ss-milestone-banner"><span>🧠</span><span>${this.escapeHtml(day.milestone)}</span></div>` : ''}
+              <div class="ss-day-body">
+                ${day.slots.map(slot => `
+                  <div class="ss-slot-block" data-slot-id="${slot.id}" data-slot-date="${day.date}">
+                    <div class="ss-slot-header">
+                      <span class="ss-slot-title-text"><span>⏱️</span><span>${this.escapeHtml(slot.title)}</span></span>
+                      <span class="ss-slot-duration-badge">${slot.duration}</span>
+                    </div>
+                    <div class="ss-tasks-list">
+                      ${slot.tasks.map(t => this.renderSsTaskItemHtml(t, false, day.date, slot.id, userData)).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+
+      <section class="selfdev-backlog-grid" aria-label="Бэклог идей Саморазвития">
+        <div class="selfdev-backlog-card">
+          <div class="selfdev-backlog-head">
+            <h3 class="selfdev-backlog-title">🎥 Очередь YouTube (10–15 мин)</h3>
+            <span class="kpi-sub">${backlog.youtube.filter(i => i.done).length}/${backlog.youtube.length}</span>
+          </div>
+          <form class="selfdev-backlog-form" onsubmit="event.preventDefault(); app.addSelfDevBacklogItem('youtube');">
+            <input type="text" id="selfDevYoutubeInput" class="ss-inline-input" placeholder="Добавить тему/видео для конспекта..." maxlength="160" />
+            <button type="submit" class="ss-btn-submit-task">Добавить</button>
+          </form>
+          <div class="selfdev-backlog-list">${renderBacklogList('youtube', backlog.youtube)}</div>
+        </div>
+
+        <div class="selfdev-backlog-card">
+          <div class="selfdev-backlog-head">
+            <h3 class="selfdev-backlog-title">✍️ Темы эссе C1 (рус/каз)</h3>
+            <span class="kpi-sub">${backlog.essays.filter(i => i.done).length}/${backlog.essays.length}</span>
+          </div>
+          <form class="selfdev-backlog-form" onsubmit="event.preventDefault(); app.addSelfDevBacklogItem('essays');">
+            <input type="text" id="selfDevEssayInput" class="ss-inline-input" placeholder="Добавить тему для эссе (тезис → аргументы → вывод)..." maxlength="160" />
+            <button type="submit" class="ss-btn-submit-task">Добавить</button>
+          </form>
+          <div class="selfdev-backlog-list">${renderBacklogList('essays', backlog.essays)}</div>
+        </div>
+      </section>
+    `;
+  }
+
+  /* --------------------------------------------------------------------------
+     ВКЛАДКА 6: KOREAN LANGUAGE (Ресурсы + Дорожная карта + Этапы 1–4)
+     -------------------------------------------------------------------------- */
+
+  calcInitialKoreanStage(now = new Date()) {
+    const iso = this.toISODate(now);
+    if (iso <= '2026-12-29') return 1;
+    if (iso <= '2027-01-02') return 2;
+    if (iso <= '2027-01-09') return 3;
+    return 4;
+  }
+
+  setKoreanStage(stageNum) {
+    this.koreanStage = Number(stageNum) || 1;
+    this.renderKoreanSection();
+  }
+
+  prevKoreanWeek() {
+    if (this.koreanWeekIndex > 0) {
+      this.koreanWeekIndex--;
+      this.renderKoreanSection();
+    }
+  }
+
+  nextKoreanWeek() {
+    if (this.koreanWeekIndex < SELF_STUDY_WEEKS.length - 1) {
+      this.koreanWeekIndex++;
+      this.renderKoreanSection();
+    }
+  }
+
+  renderKoreanSection() {
+    const container = document.getElementById('koreanSectionBody');
+    if (!container) return;
+
+    const userData = this.getSsUserData();
+    const allDays = Object.values(KOREAN_PLAN_DATA).sort((a, b) => a.date.localeCompare(b.date));
+
+    let totalAll = 0;
+    let doneAll = 0;
+    allDays.forEach(d => {
+      if (d.isRestDay && !d.isApBreak) return;
+      const st = this.calcDayTaskStats(d, userData);
+      totalAll += st.total;
+      doneAll += st.completed;
+    });
+    const pctAll = totalAll === 0 ? 0 : Math.round((doneAll / totalAll) * 100);
+
+    const cntEl = document.getElementById('koreanProgressCountText');
+    if (cntEl) cntEl.textContent = `Уроков: ${doneAll} из ${totalAll} (${pctAll}%)`;
+    const pctEl = document.getElementById('koreanProgressPercentBadge');
+    if (pctEl) pctEl.textContent = `${pctAll}%`;
+    const barEl = document.getElementById('koreanHeaderProgressBar');
+    if (barEl) barEl.style.width = `${pctAll}%`;
+
+    const activeStageMeta = KOREAN_STAGES_META.find(s => s.id === this.koreanStage) || KOREAN_STAGES_META[0];
+    let stageDays = [];
+    if (this.koreanStage === 4) {
+      stageDays = allDays.filter(d => d.stage === 4 && d.weekIndex === this.koreanWeekIndex);
+      if (stageDays.length === 0) {
+        stageDays = allDays.filter(d => d.stage === 4).slice(0, 4);
+      }
+    } else {
+      stageDays = allDays.filter(d => d.stage === this.koreanStage);
+    }
+
+    const weekInfo = SELF_STUDY_WEEKS[this.koreanWeekIndex] || SELF_STUDY_WEEKS[0];
+    const todayISO = this.toISODate(new Date());
+
+    container.innerHTML = `
+      <div class="ap-roadmap-card">
+        <div class="ap-roadmap-header">
+          <div class="ap-roadmap-title">
+            <span class="ap-roadmap-icon" aria-hidden="true">🗺️</span>
+            <div>
+              <h3 class="ap-roadmap-heading">Дорожная карта на 1,5–2 года (TOPIK 3–4 • 2 500–4 000 слов)</h3>
+              <p class="ap-roadmap-subheading">Спокойный ритм 2 ч/нед (Ср, Чт, Сб, Вс по 30 мин) к уверенному пониманию повседневных дорам</p>
+            </div>
+          </div>
+        </div>
+        <div class="ap-roadmap-grid">
+          ${KOREAN_ROADMAP.map((phase, idx) => `
+            <div class="ap-roadmap-milestone ${idx === 0 ? 'active-milestone' : ''}">
+              <div class="ap-milestone-badge">${this.escapeHtml(phase.badge)}</div>
+              <h4>${this.escapeHtml(phase.title)}</h4>
+              <p>${this.escapeHtml(phase.desc)}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <section class="kr-resources-grid" aria-label="Ресурсы для изучения корейского языка">
+        ${KOREAN_RESOURCES.map(res => `
+          <article class="kr-resource-card">
+            <h4>${this.escapeHtml(res.title)}</h4>
+            <ul>
+              ${res.items.map(it => `<li>${this.escapeHtml(it)}</li>`).join('')}
+            </ul>
+          </article>
+        `).join('')}
+      </section>
+
+      <nav class="ss-toolbar" aria-label="Этапы календарного плана KOREAN">
+        <div class="ss-day-filter-pills" role="tablist" aria-label="Этапы изучения">
+          ${KOREAN_STAGES_META.map(st => `
+            <button type="button" class="ss-day-pill ${this.koreanStage === st.id ? 'active' : ''}" onclick="app.setKoreanStage(${st.id})">${this.escapeHtml(st.label)}</button>
+          `).join('')}
+        </div>
+        ${this.koreanStage === 4 ? `
+          <div class="ss-period-navigator">
+            <button type="button" class="ss-nav-arrow-btn" onclick="app.prevKoreanWeek()" aria-label="Предыдущая неделя">&lsaquo;</button>
+            <span class="ss-period-label-text">${this.escapeHtml(weekInfo.label)}</span>
+            <button type="button" class="ss-nav-arrow-btn" onclick="app.nextKoreanWeek()" aria-label="Следующая неделя">&rsaquo;</button>
+          </div>
+        ` : `<span class="kpi-sub">${this.escapeHtml(activeStageMeta.desc)}</span>`}
+      </nav>
+
+      <div class="ss-days-grid">
+        ${stageDays.map(day => {
+          const st = this.calcDayTaskStats(day, userData);
+          return `
+            <article class="ss-day-card ${day.date === todayISO ? 'is-today' : ''} ${day.isWeekend ? 'is-weekend' : ''}">
+              <div class="ss-day-header">
+                <div class="ss-day-title-group">
+                  <span class="ss-day-name">${day.dayName}</span>
+                  <span class="ss-day-date">${this.formatShortDateRu(day.date)}</span>
+                </div>
+                <div class="ss-day-meta-group">
+                  ${day.date === todayISO ? '<span class="today-badge">Сегодня</span>' : ''}
+                  ${day.isApBreak ? '<span class="kpi-mode-chip" style="background: var(--accent-green-soft); color: var(--accent-green-dark); border: 1px solid var(--accent-green-border);">AP ПАУЗА ✓</span>' : ''}
+                  ${(!day.isRestDay || day.isApBreak) ? `<span class="ss-day-progress-pill ${st.isAllDone ? 'is-complete' : ''}">${st.isAllDone ? '✓ ' : ''}${st.completed}/${st.total}</span>` : '<span class="ss-day-progress-pill">Пауза</span>'}
+                </div>
+              </div>
+              ${day.milestone ? `<div class="ss-milestone-banner"><span>🇰🇷</span><span>${this.escapeHtml(day.milestone)}</span></div>` : ''}
+              <div class="ss-day-body">
+                ${day.slots.map(slot => `
+                  <div class="ss-slot-block" data-slot-id="${slot.id}" data-slot-date="${day.date}">
+                    <div class="ss-slot-header">
+                      <span class="ss-slot-title-text"><span>⏱️</span><span>${this.escapeHtml(slot.title)}</span></span>
+                      <span class="ss-slot-duration-badge">${slot.duration}</span>
+                    </div>
+                    <div class="ss-tasks-list">
+                      ${slot.tasks.map(t => this.renderSsTaskItemHtml(t, false, day.date, slot.id, userData)).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  /* --------------------------------------------------------------------------
+     ВКЛАДКА 7: K-DRAMA UNLOCK (22 ДОРАМЫ • РАЗБЛОКИРОВКА СЕРИЙ ЧЕРЕЗ ЗАДАНИЕ)
+     -------------------------------------------------------------------------- */
+
+  getKDramaEpState(dramaId, epNum) {
+    const state = this.getStateV3();
+    const key = `${dramaId}_${epNum}`;
+    const raw = (state.kDrama && state.kDrama.episodes && state.kDrama.episodes[key]) || {};
+    return {
+      preset: raw.preset || KDRAMA_TASK_PRESETS[0],
+      customText: raw.customText || '',
+      taskDone: Boolean(raw.taskDone),
+      watched: Boolean(raw.taskDone && raw.watched)
+    };
+  }
+
+  saveKDramaEpState(dramaId, epNum, patch) {
+    const state = this.getStateV3();
+    if (!state.kDrama || typeof state.kDrama !== 'object') {
+      state.kDrama = { episodes: {} };
+    }
+    if (!state.kDrama.episodes || typeof state.kDrama.episodes !== 'object') {
+      state.kDrama.episodes = {};
+    }
+    const key = `${dramaId}_${epNum}`;
+    const cur = this.getKDramaEpState(dramaId, epNum);
+    const next = { ...cur, ...patch };
+    if (!next.taskDone) {
+      next.watched = false;
+    }
+    state.kDrama.episodes[key] = next;
+    this.saveStateV3(state);
+  }
+
+  setKDramaFilter(filter) {
+    this.kDramaFilter = filter || 'all';
+    this.renderKDramaSection();
+  }
+
+  toggleKDramaCard(dramaId) {
+    if (this.kDramaExpanded.has(dramaId)) {
+      this.kDramaExpanded.delete(dramaId);
+    } else {
+      this.kDramaExpanded.add(dramaId);
+    }
+    this.renderKDramaSection();
+  }
+
+  setKDramaPreset(dramaId, epNum, preset) {
+    this.saveKDramaEpState(dramaId, epNum, { preset });
+    this.renderKDramaSection();
+  }
+
+  setKDramaCustomText(dramaId, epNum, customText) {
+    this.saveKDramaEpState(dramaId, epNum, { customText });
+  }
+
+  toggleKDramaTask(dramaId, epNum) {
+    const cur = this.getKDramaEpState(dramaId, epNum);
+    const nextTaskDone = !cur.taskDone;
+    this.saveKDramaEpState(dramaId, epNum, {
+      taskDone: nextTaskDone,
+      watched: nextTaskDone ? cur.watched : false
+    });
+    this.renderKDramaSection();
+  }
+
+  toggleKDramaWatched(dramaId, epNum) {
+    const cur = this.getKDramaEpState(dramaId, epNum);
+    if (!cur.taskDone) return;
+    this.saveKDramaEpState(dramaId, epNum, { watched: !cur.watched });
+    this.renderKDramaSection();
+  }
+
+  formatKDramaEpisodeLabel(drama, epNum) {
+    if (drama.id === 'kd_sweet_home') {
+      const season = epNum <= 10 ? 'S1' : (epNum <= 20 ? 'S2' : 'S3');
+      return `Серия ${epNum} (${season})`;
+    }
+    if (drama.id === 'kd_glory') {
+      const part = epNum <= 8 ? 'ч. 1' : 'ч. 2';
+      return `Серия ${epNum} (${part})`;
+    }
+    if (drama.id === 'kd_kingdom') {
+      const season = epNum <= 6 ? 'S1' : 'S2';
+      return `Серия ${epNum} (${season})`;
+    }
+    return `Серия ${epNum}`;
+  }
+
+  renderKDramaSection() {
+    const container = document.getElementById('kDramaSectionBody');
+    if (!container) return;
+
+    let totalEpisodes = 0;
+    let totalUnlocked = 0;
+    let totalWatched = 0;
+
+    const dramaStatsMap = {};
+    KDRAMA_CATALOG.forEach(d => {
+      let dUnlocked = 0;
+      let dWatched = 0;
+      for (let ep = 1; ep <= d.episodes; ep++) {
+        const st = this.getKDramaEpState(d.id, ep);
+        if (st.taskDone) dUnlocked++;
+        if (st.watched) dWatched++;
+      }
+      totalEpisodes += d.episodes;
+      totalUnlocked += dUnlocked;
+      totalWatched += dWatched;
+      dramaStatsMap[d.id] = {
+        unlocked: dUnlocked,
+        watched: dWatched,
+        pct: d.episodes === 0 ? 0 : Math.round((dWatched / d.episodes) * 100),
+        isDone: dWatched === d.episodes,
+        inProgress: dUnlocked > 0 && dWatched < d.episodes
+      };
+    });
+
+    const totalPct = totalEpisodes === 0 ? 0 : Math.round((totalWatched / totalEpisodes) * 100);
+    const cntEl = document.getElementById('kDramaProgressCountText');
+    if (cntEl) cntEl.textContent = `Серий: ${totalWatched} из ${totalEpisodes} (разбл. ${totalUnlocked})`;
+    const pctEl = document.getElementById('kDramaProgressPercentBadge');
+    if (pctEl) pctEl.textContent = `${totalPct}%`;
+    const barEl = document.getElementById('kDramaHeaderProgressBar');
+    if (barEl) barEl.style.width = `${totalPct}%`;
+
+    const filteredDramas = KDRAMA_CATALOG.filter(d => {
+      const st = dramaStatsMap[d.id];
+      if (this.kDramaFilter === 'p1') return d.priority === 1;
+      if (this.kDramaFilter === 'p2') return d.priority === 2;
+      if (this.kDramaFilter === 'in-progress') return st.inProgress || (st.watched > 0 && !st.isDone);
+      if (this.kDramaFilter === 'done') return st.isDone;
+      return true;
+    });
+
+    const filters = [
+      { id: 'all', label: `Все (${KDRAMA_CATALOG.length})` },
+      { id: 'p1', label: 'Приоритет 1 (Сначала)' },
+      { id: 'p2', label: 'Приоритет 2 (Очередь)' },
+      { id: 'in-progress', label: 'В процессе' },
+      { id: 'done', label: 'Завершено' }
+    ];
+
+    container.innerHTML = `
+      <div class="ap-filter-pills" role="group" aria-label="Фильтр K-Drama">
+        ${filters.map(f => `
+          <button type="button" class="ap-filter-pill ${this.kDramaFilter === f.id ? 'active' : ''}" onclick="app.setKDramaFilter('${f.id}')">
+            ${this.escapeHtml(f.label)}
+          </button>
+        `).join('')}
+      </div>
+
+      ${filteredDramas.length === 0 ? `
+        <div style="text-align: center; padding: 36px; color: var(--text-muted); background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
+          В этой категории пока нет дорам.
+        </div>
+      ` : `
+        <div class="ap-master-checklist-grid">
+          ${filteredDramas.map(d => {
+            const st = dramaStatsMap[d.id];
+            const isExpanded = this.kDramaExpanded.has(d.id);
+            let episodesHtml = '';
+            if (isExpanded) {
+              const rows = [];
+              for (let ep = 1; ep <= d.episodes; ep++) {
+                const epSt = this.getKDramaEpState(d.id, ep);
+                const epLabel = this.formatKDramaEpisodeLabel(d, ep);
+                const isCustomPreset = epSt.preset === '✍️ Своё задание ≤25 мин';
+                rows.push(`
+                  <div class="kd-ep-row ${epSt.taskDone ? 'is-unlocked' : ''} ${epSt.watched ? 'is-watched' : ''}">
+                    <div class="kd-ep-top">
+                      <label class="kd-ep-step-label">
+                        <input type="checkbox" class="hw-checkbox" ${epSt.taskDone ? 'checked' : ''} onchange="app.toggleKDramaTask('${d.id}', ${ep})" />
+                        <span>1) Задание &le;25 мин</span>
+                      </label>
+                      <label class="kd-ep-step-label ${!epSt.taskDone ? 'is-locked' : ''}">
+                        <input type="checkbox" class="hw-checkbox" ${epSt.watched ? 'checked' : ''} ${!epSt.taskDone ? 'disabled' : ''} onchange="app.toggleKDramaWatched('${d.id}', ${ep})" />
+                        <span>${epSt.watched ? '✅' : (epSt.taskDone ? '🔓' : '🔒')} ${epLabel}</span>
+                      </label>
+                    </div>
+                    <div class="kd-ep-controls">
+                      <select class="ss-inline-tag-select kd-preset-select" aria-label="Задание для разблокировки ${epLabel}" onchange="app.setKDramaPreset('${d.id}', ${ep}, this.value)">
+                        ${KDRAMA_TASK_PRESETS.map(p => `<option value="${this.escapeHtml(p)}" ${epSt.preset === p ? 'selected' : ''}>${this.escapeHtml(p)}</option>`).join('')}
+                      </select>
+                    </div>
+                    ${isCustomPreset ? `
+                      <input type="text" class="ss-inline-input" placeholder="Своё задание ≤25 мин..." value="${this.escapeHtml(epSt.customText)}" onchange="app.setKDramaCustomText('${d.id}', ${ep}, this.value)" />
+                    ` : ''}
+                  </div>
+                `);
+              }
+              episodesHtml = `<div class="kd-episodes-list">${rows.join('')}</div>`;
+            }
+
+            return `
+              <article class="ap-unit-card ${st.isDone ? 'is-unit-complete' : ''}">
+                <div class="ap-unit-card-header" style="cursor: pointer;" onclick="app.toggleKDramaCard('${d.id}')">
+                  <div class="ap-unit-title-group">
+                    <span class="ap-unit-code">${this.escapeHtml(d.title)}</span>
+                    <div class="kd-card-meta-row">
+                      <span class="kd-prio-badge ${d.priority === 1 ? 'kd-prio-1' : 'kd-prio-2'}">
+                        ${d.priority === 1 ? 'Приоритет 1 • с 11.01' : 'Приоритет 2'}
+                      </span>
+                      ${d.rating ? `<span class="kd-prio-badge kd-prio-2">⭐ ${this.escapeHtml(d.rating)}</span>` : ''}
+                      ${d.partsNote ? `<span class="kpi-sub">${this.escapeHtml(d.partsNote)}</span>` : ''}
+                    </div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 6px;">
+                    <span class="ap-unit-progress-pill ${st.isDone ? 'is-done' : ''}">${st.watched}/${d.episodes}</span>
+                    <span class="kpi-sub">${isExpanded ? '▲' : '▼'}</span>
+                  </div>
+                </div>
+
+                <div class="ap-unit-progress-track">
+                  <div class="ap-unit-progress-fill" style="width: ${st.pct}%;"></div>
+                </div>
+
+                ${isExpanded ? episodesHtml : `
+                  <button type="button" class="ss-btn-add-trigger" onclick="app.toggleKDramaCard('${d.id}')">
+                    Открыть ${d.episodes} сер. (разблокировано: ${st.unlocked})
+                  </button>
+                `}
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `}
+    `;
   }
 
   pluralize(n, forms) {

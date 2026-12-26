@@ -12,87 +12,121 @@
 </head>
 <body>
 
-  <div class="container">
-    <!-- Шапка страницы -->
-    <header class="app-header">
-      <div class="header-top">
-        <div class="header-top-left">
-          <div class="brand-section">
-            <div class="logo-badge" aria-hidden="true">10C</div>
-            <div class="title-group">
-              <h1>
-                Класс 10C
-                <span class="class-tag">окей</span>
-              </h1>
-            </div>
-          </div>
+  <div class="app-shell" id="appShell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="app.closeMobileSidebar()" aria-hidden="true"></div>
 
-          <!-- Переключатель главных вкладок -->
-          <nav class="main-tabs-nav" role="tablist" aria-label="Основные разделы">
-            <button type="button" class="main-tab-btn active" id="tabBtnSchedule" role="tab" aria-selected="true" onclick="app.switchMainTab('schedule')">
-              <span>Школьное расписание</span>
-            </button>
-            <button type="button" class="main-tab-btn" id="tabBtnSelfStudy" role="tab" aria-selected="false" onclick="app.switchMainTab('self-study')">
-              <span>Self-Study</span>
-            </button>
-            <button type="button" class="main-tab-btn" id="tabBtnIelts" role="tab" aria-selected="false" onclick="app.switchMainTab('ielts')">
-              <span>IELTS</span>
-            </button>
-            <button type="button" class="main-tab-btn" id="tabBtnApCalc" role="tab" aria-selected="false" onclick="app.switchMainTab('ap-calc')">
-              <span>AP Calc BC</span>
-            </button>
-          </nav>
-        </div>
-
-        <div class="header-top-right">
-          <button type="button" class="header-action-btn print-pdf-btn" id="btnPrintPdf" onclick="app.printPdfSchedule()" title="Печать и экспорт расписания в PDF (окей)" aria-label="Печать и экспорт расписания в PDF">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 6 2 18 2 18 9"></polyline>
-              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-              <rect x="6" y="14" width="12" height="8"></rect>
-            </svg>
-            <span>окей</span>
-          </button>
-
-          <a href="https://grade-master-bykat14.vercel.app/" target="_blank" rel="noopener noreferrer" class="header-link-btn" title="Калькулятор оценок Grade Master (откроется в новой вкладке)" aria-label="Открыть калькулятор оценок Grade Master">
-            <span class="btn-icon" aria-hidden="true">🧮</span>
-            <span>Калькулятор</span>
-          </a>
-
-          <button type="button" class="header-action-btn" id="btnScratchpad" onclick="app.openTodoModal()" title="To-Do лист / Список задач (клавиша S)" aria-label="Открыть To-Do лист">
-            <span class="btn-icon" aria-hidden="true">✅</span>
-            <span>To-Do</span>
-          </button>
-
-          <button type="button" class="header-action-btn" id="btnDailyRoutine" onclick="app.openDailyRoutineModal()" title="Официальный режим дня (Күн тәртібі)" aria-label="Открыть режим дня">
-            <span class="btn-icon" aria-hidden="true">⏰</span>
-            <span>Режим дня</span>
-          </button>
-
-          <button type="button" class="backpack-btn" id="btnBackpack" onclick="app.openBackpackModal()" title="Чек-лист сбора рюкзака на завтра" aria-label="Открыть чек-лист рюкзака на завтра">
-            <span class="backpack-icon" aria-hidden="true">🎒</span>
-            <span class="backpack-btn-text">Рюкзак на завтра</span>
-            <span class="backpack-badge" id="backpackBadge" style="display: none;" aria-hidden="true"></span>
-          </button>
-
-          <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="app.toggleTheme()" title="Переключить тему (День / Ночь)" aria-label="Переключить тему оформления">
-            <span id="themeIcon" aria-hidden="true">🌙</span>
-            <span id="themeLabel">Тёмная тема</span>
-          </button>
-
-          <a href="https://gemini.google.com/?utm_source=app_launcher&utm_medium=owned&utm_campaign=base_all" target="_blank" rel="noopener noreferrer" class="header-link-btn header-gemini-btn" id="btnGemini" title="Google Gemini AI (откроется в новой вкладке)" aria-label="Открыть Google Gemini AI">
-            <span class="btn-icon" aria-hidden="true">✨</span>
-            <span>Gemini</span>
-          </a>
-
-          <div class="header-stats" id="statsContainer" aria-label="Статистика выполнения домашних заданий">
-            <span>Домашние задания: <strong id="statsRatio">0 / 0</strong></span>
-            <div class="stats-progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-              <div class="stats-progress-fill" id="statsBar" style="width: 0%;"></div>
-            </div>
+    <!-- Фиксированный левый сайдбар -->
+    <aside class="app-sidebar" id="appSidebar" aria-label="Боковая панель инструментов">
+      <!-- 1. Бренд и кнопка сворачивания -->
+      <div class="sidebar-top">
+        <div class="brand-section">
+          <div class="logo-badge" aria-hidden="true">10C</div>
+          <div class="title-group sidebar-label-text">
+            <h1>
+              Класс 10C
+              <span class="class-tag">окей</span>
+            </h1>
           </div>
         </div>
+        <button type="button" class="sidebar-collapse-btn" id="btnSidebarToggle" onclick="app.toggleSidebar()" title="Свернуть панель" aria-label="Свернуть или развернуть боковую панель" aria-expanded="true">
+          <span id="sidebarToggleIcon" aria-hidden="true">◀</span>
+        </button>
       </div>
+
+      <!-- 2. Блок инструментов -->
+      <nav class="sidebar-tools" aria-label="Инструменты">
+        <button type="button" class="header-action-btn sidebar-tool-btn" id="btnScratchpad" onclick="app.openTodoModal(); app.closeMobileSidebar();" title="To-Do лист / Список задач (клавиша S)" aria-label="Открыть To-Do лист">
+          <span class="btn-icon" aria-hidden="true">✅</span>
+          <span class="sidebar-label-text">To-Do</span>
+        </button>
+
+        <button type="button" class="backpack-btn sidebar-tool-btn" id="btnBackpack" onclick="app.openBackpackModal(); app.closeMobileSidebar();" title="Чек-лист сбора рюкзака на завтра" aria-label="Открыть чек-лист рюкзака на завтра">
+          <span class="backpack-icon" aria-hidden="true">🎒</span>
+          <span class="backpack-btn-text sidebar-label-text">Рюкзак на завтра</span>
+          <span class="backpack-badge" id="backpackBadge" style="display: none;" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="header-action-btn sidebar-tool-btn" id="btnDailyRoutine" onclick="app.openDailyRoutineModal(); app.closeMobileSidebar();" title="Официальный режим дня (Күн тәртібі)" aria-label="Открыть режим дня">
+          <span class="btn-icon" aria-hidden="true">⏰</span>
+          <span class="sidebar-label-text">Режим дня</span>
+        </button>
+
+        <a href="https://grade-master-bykat14.vercel.app/" target="_blank" rel="noopener noreferrer" class="header-link-btn sidebar-tool-btn" title="Калькулятор оценок Grade Master (откроется в новой вкладке)" aria-label="Открыть калькулятор оценок Grade Master">
+          <span class="btn-icon" aria-hidden="true">🧮</span>
+          <span class="sidebar-label-text">Калькулятор</span>
+        </a>
+
+        <a href="https://gemini.google.com/?utm_source=app_launcher&utm_medium=owned&utm_campaign=base_all" target="_blank" rel="noopener noreferrer" class="header-link-btn header-gemini-btn sidebar-tool-btn" id="btnGemini" title="Google Gemini AI (откроется в новой вкладке)" aria-label="Открыть Google Gemini AI">
+          <span class="btn-icon" aria-hidden="true">✨</span>
+          <span class="sidebar-label-text">Gemini</span>
+        </a>
+
+        <button type="button" class="header-action-btn print-pdf-btn sidebar-tool-btn" id="btnPrintPdf" onclick="app.printPdfSchedule(); app.closeMobileSidebar();" title="Печать и экспорт расписания в PDF (окей)" aria-label="Печать и экспорт расписания в PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="sidebar-label-text">Печать (окей)</span>
+        </button>
+      </nav>
+
+      <!-- 3. Низ сайдбара: статистика ДЗ и Тёмная тема -->
+      <div class="sidebar-bottom">
+        <div class="header-stats sidebar-stats-box" id="statsContainer" title="Статистика выполнения домашних заданий" aria-label="Статистика выполнения домашних заданий">
+          <span class="sidebar-stats-text"><span class="sidebar-label-text">Домашние задания: </span><strong id="statsRatio">0 / 0</strong></span>
+          <div class="stats-progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="stats-progress-fill" id="statsBar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <button type="button" class="theme-toggle-btn sidebar-tool-btn" id="themeToggleBtn" onclick="app.toggleTheme()" title="Переключить тему (День / Ночь)" aria-label="Переключить тему оформления">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel" class="sidebar-label-text">Тёмная тема</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <div class="container">
+        <!-- Компактная шапка: бургер + 7 вкладок + Live + каникулы -->
+        <header class="app-header">
+          <div class="header-top">
+            <div class="header-top-left header-nav-row">
+              <button type="button" class="mobile-burger-btn" id="btnMobileSidebar" onclick="app.toggleMobileSidebar()" title="Открыть панель инструментов" aria-label="Открыть панель инструментов" aria-expanded="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <line x1="3" y1="12" x2="21" y2="12"></line>
+                  <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+              </button>
+
+              <!-- Переключатель 7 главных вкладок -->
+              <nav class="main-tabs-nav" role="tablist" aria-label="Основные разделы">
+                <button type="button" class="main-tab-btn active" id="tabBtnSchedule" role="tab" aria-selected="true" onclick="app.switchMainTab('schedule')">
+                  <span>Школьное расписание</span>
+                </button>
+                <button type="button" class="main-tab-btn" id="tabBtnSelfStudy" role="tab" aria-selected="false" onclick="app.switchMainTab('self-study')">
+                  <span>Self-Study</span>
+                </button>
+                <button type="button" class="main-tab-btn" id="tabBtnIelts" role="tab" aria-selected="false" onclick="app.switchMainTab('ielts')">
+                  <span>IELTS</span>
+                </button>
+                <button type="button" class="main-tab-btn" id="tabBtnApCalc" role="tab" aria-selected="false" onclick="app.switchMainTab('ap-calc')">
+                  <span>AP Calc BC</span>
+                </button>
+                <button type="button" class="main-tab-btn" id="tabBtnSelfDev" role="tab" aria-selected="false" onclick="app.switchMainTab('self-dev')">
+                  <span>Саморазвитие</span>
+                </button>
+                <button type="button" class="main-tab-btn" id="tabBtnKorean" role="tab" aria-selected="false" onclick="app.switchMainTab('korean')">
+                  <span>KOREAN language</span>
+                </button>
+                <button type="button" class="main-tab-btn" id="tabBtnKDrama" role="tab" aria-selected="false" onclick="app.switchMainTab('k-drama')">
+                  <span>K-Drama</span>
+                </button>
+              </nav>
+            </div>
+          </div>
 
       <!-- Live-индикатор текущего урока / таймер перемены -->
       <div id="liveStatusBanner" class="live-status-banner" role="status" aria-live="polite">
@@ -228,11 +262,11 @@
               <span class="ss-header-icon" aria-hidden="true">🎯</span>
               <div>
                 <h2 class="ss-heading">Self-Study • Главный пульт дня</h2>
-                <p class="ss-subheading">Мастер-план подготовки: 04.01.2027 – 14.06.2027 (IELTS 7.5+ • AP Calc BC 5/5 • Проекты)</p>
+                <p class="ss-subheading">Мастер-план подготовки: 04.01.2027 – 14.06.2027 (IELTS 7.5–8.0 • AP Calc BC 5/5 • Проекты)</p>
               </div>
             </div>
             <div class="ss-header-badges">
-              <span class="ss-curriculum-badge">IELTS 7.5+ &bull; AP 5/5</span>
+              <span class="ss-curriculum-badge">IELTS 7.5–8.0 &bull; AP 5/5</span>
               <span class="ss-period-tag" id="ssHeaderRangeTag">04 янв – 14 июн 2027</span>
             </div>
           </div>
@@ -264,7 +298,7 @@
               <ul class="goal-2027-list">
                 <li><strong>Английский:</strong> уверенный переход на B2/C1</li>
                 <li><strong>Код и проекты:</strong> закрыть учебные и пет-проекты, прокачать Python и анализ данных</li>
-                <li><strong>IELTS Academic:</strong> <strong>7.5+</strong> (L/R 8.0+, W T1–T2 и S 7.0+, 10–14 июня)</li>
+                <li><strong>IELTS Academic:</strong> <strong>7.5–8.0</strong> (L/R 8.5–9.0 [37–40/40], W/S 6.5–7.0, формула: L 8.5 + R 8.5 + W 7.0 + S 7.0 = 8.0)</li>
                 <li><strong>AP Calculus BC:</strong> <strong>5/5</strong> (10 мая) &bull; <strong>SAT:</strong> <strong>1500/1600</strong></li>
               </ul>
             </article>
@@ -406,12 +440,12 @@
             <div class="ss-title-row">
               <span class="ss-header-icon" aria-hidden="true">📘</span>
               <div>
-                <h2 class="ss-heading">IELTS Academic &bull; Target 7.5+</h2>
-                <p class="ss-subheading">L/R 8.0+ &bull; Writing T1–T2 7.0+ &bull; Speaking 7.0+ &bull; Экзамен: 10–14 июня 2027</p>
+                <h2 class="ss-heading">IELTS Academic &bull; Target 7.5–8.0</h2>
+                <p class="ss-subheading">L/R 8.5–9.0 (37–40/40) &bull; W/S 6.5–7.0 &bull; Формула 8.0: L 8.5 + R 8.5 + W 7.0 + S 7.0 &bull; Экзамен: 10–14.06.2027</p>
               </div>
             </div>
             <div class="ss-header-badges">
-              <span class="ss-curriculum-badge">Listening &amp; Reading 8.0+</span>
+              <span class="ss-curriculum-badge">L/R 8.5–9.0 &bull; W/S 6.5–7.0</span>
               <span class="ss-period-tag" id="ieltsCountdownTag">До 10.06.2027</span>
             </div>
           </div>
@@ -439,6 +473,11 @@
 
         <!-- Отфильтрованный Error Log по IELTS -->
         <section id="ieltsErrorLogMount" class="error-log-section" aria-label="Журнал ошибок IELTS">
+          <!-- Рендерится динамически через script.js -->
+        </section>
+
+        <!-- Протокол топ-скореров (8.5–9.0 L/R • 7.0 W/S): WT2 5 типов, 12 Master Stories, памятка -->
+        <section id="ieltsTopProtocolMount" class="ielts-protocol-section" aria-label="Протокол топ-скореров IELTS">
           <!-- Рендерится динамически через script.js -->
         </section>
 
@@ -659,6 +698,104 @@
       </section>
     </div>
 
+    <!-- Вкладка 5: Саморазвитие -->
+    <div id="selfDevTabContent" class="main-tab-content self-study-container" style="display: none;">
+      <section class="ss-main-section" aria-label="Раздел Саморазвитие">
+        <header class="ss-header-card">
+          <div class="ss-header-info">
+            <div class="ss-title-row">
+              <span class="ss-header-icon" aria-hidden="true">🧠</span>
+              <div>
+                <h2 class="ss-heading">Саморазвитие &bull; Письмо C1 и кругозор</h2>
+                <p class="ss-subheading">Пн, Чт, Пт по 15–20 минут &bull; Строго ДО 16:30 (без переноса на вечер)</p>
+              </div>
+            </div>
+            <div class="ss-header-badges">
+              <span class="ss-curriculum-badge">Эссе C1 (рус/каз) &bull; YouTube 10–15 мин</span>
+              <span class="ss-period-tag">⛔ Никогда не после 16:30</span>
+            </div>
+          </div>
+
+          <div class="ss-header-progress-box">
+            <div class="ss-progress-meta">
+              <span class="ss-progress-count-text" id="selfDevProgressCountText">Сессий: 0 из 0</span>
+              <span class="ss-progress-percent-badge" id="selfDevProgressPercentBadge">0%</span>
+            </div>
+            <div class="ss-progress-track-large" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="ss-progress-fill-large" id="selfDevHeaderProgressBar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </header>
+
+        <div id="selfDevSectionBody" class="ss-view-container"></div>
+      </section>
+    </div>
+
+    <!-- Вкладка 6: KOREAN language -->
+    <div id="koreanTabContent" class="main-tab-content self-study-container" style="display: none;">
+      <section class="ss-main-section" aria-label="Раздел KOREAN language">
+        <header class="ss-header-card">
+          <div class="ss-header-info">
+            <div class="ss-title-row">
+              <span class="ss-header-icon" aria-hidden="true">🇰🇷</span>
+              <div>
+                <h2 class="ss-heading">KOREAN language &bull; TOPIK 3–4</h2>
+                <p class="ss-subheading">Спокойный ритм 2 ч/нед (Ср, Чт, Сб, Вс по 30 мин) &rarr; понимание дорам за 1,5–2 года (2 500–4 000 слов)</p>
+              </div>
+            </div>
+            <div class="ss-header-badges">
+              <span class="ss-curriculum-badge">Старт 27.12.2026 &bull; TOPIK 3–4</span>
+              <span class="ss-period-tag">2 ч/нед • AP пауза: 14.04–10.05</span>
+            </div>
+          </div>
+
+          <div class="ss-header-progress-box">
+            <div class="ss-progress-meta">
+              <span class="ss-progress-count-text" id="koreanProgressCountText">Уроков: 0 из 0</span>
+              <span class="ss-progress-percent-badge" id="koreanProgressPercentBadge">0%</span>
+            </div>
+            <div class="ss-progress-track-large" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="ss-progress-fill-large" id="koreanHeaderProgressBar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </header>
+
+        <div id="koreanSectionBody" class="ss-view-container"></div>
+      </section>
+    </div>
+
+    <!-- Вкладка 7: K-Drama Unlock -->
+    <div id="kDramaTabContent" class="main-tab-content self-study-container" style="display: none;">
+      <section class="ss-main-section" aria-label="Система разблокировки K-Drama">
+        <header class="ss-header-card">
+          <div class="ss-header-info">
+            <div class="ss-title-row">
+              <span class="ss-header-icon" aria-hidden="true">🎬</span>
+              <div>
+                <h2 class="ss-heading">K-Drama Unlock &bull; 22 дорамы</h2>
+                <p class="ss-subheading">Старт с 11.01.2027 &bull; Разблокировка каждой серии через выполнение полезного задания &le; 25 мин</p>
+              </div>
+            </div>
+            <div class="ss-header-badges">
+              <span class="ss-curriculum-badge">Приоритет 1 &rarr; Приоритет 2</span>
+              <span class="ss-period-tag">🔒 Задание &le;25 мин &rarr; 🔓 Серия</span>
+            </div>
+          </div>
+
+          <div class="ss-header-progress-box">
+            <div class="ss-progress-meta">
+              <span class="ss-progress-count-text" id="kDramaProgressCountText">Серий: 0 из 0</span>
+              <span class="ss-progress-percent-badge" id="kDramaProgressPercentBadge">0%</span>
+            </div>
+            <div class="ss-progress-track-large" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="ss-progress-fill-large" id="kDramaHeaderProgressBar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </header>
+        <div id="kDramaSectionBody" class="ss-view-container"></div>
+      </section>
+    </div>
+
     <!-- Подвал страницы и управление данными -->
     <footer class="app-footer">
       <p class="footer-desc">окей 10C • ДЗ привязаны к дате и предмету</p>
@@ -698,7 +835,9 @@
         <button type="button" class="footer-btn-link" onclick="app.clearCurrentWeekHw()">Очистить ДЗ выбранной недели</button>
       </div>
     </footer>
-  </div>
+      </div><!-- /.container -->
+    </div><!-- /.app-main -->
+  </div><!-- /.app-shell -->
 
   <!-- Модальное окно: Чек-лист рюкзака на завтра -->
   <div id="backpackModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="backpackModalTitle" onclick="if(event.target === this) app.closeBackpackModal()">
