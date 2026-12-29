@@ -1631,6 +1631,129 @@ function normalizeKDramaState(rawKDrama) {
   };
 }
 
+/**
+ * Лёгкая обёртка IndexedDB для хранения оригинальных фото актёров без сжатия и ресайза
+ */
+const ActorPhotoDB = {
+  DB_NAME: 'kdrama_actor_photos',
+  STORE_NAME: 'photos',
+  VERSION: 1,
+
+  _open() {
+    return new Promise((resolve, reject) => {
+      if (typeof indexedDB === 'undefined') {
+        reject(new Error('IndexedDB unavailable'));
+        return;
+      }
+      const req = indexedDB.open(this.DB_NAME, this.VERSION);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(this.STORE_NAME)) {
+          db.createObjectStore(this.STORE_NAME);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('IndexedDB open error'));
+    });
+  },
+
+  async get(actorId) {
+    try {
+      const db = await this._open();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(this.STORE_NAME, 'readonly');
+        const store = tx.objectStore(this.STORE_NAME);
+        const req = store.get(actorId);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    } catch (e) {
+      return null;
+    }
+  },
+
+  async getAll() {
+    try {
+      const db = await this._open();
+      return await new Promise((resolve, reject) => {
+        const out = {};
+        const tx = db.transaction(this.STORE_NAME, 'readonly');
+        const store = tx.objectStore(this.STORE_NAME);
+        const req = store.openCursor();
+        req.onsuccess = (e) => {
+          const cursor = e.target.result;
+          if (cursor) {
+            out[cursor.key] = cursor.value;
+            cursor.continue();
+          } else {
+            resolve(out);
+          }
+        };
+        req.onerror = () => reject(req.error);
+      });
+    } catch (e) {
+      return {};
+    }
+  },
+
+  async put(actorId, blobOrFile) {
+    const db = await this._open();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(this.STORE_NAME, 'readwrite');
+      const store = tx.objectStore(this.STORE_NAME);
+      const req = store.put(blobOrFile, actorId);
+      req.onsuccess = () => resolve(true);
+      req.onerror = () => reject(req.error);
+    });
+  },
+
+  async delete(actorId) {
+    try {
+      const db = await this._open();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(this.STORE_NAME, 'readwrite');
+        const store = tx.objectStore(this.STORE_NAME);
+        const req = store.delete(actorId);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    } catch (e) {
+      return false;
+    }
+  }
+};
+
+function resolveActorPhotoUrl(rawUrl) {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return { url: '', extractedFromGoogle: false, validScheme: false };
+
+  let candidate = trimmed;
+  let extractedFromGoogle = false;
+
+  if (/^https?:\/\//i.test(candidate)) {
+    try {
+      const parsed = new URL(candidate);
+      const host = parsed.hostname.toLowerCase();
+      if ((host.includes('google.') && parsed.pathname.includes('/imgres')) || parsed.searchParams.has('imgurl')) {
+        const imgUrlParam = parsed.searchParams.get('imgurl');
+        if (imgUrlParam) {
+          let decoded = imgUrlParam.trim();
+          if (/%[0-9A-Fa-f]{2}/.test(decoded) && !decoded.startsWith('http')) {
+            try { decoded = decodeURIComponent(decoded); } catch (e) {}
+          }
+          candidate = decoded;
+          extractedFromGoogle = true;
+        }
+      }
+    } catch (e) {
+      // Fallback if URL parsing fails
+    }
+  }
+
+  const validScheme = /^(https?:\/\/|data:image\/|blob:|assets\/)/i.test(candidate);
+  return { url: candidate, extractedFromGoogle, validScheme };
+}
+
 function buildKoreanPlan() {
   const plan = {};
   const toIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
@@ -2993,6 +3116,7 @@ class DiaryApp {
     this.kDramaWatchedSubSlot = 'all'; // 'all' | 'drama' | 'movie'
     this.kDramaActorGenderFilter = 'all'; // 'all' | 'male' | 'female'
     this.kDramaExpanded = new Set();
+    this.actorPhotoBlobUrls = {}; // Кеш URL.createObjectURL из IndexedDB (без сжатия)
 
     // Состояние UI-виджетов
     this.habitsDrawerOpen = false;
@@ -3033,6 +3157,7 @@ class DiaryApp {
     this.initSidebar();
     this.migrateOldStorageIfNeeded();
     this.runRolloverEngine();
+    this.loadActorPhotosFromDB();
     this.updateWeekLabels();
     this.updateHideDoneBtn();
     this.renderCountdownWidget();
@@ -12316,6 +12441,40 @@ class DiaryApp {
     return src.slice(0, 2).toUpperCase();
   }
 
+  async loadActorPhotosFromDB() {
+    const entries = await ActorPhotoDB.getAll();
+    let hasAny = false;
+    Object.entries(entries).forEach(([actorId, val]) => {
+      if (!val) return;
+      if (typeof val === 'string') {
+        this.actorPhotoBlobUrls[actorId] = val;
+        hasAny = true;
+      } else if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+        if (this.actorPhotoBlobUrls[actorId] && this.actorPhotoBlobUrls[actorId].startsWith('blob:')) {
+          try { URL.revokeObjectURL(this.actorPhotoBlobUrls[actorId]); } catch (e) {}
+        }
+        this.actorPhotoBlobUrls[actorId] = URL.createObjectURL(val);
+        hasAny = true;
+      }
+    });
+    if (hasAny && this.activeMainTab === 'k-drama' && this.kDramaSubTab === 'actors') {
+      this.renderKDramaSection();
+    }
+  }
+
+  getActorPhotoSrc(actor, kDramaState = null) {
+    if (!actor) return '';
+    if (this.actorPhotoBlobUrls && this.actorPhotoBlobUrls[actor.id]) {
+      return { src: this.actorPhotoBlobUrls[actor.id], sourceType: 'indexeddb', isCustom: true };
+    }
+    const kd = kDramaState || this.getKDramaState();
+    const customUrl = (kd.customActorPhotos && kd.customActorPhotos[actor.id]) || '';
+    if (customUrl) {
+      return { src: customUrl, sourceType: 'url_or_legacy', isCustom: true };
+    }
+    return { src: actor.photo, sourceType: 'default', isCustom: false };
+  }
+
   openKDramaActorPhotoModal(actorId) {
     const actor = KDRAMA_ACTORS_BY_ID[actorId];
     const modal = document.getElementById('kdActorPhotoModal');
@@ -12325,40 +12484,48 @@ class DiaryApp {
     if (!actor || !modal || !body) return;
 
     const kd = this.getKDramaState();
+    const photoMeta = this.getActorPhotoSrc(actor, kd);
     const customUrl = (kd.customActorPhotos && kd.customActorPhotos[actorId]) || '';
-    const activeSrc = customUrl || actor.photo;
-    const isCustom = Boolean(customUrl);
     this._kdActorPhotoModalId = actorId;
+    this._kdActorUrlCheck = { url: photoMeta.src, status: 'idle', extractedFromGoogle: false };
 
     if (titleEl) titleEl.textContent = `Фото: ${actor.nameRu}`;
-    if (subEl) subEl.textContent = `${actor.nameEn} • вставьте URL или выберите файл с устройства`;
+    if (subEl) subEl.textContent = `${actor.nameEn} • Оригинальное качество без сжатия`;
 
     const initials = this.getKDramaActorInitials(actor);
+    const sourceText = photoMeta.sourceType === 'indexeddb'
+      ? 'Оригинальный файл (IndexedDB)'
+      : (photoMeta.isCustom ? 'Пользовательская ссылка / фото' : 'Локальный портрет по умолчанию');
+
     body.innerHTML = `
       <div class="kd-actor-photo-preview-row">
-        <div class="kd-actor-photo-wrap" style="width: 72px;">
-          <img id="kdActorPhotoPreviewImg" class="kd-actor-photo" src="${this.escapeHtml(activeSrc)}" alt="${this.escapeHtml(actor.nameRu)}"
-               onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
-          <div class="kd-actor-photo-fallback" style="display: none;">${this.escapeHtml(initials)}</div>
+        <div class="kd-actor-photo-wrap is-modal-preview">
+          <img id="kdActorPhotoPreviewImg" class="kd-actor-photo" referrerpolicy="no-referrer" src="${this.escapeHtml(photoMeta.src)}" alt="${this.escapeHtml(actor.nameRu)}"
+               onload="app.onKDramaActorPreviewLoad(this)"
+               onerror="app.onKDramaActorPreviewError(this)" />
+          <div id="kdActorPhotoPreviewFallback" class="kd-actor-photo-fallback" style="display: none;">${this.escapeHtml(initials)}</div>
         </div>
         <div style="min-width: 0; flex: 1; font-size: 12px; color: var(--text-secondary);">
-          <div><strong>Источник:</strong> ${isCustom ? 'Пользовательское фото' : 'Локальный портрет по умолчанию'}</div>
-          <div style="margin-top: 4px; color: var(--text-muted);">Загруженные файлы автоматически сжимаются (до 420×560 JPEG), чтобы не переполнять localStorage.</div>
+          <div><strong>Источник:</strong> ${sourceText}</div>
+          <div id="kdActorPhotoPreviewStatus" class="kd-actor-preview-status">Оригинальное качество без сжатия • можно вставить URL, файл или Ctrl+V</div>
         </div>
       </div>
 
       <div class="kd-actor-form-field">
-        <label class="kd-actor-form-label" for="kdActorPhotoUrlInput">Ссылка на изображение (URL)</label>
-        <input type="url" id="kdActorPhotoUrlInput" class="ss-inline-input" placeholder="https://example.com/photo.jpg" value="${customUrl && !customUrl.startsWith('data:') ? this.escapeHtml(customUrl) : ''}" />
+        <label class="kd-actor-form-label" for="kdActorPhotoUrlInput">Ссылка на изображение (URL, в т.ч. Google Images)</label>
+        <input type="url" id="kdActorPhotoUrlInput" class="ss-inline-input" placeholder="https://... или ссылка Google imgres"
+               value="${customUrl && !customUrl.startsWith('data:') ? this.escapeHtml(customUrl) : ''}"
+               oninput="app.previewKDramaActorPhotoUrl(this.value)" />
       </div>
 
-      <div class="kd-actor-form-field">
-        <label class="kd-actor-form-label" for="kdActorPhotoFileInput">Или выбрать файл с устройства</label>
+      <div id="kdActorPhotoDropzone" class="kd-actor-photo-dropzone">
+        <label class="kd-actor-form-label" for="kdActorPhotoFileInput">Файл с устройства (перетащите сюда или нажмите Ctrl+V)</label>
         <input type="file" id="kdActorPhotoFileInput" accept="image/*" class="ss-inline-input" onchange="app.handleKDramaActorPhotoFile(this.files && this.files[0]); this.value='';" />
+        <div style="font-size: 11px; color: var(--text-muted);">Поддерживаются JPG, PNG, WebP, AVIF, GIF без ограничений по размеру</div>
       </div>
 
       <div class="modal-footer" style="padding: 6px 0 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="kd-icon-btn is-danger" onclick="app.resetKDramaActorPhoto()" ${!isCustom ? 'disabled style="opacity: 0.45; cursor: not-allowed;"' : ''}>Сбросить</button>
+        <button type="button" class="kd-icon-btn is-danger" onclick="app.resetKDramaActorPhoto()" ${!photoMeta.isCustom ? 'disabled style="opacity: 0.45; cursor: not-allowed;"' : ''}>Сбросить</button>
         <div style="display: flex; gap: 8px;">
           <button type="button" class="kd-action-btn" onclick="app.closeKDramaActorPhotoModal()">Отмена</button>
           <button type="button" class="btn-primary-modal" onclick="app.saveKDramaActorPhotoUrl()">Сохранить URL</button>
@@ -12366,28 +12533,138 @@ class DiaryApp {
       </div>
     `;
     modal.style.display = 'flex';
+    this.bindKDramaActorPhotoModalEvents();
+  }
+
+  bindKDramaActorPhotoModalEvents() {
+    const dropzone = document.getElementById('kdActorPhotoDropzone');
+    if (dropzone && typeof dropzone.addEventListener === 'function') {
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('is-dragover');
+      });
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('is-dragover');
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('is-dragover');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) this.handleKDramaActorPhotoFile(file);
+      });
+    }
+
+    if (!this._kdActorPasteBound && typeof document.addEventListener === 'function') {
+      this._kdActorPasteBound = true;
+      document.addEventListener('paste', (e) => {
+        const modal = document.getElementById('kdActorPhotoModal');
+        if (!modal || modal.style.display === 'none' || !this._kdActorPhotoModalId) return;
+        const cb = e.clipboardData;
+        if (!cb) return;
+        const items = Array.from(cb.items || []);
+        const imgItem = items.find(it => it.kind === 'file' && it.type && it.type.startsWith('image/'));
+        if (imgItem) {
+          e.preventDefault();
+          const file = imgItem.getAsFile();
+          if (file) this.handleKDramaActorPhotoFile(file);
+          return;
+        }
+        const fileFromFiles = cb.files && Array.from(cb.files).find(f => f.type && f.type.startsWith('image/'));
+        if (fileFromFiles) {
+          e.preventDefault();
+          this.handleKDramaActorPhotoFile(fileFromFiles);
+        }
+      });
+    }
+  }
+
+  previewKDramaActorPhotoUrl(rawUrl) {
+    const statusEl = document.getElementById('kdActorPhotoPreviewStatus');
+    const imgEl = document.getElementById('kdActorPhotoPreviewImg');
+    const fbEl = document.getElementById('kdActorPhotoPreviewFallback');
+    const trimmed = String(rawUrl || '').trim();
+
+    if (!trimmed) {
+      this._kdActorUrlCheck = { url: '', status: 'idle', extractedFromGoogle: false };
+      if (statusEl) {
+        statusEl.className = 'kd-actor-preview-status';
+        statusEl.textContent = 'Оригинальное качество без сжатия • можно вставить URL, файл или Ctrl+V';
+      }
+      return;
+    }
+
+    const { url, extractedFromGoogle, validScheme } = resolveActorPhotoUrl(trimmed);
+    if (!validScheme) {
+      this._kdActorUrlCheck = { url, status: 'error', extractedFromGoogle };
+      if (statusEl) {
+        statusEl.className = 'kd-actor-preview-status is-error';
+        statusEl.textContent = '⚠️ Укажите корректную http/https ссылку на картинку';
+      }
+      return;
+    }
+
+    this._kdActorUrlCheck = { url, status: 'loading', extractedFromGoogle };
+    if (statusEl) {
+      statusEl.className = 'kd-actor-preview-status';
+      statusEl.textContent = extractedFromGoogle
+        ? '⏳ Извлечена прямая ссылка из Google Images, проверяем...'
+        : '⏳ Проверка картинки по ссылке...';
+    }
+    if (imgEl) {
+      imgEl.style.display = 'block';
+      if (fbEl) fbEl.style.display = 'none';
+      imgEl.src = url;
+    }
+  }
+
+  onKDramaActorPreviewLoad(imgEl) {
+    if (!this._kdActorUrlCheck || this._kdActorUrlCheck.status === 'idle') return;
+    const statusEl = document.getElementById('kdActorPhotoPreviewStatus');
+    const fbEl = document.getElementById('kdActorPhotoPreviewFallback');
+    if (imgEl) imgEl.style.display = 'block';
+    if (fbEl) fbEl.style.display = 'none';
+    this._kdActorUrlCheck.status = 'valid';
+    if (statusEl) {
+      const dims = (imgEl && imgEl.naturalWidth) ? ` (${imgEl.naturalWidth}×${imgEl.naturalHeight})` : '';
+      const prefix = this._kdActorUrlCheck.extractedFromGoogle ? '✅ Прямая ссылка из Google Images загружена' : '✅ Картинка загружена';
+      statusEl.className = 'kd-actor-preview-status is-valid';
+      statusEl.textContent = `${prefix}${dims}`;
+    }
+  }
+
+  onKDramaActorPreviewError(imgEl) {
+    if (imgEl) imgEl.style.display = 'none';
+    const fbEl = document.getElementById('kdActorPhotoPreviewFallback');
+    if (fbEl) fbEl.style.display = 'flex';
+    if (!this._kdActorUrlCheck || this._kdActorUrlCheck.status === 'idle') return;
+    this._kdActorUrlCheck.status = 'error';
+    const statusEl = document.getElementById('kdActorPhotoPreviewStatus');
+    if (statusEl) {
+      statusEl.className = 'kd-actor-preview-status is-error';
+      statusEl.textContent = '⚠️ Ссылка не загрузилась как картинка (возможно, это веб-страница или блок сайта). Вставьте прямую ссылку или файл.';
+    }
   }
 
   closeKDramaActorPhotoModal() {
     const modal = document.getElementById('kdActorPhotoModal');
     if (modal) modal.style.display = 'none';
     this._kdActorPhotoModalId = null;
+    this._kdActorUrlCheck = null;
   }
 
-  saveKDramaActorPhotoUrl() {
-    const actorId = this._kdActorPhotoModalId;
-    const input = document.getElementById('kdActorPhotoUrlInput');
-    if (!actorId || !input) return;
-    const url = (input.value || '').trim();
-    if (!url) {
-      this.showToast('Введите URL изображения или выберите файл');
-      return;
+  _persistVerifiedActorPhotoUrl(actorId, resolvedUrl) {
+    if (this.actorPhotoBlobUrls && this.actorPhotoBlobUrls[actorId]) {
+      if (this.actorPhotoBlobUrls[actorId].startsWith('blob:') && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+        try { URL.revokeObjectURL(this.actorPhotoBlobUrls[actorId]); } catch (e) {}
+      }
+      delete this.actorPhotoBlobUrls[actorId];
     }
+    ActorPhotoDB.delete(actorId);
     this.saveKDramaState(kd => ({
       ...kd,
       customActorPhotos: {
         ...(kd.customActorPhotos || {}),
-        [actorId]: url
+        [actorId]: resolvedUrl
       }
     }));
     this.closeKDramaActorPhotoModal();
@@ -12395,56 +12672,125 @@ class DiaryApp {
     this.renderKDramaSection();
   }
 
-  handleKDramaActorPhotoFile(file) {
+  saveKDramaActorPhotoUrl() {
     const actorId = this._kdActorPhotoModalId;
-    if (!actorId || !file) return;
-    if (typeof FileReader === 'undefined') {
-      this.showToast('Чтение файлов не поддерживается в этой среде');
+    const input = document.getElementById('kdActorPhotoUrlInput');
+    const statusEl = document.getElementById('kdActorPhotoPreviewStatus');
+    if (!actorId || !input) return;
+
+    const { url, validScheme } = resolveActorPhotoUrl(input.value);
+    if (!url || !validScheme) {
+      this.showToast('Введите корректный URL изображения или выберите файл');
       return;
     }
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const dataUrl = ev.target && ev.target.result;
-      if (!dataUrl) return;
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const maxW = 420;
-          const maxH = 560;
-          let w = img.naturalWidth || img.width || maxW;
-          let h = img.naturalHeight || img.height || maxH;
-          const scale = Math.min(1, maxW / w, maxH / h);
-          const cw = Math.max(1, Math.round(w * scale));
-          const ch = Math.max(1, Math.round(h * scale));
-          const canvas = document.createElement('canvas');
-          canvas.width = cw;
-          canvas.height = ch;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, cw, ch);
-          const compressed = canvas.toDataURL('image/jpeg', 0.82);
-          this.saveKDramaState(kd => ({
-            ...kd,
-            customActorPhotos: {
-              ...(kd.customActorPhotos || {}),
-              [actorId]: compressed
-            }
-          }));
-          this.closeKDramaActorPhotoModal();
-          this.showToast('📷 Фото сжато и сохранено');
-          this.renderKDramaSection();
-        } catch (err) {
-          this.showToast('Не удалось обработать изображение');
-        }
-      };
-      img.onerror = () => this.showToast('Файл не является корректным изображением');
-      img.src = dataUrl;
+
+    if (this._kdActorUrlCheck && this._kdActorUrlCheck.url === url && this._kdActorUrlCheck.status === 'error') {
+      this.showToast('⚠️ Эта ссылка не является картинкой или недоступна');
+      return;
+    }
+
+    if (this._kdActorUrlCheck && this._kdActorUrlCheck.url === url && this._kdActorUrlCheck.status === 'valid') {
+      this._persistVerifiedActorPhotoUrl(actorId, url);
+      return;
+    }
+
+    if (typeof Image === 'undefined') {
+      this._persistVerifiedActorPhotoUrl(actorId, url);
+      return;
+    }
+
+    if (statusEl) {
+      statusEl.className = 'kd-actor-preview-status';
+      statusEl.textContent = '⏳ Проверяем ссылку перед сохранением...';
+    }
+    const probe = new Image();
+    probe.referrerPolicy = 'no-referrer';
+    probe.onload = () => {
+      this._persistVerifiedActorPhotoUrl(actorId, url);
     };
-    reader.readAsDataURL(file);
+    probe.onerror = () => {
+      this._kdActorUrlCheck = { url, status: 'error', extractedFromGoogle: false };
+      if (statusEl) {
+        statusEl.className = 'kd-actor-preview-status is-error';
+        statusEl.textContent = '⚠️ Ссылка не открывается как картинка — не сохранено. Вставьте прямую ссылку или файл.';
+      }
+      this.showToast('⚠️ Ссылка не является картинкой или заблокирована');
+    };
+    probe.src = url;
   }
 
-  resetKDramaActorPhoto() {
+  async handleKDramaActorPhotoFile(file) {
+    const actorId = this._kdActorPhotoModalId;
+    if (!actorId || !file) return;
+    if (file.type && !file.type.startsWith('image/')) {
+      this.showToast('⚠️ Выберите файл изображения (JPG, PNG, WebP, AVIF, GIF)');
+      return;
+    }
+
+    const applyBlobUrl = (urlOrBlobUrl) => {
+      if (this.actorPhotoBlobUrls[actorId] && this.actorPhotoBlobUrls[actorId].startsWith('blob:') && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+        try { URL.revokeObjectURL(this.actorPhotoBlobUrls[actorId]); } catch (e) {}
+      }
+      this.actorPhotoBlobUrls[actorId] = urlOrBlobUrl;
+      this.saveKDramaState(kd => {
+        const next = { ...(kd.customActorPhotos || {}) };
+        delete next[actorId];
+        return { ...kd, customActorPhotos: next };
+      });
+      this.closeKDramaActorPhotoModal();
+      this.showToast('📷 Фото сохранено в оригинальном качестве');
+      this.renderKDramaSection();
+    };
+
+    try {
+      if (typeof indexedDB !== 'undefined') {
+        await ActorPhotoDB.put(actorId, file);
+        const objUrl = (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function')
+          ? URL.createObjectURL(file)
+          : '';
+        if (objUrl) {
+          applyBlobUrl(objUrl);
+          return;
+        }
+      }
+    } catch (e) {
+      // Fallback ниже если IndexedDB недоступен
+    }
+
+    if (typeof FileReader !== 'undefined') {
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const dataUrl = ev.target && ev.target.result;
+        if (!dataUrl) return;
+        try {
+          if (typeof indexedDB !== 'undefined') {
+            await ActorPhotoDB.put(actorId, dataUrl);
+            applyBlobUrl(dataUrl);
+            return;
+          }
+        } catch (err) {}
+        this.saveKDramaState(kd => ({
+          ...kd,
+          customActorPhotos: { ...(kd.customActorPhotos || {}), [actorId]: dataUrl }
+        }));
+        this.closeKDramaActorPhotoModal();
+        this.showToast('📷 Фото сохранено');
+        this.renderKDramaSection();
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  async resetKDramaActorPhoto() {
     const actorId = this._kdActorPhotoModalId;
     if (!actorId) return;
+    if (this.actorPhotoBlobUrls && this.actorPhotoBlobUrls[actorId]) {
+      if (this.actorPhotoBlobUrls[actorId].startsWith('blob:') && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+        try { URL.revokeObjectURL(this.actorPhotoBlobUrls[actorId]); } catch (e) {}
+      }
+      delete this.actorPhotoBlobUrls[actorId];
+    }
+    await ActorPhotoDB.delete(actorId);
     this.saveKDramaState(kd => {
       const next = { ...(kd.customActorPhotos || {}) };
       delete next[actorId];
@@ -13284,7 +13630,6 @@ class DiaryApp {
     const femaleCount = orderedActors.filter(a => a.gender === 'female').length;
     const genderFilter = this.kDramaActorGenderFilter || 'all';
     const filteredActors = orderedActors.filter(a => genderFilter === 'all' || a.gender === genderFilter);
-    const customPhotos = (kDramaState && kDramaState.customActorPhotos) || {};
 
     const genderPills = [
       { id: 'all', label: `Все (${orderedActors.length})` },
@@ -13307,28 +13652,24 @@ class DiaryApp {
       <div class="kd-actors-grid" id="kdActorsGrid" aria-label="Карточки актёров">
         ${filteredActors.map(actor => {
           const actorWatched = watchedItems.filter(item => Array.isArray(item.actors) && item.actors.includes(actor.id));
-          const photoSrc = customPhotos[actor.id] || actor.photo;
+          const photoMeta = this.getActorPhotoSrc(actor, kDramaState);
           const initials = this.getKDramaActorInitials(actor);
           return `
             <article class="kd-actor-card" data-kd-actor-id="${actor.id}" draggable="true" data-kd-draggable="true">
-              <div class="kd-actor-top-row">
-                <div class="kd-actor-photo-wrap">
-                  <img class="kd-actor-photo" src="${this.escapeHtml(photoSrc)}" alt="${this.escapeHtml(actor.nameRu)}" loading="lazy"
-                       onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
-                  <div class="kd-actor-photo-fallback" style="display: none;">${this.escapeHtml(initials)}</div>
-                  <button type="button" class="kd-actor-photo-btn" title="Сменить фото актёра" aria-label="Сменить фото ${this.escapeHtml(actor.nameRu)}" onclick="event.stopPropagation(); app.openKDramaActorPhotoModal('${actor.id}')">📷</button>
-                </div>
+              <div class="kd-actor-photo-wrap">
+                <img class="kd-actor-photo" referrerpolicy="no-referrer" src="${this.escapeHtml(photoMeta.src)}" alt="${this.escapeHtml(actor.nameRu)}" loading="lazy"
+                     onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
+                <div class="kd-actor-photo-fallback" style="display: none;">${this.escapeHtml(initials)}</div>
+                <span class="kd-drag-handle kd-actor-drag-overlay" title="Зажмите и перетащите для изменения порядка" aria-label="Перетащить актёра" onclick="event.stopPropagation()">⠿</span>
+                <button type="button" class="kd-actor-photo-btn" title="Сменить фото актёра" aria-label="Сменить фото ${this.escapeHtml(actor.nameRu)}" onclick="event.stopPropagation(); app.openKDramaActorPhotoModal('${actor.id}')">📷</button>
+              </div>
 
-                <div class="kd-actor-header">
-                  <div style="min-width: 0; flex: 1;">
-                    <div class="kd-title-ru">${this.escapeHtml(actor.nameRu)}</div>
-                    <div class="kd-title-en">${this.escapeHtml(actor.nameEn)}</div>
-                    <div class="kd-card-meta-row" style="margin-top: 6px;">
-                      <span class="kd-badge ${actorWatched.length > 0 ? 'is-drama' : ''}">Просмотрено: ${actorWatched.length}</span>
-                    </div>
-                  </div>
-                  <span class="kd-drag-handle" title="Зажмите и перетащите для изменения порядка" aria-label="Перетащить актёра" onclick="event.stopPropagation()">⠿</span>
+              <div class="kd-actor-header">
+                <div style="min-width: 0; flex: 1;">
+                  <div class="kd-title-ru">${this.escapeHtml(actor.nameRu)}</div>
+                  <div class="kd-title-en">${this.escapeHtml(actor.nameEn)}</div>
                 </div>
+                <span class="kd-badge ${actorWatched.length > 0 ? 'is-drama' : ''}" style="flex-shrink: 0;">Просмотрено: ${actorWatched.length}</span>
               </div>
 
               <div class="kd-actor-bio-table">
