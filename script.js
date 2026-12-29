@@ -1471,6 +1471,33 @@ function normalizeKDramaState(rawKDrama) {
     };
   }
 
+  const customActors = [];
+  const customActorSeen = new Set();
+  if (Array.isArray(src.customActors)) {
+    src.customActors.forEach(rawActor => {
+      if (!isObj(rawActor) || !rawActor.id || customActorSeen.has(rawActor.id) || KDRAMA_ACTORS_BY_ID[rawActor.id]) return;
+      const nameRu = String(rawActor.nameRu || '').trim();
+      const nameEn = String(rawActor.nameEn || '').trim();
+      if (!nameRu) return;
+      customActorSeen.add(rawActor.id);
+      customActors.push({
+        id: String(rawActor.id),
+        isCustom: true,
+        gender: rawActor.gender === 'female' ? 'female' : 'male',
+        photo: '',
+        nameRu,
+        nameEn: nameEn || nameRu,
+        birth: String(rawActor.birth || '—').trim() || '—',
+        zodiac: String(rawActor.zodiac || '—').trim() || '—',
+        height: String(rawActor.height || '—').trim() || '—',
+        country: String(rawActor.country || 'Южная Корея').trim() || 'Южная Корея'
+      });
+    });
+  }
+
+  const allActorsCombined = [...KDRAMA_ACTORS, ...customActors];
+  const combinedActorsById = Object.fromEntries(allActorsCombined.map(a => [a.id, a]));
+
   const customItems = [];
   const customSeen = new Set();
   if (Array.isArray(src.customItems)) {
@@ -1486,7 +1513,7 @@ function normalizeKDramaState(rawKDrama) {
       const durationMin = type === 'movie' ? Math.max(5, parseInt(rawItem.durationMin, 10) || 100) : undefined;
       const intlRaw = parseFloat(rawItem.intl);
       const intl = (Number.isFinite(intlRaw) && intlRaw >= 1 && intlRaw <= 10) ? Math.round(intlRaw * 10) / 10 : null;
-      const actors = Array.isArray(rawItem.actors) ? rawItem.actors.filter(aid => KDRAMA_ACTORS_BY_ID[aid]) : [];
+      const actors = Array.isArray(rawItem.actors) ? rawItem.actors.filter(aid => combinedActorsById[aid]) : [];
       customItems.push({
         id: String(rawItem.id),
         isCustom: true,
@@ -1590,19 +1617,46 @@ function normalizeKDramaState(rawKDrama) {
   const customActorPhotos = {};
   if (isObj(src.customActorPhotos)) {
     Object.entries(src.customActorPhotos).forEach(([actorId, photoVal]) => {
-      if (typeof KDRAMA_ACTORS_BY_ID !== 'undefined' && KDRAMA_ACTORS_BY_ID[actorId] && typeof photoVal === 'string' && photoVal.trim()) {
+      if (combinedActorsById[actorId] && typeof photoVal === 'string' && photoVal.trim()) {
         customActorPhotos[actorId] = photoVal.trim();
       }
     });
   }
 
-  const defaultActorsOrder = KDRAMA_ACTORS.map(a => a.id);
+  const actorPhotoCrops = {};
+  if (isObj(src.actorPhotoCrops)) {
+    Object.entries(src.actorPhotoCrops).forEach(([actorId, cropVal]) => {
+      if (combinedActorsById[actorId] && isObj(cropVal)) {
+        const z = Math.min(300, Math.max(100, Math.round(parseFloat(cropVal.zoom) || 100)));
+        const x = Number.isFinite(parseFloat(cropVal.x)) ? parseFloat(cropVal.x) : 0;
+        const y = Number.isFinite(parseFloat(cropVal.y)) ? parseFloat(cropVal.y) : 0;
+        actorPhotoCrops[actorId] = { zoom: z, x, y };
+      }
+    });
+  }
+
+  const sanitizeLinkMap = (rawLinks) => {
+    const out = {};
+    if (isObj(rawLinks)) {
+      Object.entries(rawLinks).forEach(([titleId, arr]) => {
+        if (combinedById[titleId] && Array.isArray(arr)) {
+          const filtered = Array.from(new Set(arr.filter(aid => combinedActorsById[aid])));
+          if (filtered.length) out[titleId] = filtered;
+        }
+      });
+    }
+    return out;
+  };
+  const customActorLinks = sanitizeLinkMap(src.customActorLinks);
+  const removedActorLinks = sanitizeLinkMap(src.removedActorLinks);
+
+  const defaultActorsOrder = allActorsCombined.map(a => a.id);
   const actorsOrder = (() => {
     if (!Array.isArray(src.actorsOrder)) return [...defaultActorsOrder];
     const seen = new Set();
     const out = [];
     src.actorsOrder.forEach(id => {
-      if (KDRAMA_ACTORS_BY_ID[id] && !seen.has(id)) {
+      if (combinedActorsById[id] && !seen.has(id)) {
         seen.add(id);
         out.push(id);
       }
@@ -1620,11 +1674,15 @@ function normalizeKDramaState(rawKDrama) {
     v44Migrated: true,
     episodes,
     customItems,
+    customActors,
+    customActorLinks,
+    removedActorLinks,
     statuses,
     myRatings,
     favorites,
     customNotes,
     customActorPhotos,
+    actorPhotoCrops,
     actorsOrder,
     watchlistOrder: buildOrder(src.watchlistOrder, defaultWatchlistOrder, true),
     watchedOrder: buildOrder(src.watchedOrder, defaultWatchedOrder, false)
@@ -1752,6 +1810,135 @@ function resolveActorPhotoUrl(rawUrl) {
 
   const validScheme = /^(https?:\/\/|data:image\/|blob:|assets\/)/i.test(candidate);
   return { url: candidate, extractedFromGoogle, validScheme };
+}
+
+const LUNAR_NEW_YEAR_DATES = {
+  1970: [2, 6], 1971: [1, 27], 1972: [2, 15], 1973: [2, 3], 1974: [1, 23],
+  1975: [2, 11], 1976: [1, 31], 1977: [2, 18], 1978: [2, 7], 1979: [1, 28],
+  1980: [2, 16], 1981: [2, 5], 1982: [1, 25], 1983: [2, 13], 1984: [2, 2],
+  1985: [2, 20], 1986: [2, 9], 1987: [1, 29], 1988: [2, 17], 1989: [2, 6],
+  1990: [1, 27], 1991: [2, 15], 1992: [2, 4], 1993: [1, 23], 1994: [2, 10],
+  1995: [1, 31], 1996: [2, 19], 1997: [2, 7], 1998: [1, 28], 1999: [2, 16],
+  2000: [2, 5], 2001: [1, 24], 2002: [2, 12], 2003: [2, 1], 2004: [1, 22],
+  2005: [2, 9], 2006: [1, 29], 2007: [2, 18], 2008: [2, 7], 2009: [1, 26],
+  2010: [2, 14], 2011: [2, 3], 2012: [1, 23], 2013: [2, 10], 2014: [1, 31],
+  2015: [2, 19]
+};
+
+function parseActorBirthParts(rawBirth) {
+  const str = String(rawBirth || '').trim();
+  if (!str) return null;
+  let d = 0, m = 0, y = 0;
+  let match = str.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (match) {
+    d = parseInt(match[1], 10);
+    m = parseInt(match[2], 10);
+    y = parseInt(match[3], 10);
+  } else {
+    match = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (match) {
+      y = parseInt(match[1], 10);
+      m = parseInt(match[2], 10);
+      d = parseInt(match[3], 10);
+    }
+  }
+  if (!y || m < 1 || m > 12 || d < 1 || d > 31) return null;
+  return {
+    day: d,
+    month: m,
+    year: y,
+    formatted: `${String(d).padStart(2, '0')}.${String(m).padStart(2, '0')}.${y}`
+  };
+}
+
+function computeZodiacFromBirth(rawBirth) {
+  const parts = parseActorBirthParts(rawBirth);
+  if (!parts) return '';
+  const { day, month, year } = parts;
+
+  // Западный знак зодиака
+  let western = 'Козерог';
+  if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) western = 'Водолей';
+  else if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) western = 'Рыбы';
+  else if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) western = 'Овен';
+  else if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) western = 'Телец';
+  else if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) western = 'Близнецы';
+  else if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) western = 'Рак';
+  else if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) western = 'Лев';
+  else if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) western = 'Дева';
+  else if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) western = 'Весы';
+  else if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) western = 'Скорпион';
+  else if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) western = 'Стрелец';
+
+  // Восточный знак (с учётом Лунного Нового года)
+  const animals = ['Обезьяна', 'Петух', 'Собака', 'Свинья', 'Крыса', 'Бык', 'Тигр', 'Кролик', 'Дракон', 'Змея', 'Лошадь', 'Коза'];
+  const lny = LUNAR_NEW_YEAR_DATES[year] || [2, 4];
+  const zodiacYear = (month < lny[0] || (month === lny[0] && day < lny[1])) ? year - 1 : year;
+  const eastern = animals[((zodiacYear % 12) + 12) % 12];
+
+  return `${eastern}, ${western}`;
+}
+
+function formatActorHeight(rawHeight) {
+  const s = String(rawHeight || '').trim();
+  if (!s) return '—';
+  if (/^\d{2,3}$/.test(s)) return `${s} см`;
+  return s;
+}
+
+function normalizeMatchToken(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/['’`]/g, '')
+    .replace(/[^a-z0-9а-яё]+/gi, ' ')
+    .trim();
+}
+
+function matchActorWorksInArticle(articleText, itemsList) {
+  const raw = String(articleText || '');
+  if (!raw) return new Set();
+
+  // Выделяем секцию фильмографии, если она есть, чтобы сократить случайные совпадения в биографии
+  const secMatch = raw.search(/==\s*(Filmography|Television|Selected filmography|Works|Фильмография|Телевидение)\s*==/i);
+  const targetRaw = secMatch >= 0 ? raw.slice(secMatch) : raw;
+  const haystack = ` ${normalizeMatchToken(targetRaw)} `;
+  const fullHaystack = ` ${normalizeMatchToken(raw)} `;
+
+  const matchedIds = new Set();
+  (itemsList || []).forEach(item => {
+    const candidates = new Set();
+    const addCandidate = (txt) => {
+      if (!txt) return;
+      String(txt).split('/').forEach(part => {
+        const clean = normalizeMatchToken(part);
+        if (clean.length >= 4) candidates.add(clean);
+        // Базовое название без номера сезона / года, например "sweet home 2" -> "sweet home"
+        const noSeason = clean
+          .replace(/\b(season\s*\d+|\d+\s*сезон|part\s*\d+|ч\s*\d+)\b/g, '')
+          .replace(/\s+\d+$/, '')
+          .trim();
+        if (noSeason.length >= 5) candidates.add(noSeason);
+      });
+    };
+    addCandidate(item.titleEn);
+    addCandidate(item.titleRu);
+
+    for (const cand of candidates) {
+      const needle = ` ${cand} `;
+      // Однословные короткие названия ищем в секции фильмографии или как многословные
+      const isSingleShortWord = !cand.includes(' ') && cand.length <= 7;
+      if (isSingleShortWord) {
+        if (secMatch >= 0 && haystack.includes(needle)) {
+          matchedIds.add(item.id);
+          break;
+        }
+      } else if (haystack.includes(needle) || fullHaystack.includes(needle)) {
+        matchedIds.add(item.id);
+        break;
+      }
+    }
+  });
+  return matchedIds;
 }
 
 function buildKoreanPlan() {
@@ -3117,6 +3304,7 @@ class DiaryApp {
     this.kDramaActorGenderFilter = 'all'; // 'all' | 'male' | 'female'
     this.kDramaExpanded = new Set();
     this.actorPhotoBlobUrls = {}; // Кеш URL.createObjectURL из IndexedDB (без сжатия)
+    this._kdActorNaturalDims = {}; // Кэш естественных размеров фото для 1:1 кадрирования
 
     // Состояние UI-виджетов
     this.habitsDrawerOpen = false;
@@ -4748,12 +4936,30 @@ class DiaryApp {
                 ...(currentState.kDrama ? currentState.kDrama.customActorPhotos : {}),
                 ...(inc.kDrama ? inc.kDrama.customActorPhotos : {})
               },
+              actorPhotoCrops: {
+                ...(currentState.kDrama ? currentState.kDrama.actorPhotoCrops : {}),
+                ...(inc.kDrama ? inc.kDrama.actorPhotoCrops : {})
+              },
               customItems: (() => {
                 const map = new Map();
                 ((currentState.kDrama && currentState.kDrama.customItems) || []).forEach(c => { if (c && c.id) map.set(c.id, c); });
                 ((inc.kDrama && inc.kDrama.customItems) || []).forEach(c => { if (c && c.id) map.set(c.id, c); });
                 return Array.from(map.values());
               })(),
+              customActors: (() => {
+                const map = new Map();
+                ((currentState.kDrama && currentState.kDrama.customActors) || []).forEach(a => { if (a && a.id) map.set(a.id, a); });
+                ((inc.kDrama && inc.kDrama.customActors) || []).forEach(a => { if (a && a.id) map.set(a.id, a); });
+                return Array.from(map.values());
+              })(),
+              customActorLinks: {
+                ...(currentState.kDrama ? currentState.kDrama.customActorLinks : {}),
+                ...(inc.kDrama ? inc.kDrama.customActorLinks : {})
+              },
+              removedActorLinks: {
+                ...(currentState.kDrama ? currentState.kDrama.removedActorLinks : {}),
+                ...(inc.kDrama ? inc.kDrama.removedActorLinks : {})
+              },
               actorsOrder: (inc.kDrama && Array.isArray(inc.kDrama.actorsOrder))
                 ? inc.kDrama.actorsOrder
                 : (currentState.kDrama ? currentState.kDrama.actorsOrder : undefined),
@@ -7349,6 +7555,7 @@ class DiaryApp {
         this.closeSsDayModal();
         this.closeKDramaRatingModal();
         this.closeKDramaActorPhotoModal();
+        this.closeKDramaActorFormModal();
         this.closeKDramaAddModal();
         this.closeHolidayPopover();
         return;
@@ -12475,44 +12682,153 @@ class DiaryApp {
     return { src: actor.photo, sourceType: 'default', isCustom: false };
   }
 
+  computeKDramaCropGeometry(natW, natH, crop = null) {
+    const w = (natW && natW > 0) ? natW : 3;
+    const h = (natH && natH > 0) ? natH : 4;
+    const imgRatio = w / h;
+    const boxRatio = 0.75; // 3:4 портретная рамка
+
+    const covScaleW = imgRatio > boxRatio ? (imgRatio / boxRatio) : 1;
+    const covScaleH = imgRatio > boxRatio ? 1 : (boxRatio / imgRatio);
+
+    const zoomPct = crop && Number.isFinite(parseFloat(crop.zoom))
+      ? Math.min(300, Math.max(100, Math.round(parseFloat(crop.zoom))))
+      : 100;
+    const z = zoomPct / 100;
+
+    const totalScaleW = covScaleW * z;
+    const totalScaleH = covScaleH * z;
+    const maxX = Math.max(0, (totalScaleW - 1) * 50);
+    const maxY = Math.max(0, (totalScaleH - 1) * 50);
+
+    let x = (crop && Number.isFinite(parseFloat(crop.x))) ? parseFloat(crop.x) : 0;
+    let y = (crop && Number.isFinite(parseFloat(crop.y))) ? parseFloat(crop.y) : ((covScaleH - 1) * 35);
+    x = Math.min(maxX, Math.max(-maxX, x));
+    y = Math.min(maxY, Math.max(-maxY, y));
+
+    return {
+      zoom: zoomPct,
+      x,
+      y,
+      maxX,
+      maxY,
+      widthPct: totalScaleW * 100,
+      heightPct: totalScaleH * 100,
+      leftPct: 50 + x,
+      topPct: 50 + y
+    };
+  }
+
+  applyKDramaImgCropElement(imgEl, natW, natH, crop) {
+    if (!imgEl || !natW || !natH) return null;
+    const g = this.computeKDramaCropGeometry(natW, natH, crop);
+    imgEl.classList.add('has-crop');
+    imgEl.style.width = `${g.widthPct.toFixed(4)}%`;
+    imgEl.style.height = `${g.heightPct.toFixed(4)}%`;
+    imgEl.style.left = `${g.leftPct.toFixed(4)}%`;
+    imgEl.style.top = `${g.topPct.toFixed(4)}%`;
+    return g;
+  }
+
+  applyKDramaCardImgCrop(imgEl, actorId) {
+    if (!imgEl) return;
+    const nw = imgEl.naturalWidth || 0;
+    const nh = imgEl.naturalHeight || 0;
+    if (nw > 0 && nh > 0) {
+      this._kdActorNaturalDims[actorId] = { w: nw, h: nh };
+      const kd = this.getKDramaState();
+      const crop = (kd.actorPhotoCrops && kd.actorPhotoCrops[actorId]) || null;
+      this.applyKDramaImgCropElement(imgEl, nw, nh, crop);
+    }
+  }
+
+  getKDramaActorsCatalog(kDramaState = null) {
+    const kd = kDramaState || this.getKDramaState();
+    const customActors = Array.isArray(kd.customActors) ? kd.customActors : [];
+    const allActors = [...KDRAMA_ACTORS, ...customActors];
+    const byId = Object.fromEntries(allActors.map(a => [a.id, a]));
+    return { allActors, byId };
+  }
+
+  getKDramaActorById(actorId, kDramaState = null) {
+    if (KDRAMA_ACTORS_BY_ID[actorId]) return KDRAMA_ACTORS_BY_ID[actorId];
+    const kd = kDramaState || this.getKDramaState();
+    const customActors = Array.isArray(kd.customActors) ? kd.customActors : [];
+    return customActors.find(a => a && a.id === actorId) || null;
+  }
+
+  getKDramaItemActors(item, kDramaState = null) {
+    if (!item) return [];
+    const kd = kDramaState || this.getKDramaState();
+    const base = Array.isArray(item.actors) ? item.actors : [];
+    const added = (kd.customActorLinks && Array.isArray(kd.customActorLinks[item.id])) ? kd.customActorLinks[item.id] : [];
+    const removed = (kd.removedActorLinks && Array.isArray(kd.removedActorLinks[item.id])) ? kd.removedActorLinks[item.id] : [];
+    const merged = Array.from(new Set([...base, ...added]));
+    return removed.length ? merged.filter(aid => !removed.includes(aid)) : merged;
+  }
+
   openKDramaActorPhotoModal(actorId) {
-    const actor = KDRAMA_ACTORS_BY_ID[actorId];
+    const kd = this.getKDramaState();
+    const actor = this.getKDramaActorById(actorId, kd);
     const modal = document.getElementById('kdActorPhotoModal');
     const body = document.getElementById('kdActorPhotoModalBody');
     const titleEl = document.getElementById('kdActorPhotoModalTitle');
     const subEl = document.getElementById('kdActorPhotoModalSubtitle');
     if (!actor || !modal || !body) return;
 
-    const kd = this.getKDramaState();
     const photoMeta = this.getActorPhotoSrc(actor, kd);
     const customUrl = (kd.customActorPhotos && kd.customActorPhotos[actorId]) || '';
-    this._kdActorPhotoModalId = actorId;
-    this._kdActorUrlCheck = { url: photoMeta.src, status: 'idle', extractedFromGoogle: false };
+    const savedCrop = (kd.actorPhotoCrops && kd.actorPhotoCrops[actorId]) || null;
 
-    if (titleEl) titleEl.textContent = `Фото: ${actor.nameRu}`;
-    if (subEl) subEl.textContent = `${actor.nameEn} • Оригинальное качество без сжатия`;
+    if (this._kdActorPendingBlobUrl && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+      try { URL.revokeObjectURL(this._kdActorPendingBlobUrl); } catch (e) {}
+    }
+    this._kdActorPendingBlobUrl = null;
+    this._kdActorModalPendingFile = null;
+    this._kdActorPhotoModalId = actorId;
+    this._kdActorInitialUrl = customUrl;
+    this._kdActorUrlCheck = { url: photoMeta.src, status: 'idle', extractedFromGoogle: false, isNewSource: false };
+
+    const cachedDim = this._kdActorNaturalDims[actorId] || { w: 420, h: 560 };
+    const initGeom = this.computeKDramaCropGeometry(cachedDim.w, cachedDim.h, savedCrop);
+    this._kdActorModalCrop = {
+      zoom: initGeom.zoom,
+      x: initGeom.x,
+      y: initGeom.y,
+      natW: cachedDim.w,
+      natH: cachedDim.h,
+      hasSavedCrop: Boolean(savedCrop)
+    };
+
+    if (titleEl) titleEl.textContent = `Edit a photo: ${actor.nameRu}`;
+    if (subEl) subEl.textContent = `${actor.nameEn} • Перетаскивайте фото и крутите зум для точного кадра 3:4`;
 
     const initials = this.getKDramaActorInitials(actor);
-    const sourceText = photoMeta.sourceType === 'indexeddb'
-      ? 'Оригинальный файл (IndexedDB)'
-      : (photoMeta.isCustom ? 'Пользовательская ссылка / фото' : 'Локальный портрет по умолчанию');
+    const isCustomOrCropped = Boolean(photoMeta.isCustom || savedCrop);
 
     body.innerHTML = `
-      <div class="kd-actor-photo-preview-row">
-        <div class="kd-actor-photo-wrap is-modal-preview">
+      <div class="kd-cropper-stage">
+        <div id="kdCropperViewport" class="kd-cropper-viewport" title="Зажмите и перетащите фото; колёсико мыши — масштаб">
           <img id="kdActorPhotoPreviewImg" class="kd-actor-photo" referrerpolicy="no-referrer" src="${this.escapeHtml(photoMeta.src)}" alt="${this.escapeHtml(actor.nameRu)}"
                onload="app.onKDramaActorPreviewLoad(this)"
                onerror="app.onKDramaActorPreviewError(this)" />
           <div id="kdActorPhotoPreviewFallback" class="kd-actor-photo-fallback" style="display: none;">${this.escapeHtml(initials)}</div>
+          <div class="kd-cropper-grid" aria-hidden="true"></div>
         </div>
-        <div style="min-width: 0; flex: 1; font-size: 12px; color: var(--text-secondary);">
-          <div><strong>Источник:</strong> ${sourceText}</div>
+
+        <div class="kd-cropper-controls">
+          <div class="kd-cropper-slider-row">
+            <span>🔍 Масштаб</span>
+            <input type="range" id="kdCropperZoomSlider" class="kd-cropper-slider" min="100" max="300" step="1" value="${initGeom.zoom}" oninput="app.setKDramaCropZoom(this.value)" />
+            <span id="kdCropperZoomLabel" class="kd-cropper-zoom-val">${initGeom.zoom}%</span>
+            <button type="button" class="kd-icon-btn" onclick="app.resetKDramaCropOnly()" title="Сбросить масштаб и позицию кадра">Сбросить обрезку</button>
+          </div>
           <div id="kdActorPhotoPreviewStatus" class="kd-actor-preview-status">Оригинальное качество без сжатия • можно вставить URL, файл или Ctrl+V</div>
         </div>
       </div>
 
       <div class="kd-actor-form-field">
-        <label class="kd-actor-form-label" for="kdActorPhotoUrlInput">Ссылка на изображение (URL, в т.ч. Google Images)</label>
+        <label class="kd-actor-form-label" for="kdActorPhotoUrlInput">Ссылка на изображение (URL, в т.ч. Google Images и preview.redd.it)</label>
         <input type="url" id="kdActorPhotoUrlInput" class="ss-inline-input" placeholder="https://... или ссылка Google imgres"
                value="${customUrl && !customUrl.startsWith('data:') ? this.escapeHtml(customUrl) : ''}"
                oninput="app.previewKDramaActorPhotoUrl(this.value)" />
@@ -12521,22 +12837,122 @@ class DiaryApp {
       <div id="kdActorPhotoDropzone" class="kd-actor-photo-dropzone">
         <label class="kd-actor-form-label" for="kdActorPhotoFileInput">Файл с устройства (перетащите сюда или нажмите Ctrl+V)</label>
         <input type="file" id="kdActorPhotoFileInput" accept="image/*" class="ss-inline-input" onchange="app.handleKDramaActorPhotoFile(this.files && this.files[0]); this.value='';" />
-        <div style="font-size: 11px; color: var(--text-muted);">Поддерживаются JPG, PNG, WebP, AVIF, GIF без ограничений по размеру</div>
+        <div style="font-size: 11px; color: var(--text-muted);">Поддерживаются JPG, PNG, WebP, AVIF, GIF в полном оригинальном качестве (IndexedDB)</div>
       </div>
 
       <div class="modal-footer" style="padding: 6px 0 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="kd-icon-btn is-danger" onclick="app.resetKDramaActorPhoto()" ${!photoMeta.isCustom ? 'disabled style="opacity: 0.45; cursor: not-allowed;"' : ''}>Сбросить</button>
+        <button type="button" class="kd-icon-btn is-danger" onclick="app.resetKDramaActorPhoto()" ${!isCustomOrCropped ? 'disabled style="opacity: 0.45; cursor: not-allowed;"' : ''}>Сбросить всё</button>
         <div style="display: flex; gap: 8px;">
           <button type="button" class="kd-action-btn" onclick="app.closeKDramaActorPhotoModal()">Отмена</button>
-          <button type="button" class="btn-primary-modal" onclick="app.saveKDramaActorPhotoUrl()">Сохранить URL</button>
+          <button type="button" class="btn-primary-modal" onclick="app.saveKDramaActorPhotoModal()">Сохранить</button>
         </div>
       </div>
     `;
     modal.style.display = 'flex';
+    this.syncKDramaCropperDom();
     this.bindKDramaActorPhotoModalEvents();
   }
 
+  syncKDramaCropperDom() {
+    if (!this._kdActorModalCrop) return;
+    const imgEl = document.getElementById('kdActorPhotoPreviewImg');
+    const sliderEl = document.getElementById('kdCropperZoomSlider');
+    const labelEl = document.getElementById('kdCropperZoomLabel');
+    const g = this.computeKDramaCropGeometry(
+      this._kdActorModalCrop.natW,
+      this._kdActorModalCrop.natH,
+      this._kdActorModalCrop
+    );
+    this._kdActorModalCrop.zoom = g.zoom;
+    this._kdActorModalCrop.x = g.x;
+    this._kdActorModalCrop.y = g.y;
+    if (imgEl && this._kdActorModalCrop.natW > 0 && this._kdActorModalCrop.natH > 0) {
+      this.applyKDramaImgCropElement(imgEl, this._kdActorModalCrop.natW, this._kdActorModalCrop.natH, g);
+    }
+    if (sliderEl) sliderEl.value = String(g.zoom);
+    if (labelEl) labelEl.textContent = `${g.zoom}%`;
+  }
+
+  setKDramaCropZoom(val) {
+    if (!this._kdActorModalCrop) return;
+    const z = Math.min(300, Math.max(100, Math.round(parseFloat(val) || 100)));
+    this._kdActorModalCrop.zoom = z;
+    this._kdActorModalCrop.hasSavedCrop = true;
+    this.syncKDramaCropperDom();
+  }
+
+  resetKDramaCropOnly() {
+    if (!this._kdActorModalCrop) return;
+    this._kdActorModalCrop.zoom = 100;
+    this._kdActorModalCrop.x = 0;
+    this._kdActorModalCrop.y = 0;
+    this._kdActorModalCrop.hasSavedCrop = true;
+    const g = this.computeKDramaCropGeometry(this._kdActorModalCrop.natW, this._kdActorModalCrop.natH, { zoom: 100 });
+    this._kdActorModalCrop.x = g.x;
+    this._kdActorModalCrop.y = g.y;
+    this.syncKDramaCropperDom();
+  }
+
   bindKDramaActorPhotoModalEvents() {
+    const viewport = document.getElementById('kdCropperViewport');
+    if (viewport && typeof viewport.addEventListener === 'function') {
+      let dragging = false;
+      let activePointerId = null;
+      let startClientX = 0;
+      let startClientY = 0;
+      let startX = 0;
+      let startY = 0;
+
+      viewport.addEventListener('pointerdown', (e) => {
+        if (!this._kdActorModalCrop || (e.button !== undefined && e.button !== 0)) return;
+        dragging = true;
+        activePointerId = e.pointerId;
+        startClientX = e.clientX;
+        startClientY = e.clientY;
+        startX = this._kdActorModalCrop.x;
+        startY = this._kdActorModalCrop.y;
+        viewport.classList.add('is-dragging');
+        if (typeof viewport.setPointerCapture === 'function' && e.pointerId !== undefined) {
+          try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        e.preventDefault();
+      });
+
+      viewport.addEventListener('pointermove', (e) => {
+        if (!dragging || !this._kdActorModalCrop) return;
+        if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+        const rect = viewport.getBoundingClientRect ? viewport.getBoundingClientRect() : { width: 210, height: 280 };
+        const vw = Math.max(1, rect.width || 210);
+        const vh = Math.max(1, rect.height || 280);
+        const dxPct = ((e.clientX - startClientX) / vw) * 100;
+        const dyPct = ((e.clientY - startClientY) / vh) * 100;
+        this._kdActorModalCrop.x = startX + dxPct;
+        this._kdActorModalCrop.y = startY + dyPct;
+        this._kdActorModalCrop.hasSavedCrop = true;
+        this.syncKDramaCropperDom();
+      });
+
+      const stopDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        viewport.classList.remove('is-dragging');
+        if (activePointerId !== null && typeof viewport.releasePointerCapture === 'function') {
+          try { viewport.releasePointerCapture(activePointerId); } catch (err) {}
+        }
+        activePointerId = null;
+      };
+
+      viewport.addEventListener('pointerup', stopDrag);
+      viewport.addEventListener('pointercancel', stopDrag);
+
+      viewport.addEventListener('wheel', (e) => {
+        if (!this._kdActorModalCrop) return;
+        e.preventDefault();
+        const step = e.deltaY < 0 ? 10 : -10;
+        this.setKDramaCropZoom(this._kdActorModalCrop.zoom + step);
+      }, { passive: false });
+    }
+
     const dropzone = document.getElementById('kdActorPhotoDropzone');
     if (dropzone && typeof dropzone.addEventListener === 'function') {
       dropzone.addEventListener('dragover', (e) => {
@@ -12584,8 +13000,9 @@ class DiaryApp {
     const fbEl = document.getElementById('kdActorPhotoPreviewFallback');
     const trimmed = String(rawUrl || '').trim();
 
+    this._kdActorModalPendingFile = null;
     if (!trimmed) {
-      this._kdActorUrlCheck = { url: '', status: 'idle', extractedFromGoogle: false };
+      this._kdActorUrlCheck = { url: '', status: 'idle', extractedFromGoogle: false, isNewSource: false };
       if (statusEl) {
         statusEl.className = 'kd-actor-preview-status';
         statusEl.textContent = 'Оригинальное качество без сжатия • можно вставить URL, файл или Ctrl+V';
@@ -12595,7 +13012,7 @@ class DiaryApp {
 
     const { url, extractedFromGoogle, validScheme } = resolveActorPhotoUrl(trimmed);
     if (!validScheme) {
-      this._kdActorUrlCheck = { url, status: 'error', extractedFromGoogle };
+      this._kdActorUrlCheck = { url, status: 'error', extractedFromGoogle, isNewSource: true };
       if (statusEl) {
         statusEl.className = 'kd-actor-preview-status is-error';
         statusEl.textContent = '⚠️ Укажите корректную http/https ссылку на картинку';
@@ -12603,12 +13020,19 @@ class DiaryApp {
       return;
     }
 
-    this._kdActorUrlCheck = { url, status: 'loading', extractedFromGoogle };
+    const isSameAsInitial = (url === this._kdActorInitialUrl);
+    this._kdActorUrlCheck = { url, status: 'loading', extractedFromGoogle, isNewSource: !isSameAsInitial };
+    if (!isSameAsInitial && this._kdActorModalCrop) {
+      this._kdActorModalCrop.zoom = 100;
+      this._kdActorModalCrop.x = 0;
+      this._kdActorModalCrop.y = 0;
+      this._kdActorModalCrop.hasSavedCrop = false;
+    }
     if (statusEl) {
       statusEl.className = 'kd-actor-preview-status';
       statusEl.textContent = extractedFromGoogle
         ? '⏳ Извлечена прямая ссылка из Google Images, проверяем...'
-        : '⏳ Проверка картинки по ссылке...';
+        : '⏳ Загружаем фото в область кадрирования...';
     }
     if (imgEl) {
       imgEl.style.display = 'block';
@@ -12618,17 +13042,31 @@ class DiaryApp {
   }
 
   onKDramaActorPreviewLoad(imgEl) {
-    if (!this._kdActorUrlCheck || this._kdActorUrlCheck.status === 'idle') return;
     const statusEl = document.getElementById('kdActorPhotoPreviewStatus');
     const fbEl = document.getElementById('kdActorPhotoPreviewFallback');
     if (imgEl) imgEl.style.display = 'block';
     if (fbEl) fbEl.style.display = 'none';
+
+    const nw = (imgEl && imgEl.naturalWidth) || 420;
+    const nh = (imgEl && imgEl.naturalHeight) || 560;
+    if (this._kdActorModalCrop) {
+      this._kdActorModalCrop.natW = nw;
+      this._kdActorModalCrop.natH = nh;
+      if (!this._kdActorModalCrop.hasSavedCrop) {
+        const g = this.computeKDramaCropGeometry(nw, nh, { zoom: this._kdActorModalCrop.zoom });
+        this._kdActorModalCrop.x = g.x;
+        this._kdActorModalCrop.y = g.y;
+      }
+      this.syncKDramaCropperDom();
+    }
+
+    if (!this._kdActorUrlCheck || this._kdActorUrlCheck.status === 'idle') return;
     this._kdActorUrlCheck.status = 'valid';
     if (statusEl) {
       const dims = (imgEl && imgEl.naturalWidth) ? ` (${imgEl.naturalWidth}×${imgEl.naturalHeight})` : '';
-      const prefix = this._kdActorUrlCheck.extractedFromGoogle ? '✅ Прямая ссылка из Google Images загружена' : '✅ Картинка загружена';
+      const prefix = this._kdActorUrlCheck.extractedFromGoogle ? '✅ Прямая ссылка из Google Images загружена' : '✅ Фото загружено';
       statusEl.className = 'kd-actor-preview-status is-valid';
-      statusEl.textContent = `${prefix}${dims}`;
+      statusEl.textContent = `${prefix}${dims} — перетащите кадр и нажмите «Сохранить»`;
     }
   }
 
@@ -12646,10 +13084,25 @@ class DiaryApp {
   }
 
   closeKDramaActorPhotoModal() {
+    if (this._kdActorPendingBlobUrl && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+      try { URL.revokeObjectURL(this._kdActorPendingBlobUrl); } catch (e) {}
+    }
+    this._kdActorPendingBlobUrl = null;
+    this._kdActorModalPendingFile = null;
     const modal = document.getElementById('kdActorPhotoModal');
     if (modal) modal.style.display = 'none';
     this._kdActorPhotoModalId = null;
     this._kdActorUrlCheck = null;
+    this._kdActorModalCrop = null;
+  }
+
+  _buildModalCropToSave() {
+    if (!this._kdActorModalCrop) return null;
+    return {
+      zoom: Math.min(300, Math.max(100, Math.round(this._kdActorModalCrop.zoom || 100))),
+      x: Math.round((this._kdActorModalCrop.x || 0) * 100) / 100,
+      y: Math.round((this._kdActorModalCrop.y || 0) * 100) / 100
+    };
   }
 
   _persistVerifiedActorPhotoUrl(actorId, resolvedUrl) {
@@ -12660,63 +13113,154 @@ class DiaryApp {
       delete this.actorPhotoBlobUrls[actorId];
     }
     ActorPhotoDB.delete(actorId);
+    const crop = this._buildModalCropToSave();
+    if (this._kdActorModalCrop && this._kdActorModalCrop.natW > 0) {
+      this._kdActorNaturalDims[actorId] = { w: this._kdActorModalCrop.natW, h: this._kdActorModalCrop.natH };
+    }
     this.saveKDramaState(kd => ({
       ...kd,
       customActorPhotos: {
         ...(kd.customActorPhotos || {}),
         [actorId]: resolvedUrl
-      }
+      },
+      actorPhotoCrops: crop ? { ...(kd.actorPhotoCrops || {}), [actorId]: crop } : (kd.actorPhotoCrops || {})
     }));
     this.closeKDramaActorPhotoModal();
-    this.showToast('📷 Фото актёра обновлено');
+    this.showToast('✓ Фото и кадрирование сохранены');
+    this.renderKDramaSection();
+  }
+
+  async saveKDramaActorPhotoModal() {
+    const actorId = this._kdActorPhotoModalId;
+    const input = document.getElementById('kdActorPhotoUrlInput');
+    const statusEl = document.getElementById('kdActorPhotoPreviewStatus');
+    if (!actorId) return;
+
+    // 1. Если выбран или вставлен (Ctrl+V) новый файл — сохраняем оригинал в IndexedDB + кадрирование
+    if (this._kdActorModalPendingFile) {
+      const file = this._kdActorModalPendingFile;
+      const crop = this._buildModalCropToSave();
+      if (this._kdActorModalCrop && this._kdActorModalCrop.natW > 0) {
+        this._kdActorNaturalDims[actorId] = { w: this._kdActorModalCrop.natW, h: this._kdActorModalCrop.natH };
+      }
+
+      const commitFileUrl = (finalUrl, storeInLocalStorageFallback = false) => {
+        if (this.actorPhotoBlobUrls[actorId] && this.actorPhotoBlobUrls[actorId].startsWith('blob:') && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+          try { URL.revokeObjectURL(this.actorPhotoBlobUrls[actorId]); } catch (e) {}
+        }
+        if (!storeInLocalStorageFallback) {
+          this.actorPhotoBlobUrls[actorId] = finalUrl;
+        }
+        this.saveKDramaState(kd => {
+          const nextPhotos = { ...(kd.customActorPhotos || {}) };
+          if (storeInLocalStorageFallback) {
+            nextPhotos[actorId] = finalUrl;
+          } else {
+            delete nextPhotos[actorId];
+          }
+          return {
+            ...kd,
+            customActorPhotos: nextPhotos,
+            actorPhotoCrops: crop ? { ...(kd.actorPhotoCrops || {}), [actorId]: crop } : (kd.actorPhotoCrops || {})
+          };
+        });
+        this.closeKDramaActorPhotoModal();
+        this.showToast('✓ Фото и кадрирование сохранены в оригинальном качестве');
+        this.renderKDramaSection();
+      };
+
+      try {
+        if (typeof indexedDB !== 'undefined') {
+          await ActorPhotoDB.put(actorId, file);
+          const objUrl = (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') ? URL.createObjectURL(file) : '';
+          if (objUrl) {
+            commitFileUrl(objUrl, false);
+            return;
+          }
+        }
+      } catch (e) {}
+
+      if (typeof FileReader !== 'undefined') {
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          const dataUrl = ev.target && ev.target.result;
+          if (!dataUrl) return;
+          try {
+            if (typeof indexedDB !== 'undefined') {
+              await ActorPhotoDB.put(actorId, dataUrl);
+              commitFileUrl(dataUrl, false);
+              return;
+            }
+          } catch (err) {}
+          commitFileUrl(dataUrl, true);
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+    }
+
+    // 2. Если пользователь ввёл/изменил URL
+    const rawVal = input ? (input.value || '').trim() : '';
+    const urlChanged = Boolean(rawVal && rawVal !== this._kdActorInitialUrl);
+    if (urlChanged || (this._kdActorUrlCheck && this._kdActorUrlCheck.isNewSource)) {
+      const { url, validScheme } = resolveActorPhotoUrl(rawVal);
+      if (!url || !validScheme) {
+        this.showToast('Введите корректный URL изображения или выберите файл');
+        return;
+      }
+      if (this._kdActorUrlCheck && this._kdActorUrlCheck.url === url && this._kdActorUrlCheck.status === 'error') {
+        this.showToast('⚠️ Эта ссылка не является картинкой или недоступна');
+        return;
+      }
+      if (this._kdActorUrlCheck && this._kdActorUrlCheck.url === url && this._kdActorUrlCheck.status === 'valid') {
+        this._persistVerifiedActorPhotoUrl(actorId, url);
+        return;
+      }
+      if (typeof Image === 'undefined') {
+        this._persistVerifiedActorPhotoUrl(actorId, url);
+        return;
+      }
+      if (statusEl) {
+        statusEl.className = 'kd-actor-preview-status';
+        statusEl.textContent = '⏳ Проверяем ссылку перед сохранением...';
+      }
+      const probe = new Image();
+      probe.referrerPolicy = 'no-referrer';
+      probe.onload = () => {
+        if (this._kdActorModalCrop && probe.naturalWidth > 0) {
+          this._kdActorModalCrop.natW = probe.naturalWidth;
+          this._kdActorModalCrop.natH = probe.naturalHeight;
+        }
+        this._persistVerifiedActorPhotoUrl(actorId, url);
+      };
+      probe.onerror = () => {
+        this._kdActorUrlCheck = { url, status: 'error', extractedFromGoogle: false, isNewSource: true };
+        if (statusEl) {
+          statusEl.className = 'kd-actor-preview-status is-error';
+          statusEl.textContent = '⚠️ Ссылка не открывается как картинка — не сохранено. Вставьте прямую ссылку или файл.';
+        }
+        this.showToast('⚠️ Ссылка не является картинкой или заблокирована');
+      };
+      probe.src = url;
+      return;
+    }
+
+    // 3. Пользователь просто подправил кадрирование текущего фото (включая assets/actors, IndexedDB, preview.redd.it)
+    const crop = this._buildModalCropToSave();
+    if (this._kdActorModalCrop && this._kdActorModalCrop.natW > 0) {
+      this._kdActorNaturalDims[actorId] = { w: this._kdActorModalCrop.natW, h: this._kdActorModalCrop.natH };
+    }
+    this.saveKDramaState(kd => ({
+      ...kd,
+      actorPhotoCrops: crop ? { ...(kd.actorPhotoCrops || {}), [actorId]: crop } : (kd.actorPhotoCrops || {})
+    }));
+    this.closeKDramaActorPhotoModal();
+    this.showToast('✓ Кадрирование сохранено');
     this.renderKDramaSection();
   }
 
   saveKDramaActorPhotoUrl() {
-    const actorId = this._kdActorPhotoModalId;
-    const input = document.getElementById('kdActorPhotoUrlInput');
-    const statusEl = document.getElementById('kdActorPhotoPreviewStatus');
-    if (!actorId || !input) return;
-
-    const { url, validScheme } = resolveActorPhotoUrl(input.value);
-    if (!url || !validScheme) {
-      this.showToast('Введите корректный URL изображения или выберите файл');
-      return;
-    }
-
-    if (this._kdActorUrlCheck && this._kdActorUrlCheck.url === url && this._kdActorUrlCheck.status === 'error') {
-      this.showToast('⚠️ Эта ссылка не является картинкой или недоступна');
-      return;
-    }
-
-    if (this._kdActorUrlCheck && this._kdActorUrlCheck.url === url && this._kdActorUrlCheck.status === 'valid') {
-      this._persistVerifiedActorPhotoUrl(actorId, url);
-      return;
-    }
-
-    if (typeof Image === 'undefined') {
-      this._persistVerifiedActorPhotoUrl(actorId, url);
-      return;
-    }
-
-    if (statusEl) {
-      statusEl.className = 'kd-actor-preview-status';
-      statusEl.textContent = '⏳ Проверяем ссылку перед сохранением...';
-    }
-    const probe = new Image();
-    probe.referrerPolicy = 'no-referrer';
-    probe.onload = () => {
-      this._persistVerifiedActorPhotoUrl(actorId, url);
-    };
-    probe.onerror = () => {
-      this._kdActorUrlCheck = { url, status: 'error', extractedFromGoogle: false };
-      if (statusEl) {
-        statusEl.className = 'kd-actor-preview-status is-error';
-        statusEl.textContent = '⚠️ Ссылка не открывается как картинка — не сохранено. Вставьте прямую ссылку или файл.';
-      }
-      this.showToast('⚠️ Ссылка не является картинкой или заблокирована');
-    };
-    probe.src = url;
+    return this.saveKDramaActorPhotoModal();
   }
 
   async handleKDramaActorPhotoFile(file) {
@@ -12727,55 +13271,46 @@ class DiaryApp {
       return;
     }
 
-    const applyBlobUrl = (urlOrBlobUrl) => {
-      if (this.actorPhotoBlobUrls[actorId] && this.actorPhotoBlobUrls[actorId].startsWith('blob:') && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
-        try { URL.revokeObjectURL(this.actorPhotoBlobUrls[actorId]); } catch (e) {}
+    this._kdActorModalPendingFile = file;
+    this._kdActorUrlCheck = { url: '', status: 'idle', extractedFromGoogle: false, isNewSource: false };
+    if (this._kdActorModalCrop) {
+      this._kdActorModalCrop.zoom = 100;
+      this._kdActorModalCrop.x = 0;
+      this._kdActorModalCrop.y = 0;
+      this._kdActorModalCrop.hasSavedCrop = false;
+    }
+
+    const loadPreviewUrl = (previewUrl) => {
+      const imgEl = document.getElementById('kdActorPhotoPreviewImg');
+      const fbEl = document.getElementById('kdActorPhotoPreviewFallback');
+      const statusEl = document.getElementById('kdActorPhotoPreviewStatus');
+      if (imgEl) {
+        imgEl.style.display = 'block';
+        if (fbEl) fbEl.style.display = 'none';
+        imgEl.src = previewUrl;
       }
-      this.actorPhotoBlobUrls[actorId] = urlOrBlobUrl;
-      this.saveKDramaState(kd => {
-        const next = { ...(kd.customActorPhotos || {}) };
-        delete next[actorId];
-        return { ...kd, customActorPhotos: next };
-      });
-      this.closeKDramaActorPhotoModal();
-      this.showToast('📷 Фото сохранено в оригинальном качестве');
-      this.renderKDramaSection();
+      if (statusEl) {
+        statusEl.className = 'kd-actor-preview-status is-valid';
+        statusEl.textContent = '✅ Файл загружен в область кадрирования — выберите кадр и нажмите «Сохранить»';
+      }
     };
 
-    try {
-      if (typeof indexedDB !== 'undefined') {
-        await ActorPhotoDB.put(actorId, file);
-        const objUrl = (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function')
-          ? URL.createObjectURL(file)
-          : '';
-        if (objUrl) {
-          applyBlobUrl(objUrl);
-          return;
-        }
+    if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+      if (this._kdActorPendingBlobUrl && typeof URL.revokeObjectURL === 'function') {
+        try { URL.revokeObjectURL(this._kdActorPendingBlobUrl); } catch (e) {}
       }
-    } catch (e) {
-      // Fallback ниже если IndexedDB недоступен
+      const objUrl = URL.createObjectURL(file);
+      this._kdActorPendingBlobUrl = objUrl;
+      loadPreviewUrl(objUrl);
+      return;
     }
 
     if (typeof FileReader !== 'undefined') {
       const reader = new FileReader();
-      reader.onload = async (ev) => {
-        const dataUrl = ev.target && ev.target.result;
-        if (!dataUrl) return;
-        try {
-          if (typeof indexedDB !== 'undefined') {
-            await ActorPhotoDB.put(actorId, dataUrl);
-            applyBlobUrl(dataUrl);
-            return;
-          }
-        } catch (err) {}
-        this.saveKDramaState(kd => ({
-          ...kd,
-          customActorPhotos: { ...(kd.customActorPhotos || {}), [actorId]: dataUrl }
-        }));
-        this.closeKDramaActorPhotoModal();
-        this.showToast('📷 Фото сохранено');
-        this.renderKDramaSection();
+      reader.onload = (ev) => {
+        if (ev.target && ev.target.result) {
+          loadPreviewUrl(ev.target.result);
+        }
       };
       reader.readAsDataURL(file);
     }
@@ -12790,14 +13325,17 @@ class DiaryApp {
       }
       delete this.actorPhotoBlobUrls[actorId];
     }
+    delete this._kdActorNaturalDims[actorId];
     await ActorPhotoDB.delete(actorId);
     this.saveKDramaState(kd => {
-      const next = { ...(kd.customActorPhotos || {}) };
-      delete next[actorId];
-      return { ...kd, customActorPhotos: next };
+      const nextPhotos = { ...(kd.customActorPhotos || {}) };
+      delete nextPhotos[actorId];
+      const nextCrops = { ...(kd.actorPhotoCrops || {}) };
+      delete nextCrops[actorId];
+      return { ...kd, customActorPhotos: nextPhotos, actorPhotoCrops: nextCrops };
     });
     this.closeKDramaActorPhotoModal();
-    this.showToast('↩ Фото сброшено к стандартному портрету');
+    this.showToast('↩ Фото и обрезка сброшены к стандартному портрету');
     this.renderKDramaSection();
   }
 
@@ -12806,7 +13344,8 @@ class DiaryApp {
     let changed = false;
     const filter = this.kDramaActorGenderFilter || 'all';
     this.saveKDramaState(kd => {
-      const order = Array.isArray(kd.actorsOrder) ? [...kd.actorsOrder] : KDRAMA_ACTORS.map(a => a.id);
+      const { allActors, byId: actorsById } = this.getKDramaActorsCatalog(kd);
+      const order = Array.isArray(kd.actorsOrder) ? [...kd.actorsOrder] : allActors.map(a => a.id);
       if (filter === 'all') {
         const fromIdx = order.indexOf(fromId);
         const targetIdx = order.indexOf(targetId);
@@ -12822,7 +13361,7 @@ class DiaryApp {
       const slots = [];
       const subsetIds = [];
       order.forEach((id, idx) => {
-        const actor = KDRAMA_ACTORS_BY_ID[id];
+        const actor = actorsById[id];
         if (actor && actor.gender === filter) {
           slots.push(idx);
           subsetIds.push(id);
@@ -13329,7 +13868,7 @@ class DiaryApp {
         <details class="kd-actor-picker-details">
           <summary>🎭 Актёры из «Мои актёры» (необязательно)</summary>
           <div class="kd-actor-picker-list">
-            ${KDRAMA_ACTORS.map(a => `
+            ${this.getKDramaActorsCatalog().allActors.map(a => `
               <label class="kd-actor-picker-item">
                 <input type="checkbox" class="hw-checkbox" name="kdAddActor" value="${a.id}" />
                 <span>${this.escapeHtml(a.nameRu)}</span>
@@ -13399,8 +13938,9 @@ class DiaryApp {
     const actors = [];
     const formEl = document.getElementById('kdAddTitleForm');
     if (formEl && typeof formEl.querySelectorAll === 'function') {
+      const actorsById = this.getKDramaActorsCatalog().byId;
       formEl.querySelectorAll('input[name="kdAddActor"]:checked').forEach(cb => {
-        if (cb.value && KDRAMA_ACTORS_BY_ID[cb.value]) actors.push(cb.value);
+        if (cb.value && actorsById[cb.value]) actors.push(cb.value);
       });
     }
 
@@ -13621,11 +14161,495 @@ class DiaryApp {
     `;
   }
 
+  openKDramaActorFormModal(actorId = null) {
+    const kd = this.getKDramaState();
+    const actor = actorId ? this.getKDramaActorById(actorId, kd) : null;
+    const isEdit = Boolean(actor);
+    const modal = document.getElementById('kdActorFormModal');
+    const body = document.getElementById('kdActorFormModalBody');
+    const titleEl = document.getElementById('kdActorFormModalTitle');
+    const subEl = document.getElementById('kdActorFormModalSubtitle');
+    if (!modal || !body) return;
+
+    const { allItems } = this.getKDramaCatalogMap(kd);
+    const selectedTitleIds = new Set();
+    if (isEdit) {
+      allItems.forEach(item => {
+        if (this.getKDramaItemActors(item, kd).includes(actor.id)) {
+          selectedTitleIds.add(item.id);
+        }
+      });
+    }
+
+    this._kdActorFormState = {
+      actorId: isEdit ? actor.id : null,
+      isEdit,
+      isBuiltInEdit: Boolean(isEdit && !actor.isCustom),
+      gender: (actor && actor.gender === 'female') ? 'female' : (this.kDramaActorGenderFilter === 'female' ? 'female' : 'male'),
+      selectedTitleIds,
+      autoMatchedIds: new Set(),
+      manualTouched: isEdit,
+      searchQuery: ''
+    };
+    if (this._kdActorAutoSearchTimer) {
+      clearTimeout(this._kdActorAutoSearchTimer);
+      this._kdActorAutoSearchTimer = null;
+    }
+
+    if (titleEl) {
+      titleEl.textContent = isEdit
+        ? (actor.isCustom ? `Редактировать: ${actor.nameRu}` : `Привязанные дорамы: ${actor.nameRu}`)
+        : 'Добавить актёра / актрису';
+    }
+    if (subEl) {
+      subEl.textContent = isEdit
+        ? (actor.isCustom ? 'Измените анкету или отмеченные дорамы и фильмы' : 'Отметьте дорамы и фильмы для этого актёра (или запустите автопоиск)')
+        : 'Автозодиак по дате рождения + автопоиск дорам через Wikipedia';
+    }
+
+    const countries = ['Южная Корея', 'Япония', 'Таиланд', 'Китай'];
+    const curGender = this._kdActorFormState.gender;
+    const lockBio = Boolean(isEdit && !actor.isCustom);
+
+    body.innerHTML = `
+      <form id="kdActorForm" class="kd-add-form" onsubmit="app.submitKDramaActorForm(event)">
+        ${!lockBio ? `
+          <div class="kd-actor-form-field">
+            <span class="kd-actor-form-label">Пол *</span>
+            <div class="kd-type-switch" role="group" aria-label="Пол актёра">
+              <button type="button" id="kdActorGenderMaleBtn" class="kd-type-opt ${curGender === 'male' ? 'active' : ''}" onclick="app.setKDramaActorFormGender('male')">👨 Male</button>
+              <button type="button" id="kdActorGenderFemaleBtn" class="kd-type-opt ${curGender === 'female' ? 'active' : ''}" onclick="app.setKDramaActorFormGender('female')">👩 Female</button>
+            </div>
+          </div>
+
+          <div class="kd-form-grid-2">
+            <div class="kd-actor-form-field">
+              <label class="kd-actor-form-label" for="kdActorFormNameRu">Имя на русском *</label>
+              <input type="text" id="kdActorFormNameRu" class="ss-inline-input" required placeholder="Например: Сон Кан" value="${isEdit ? this.escapeHtml(actor.nameRu) : ''}" />
+            </div>
+            <div class="kd-actor-form-field">
+              <label class="kd-actor-form-label" for="kdActorFormNameEn">Имя на английском *</label>
+              <input type="text" id="kdActorFormNameEn" class="ss-inline-input" required placeholder="Например: Song Kang" value="${isEdit ? this.escapeHtml(actor.nameEn) : ''}" oninput="app.onKDramaActorNameEnInput(this.value)" />
+            </div>
+          </div>
+
+          <div class="kd-form-grid-2">
+            <div class="kd-actor-form-field">
+              <label class="kd-actor-form-label" for="kdActorFormBirth">ДР (DD.MM.YYYY)</label>
+              <input type="text" id="kdActorFormBirth" class="ss-inline-input" placeholder="23.04.1994" value="${isEdit && actor.birth !== '—' ? this.escapeHtml(actor.birth) : ''}" oninput="app.onKDramaActorBirthInput(this.value)" />
+            </div>
+            <div class="kd-actor-form-field">
+              <label class="kd-actor-form-label" for="kdActorFormZodiac">Зодиак (авто по ДР)</label>
+              <input type="text" id="kdActorFormZodiac" class="ss-inline-input" placeholder="Собака, Телец" value="${isEdit && actor.zodiac !== '—' ? this.escapeHtml(actor.zodiac) : ''}" />
+            </div>
+          </div>
+
+          <div class="kd-form-grid-2">
+            <div class="kd-actor-form-field">
+              <label class="kd-actor-form-label" for="kdActorFormHeight">Рост</label>
+              <input type="text" id="kdActorFormHeight" class="ss-inline-input" placeholder="186 или 186 см" value="${isEdit && actor.height !== '—' ? this.escapeHtml(actor.height) : ''}" />
+            </div>
+            <div class="kd-actor-form-field">
+              <label class="kd-actor-form-label" for="kdActorFormCountry">Страна</label>
+              <input type="text" id="kdActorFormCountry" class="ss-inline-input" value="${isEdit ? this.escapeHtml(actor.country) : 'Южная Корея'}" placeholder="Южная Корея" />
+              <div class="kd-country-chips">
+                ${countries.map(c => `<button type="button" class="kd-country-chip" onclick="app.setKDramaActorFormCountry('${c}')">${c}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="kd-title-picker-box">
+          <div class="kd-auto-search-row">
+            <span class="kd-actor-form-label">Дорамы и фильмы из моего списка</span>
+            <button type="button" class="kd-auto-search-btn" onclick="app.runKDramaActorAutoSearch()">✨ Автопоиск по моим дорамам</button>
+          </div>
+          <div id="kdActorAutoSearchStatus" style="font-size: 11.5px; color: var(--text-muted);">
+            ${isEdit ? 'Можно отметить/снять любые дорамы или запустить автопоиск по Википедии' : 'Введите английское имя и нажмите «Автопоиск», либо выберите вручную'}
+          </div>
+          <input type="text" id="kdActorTitleSearchInput" class="ss-inline-input" placeholder="Поиск среди моих дорам и фильмов..." oninput="app.onKDramaActorTitleSearch(this.value)" />
+          <div id="kdActorTitlePickerList" class="kd-title-picker-list"></div>
+        </div>
+
+        <div class="modal-footer" style="padding: 6px 0 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <div>
+            ${isEdit && actor.isCustom ? `<button type="button" class="kd-icon-btn is-danger" onclick="app.deleteKDramaCustomActor('${actor.id}', true)">🗑 Удалить актёра</button>` : ''}
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="kd-action-btn" onclick="app.closeKDramaActorFormModal()">Отмена</button>
+            <button type="submit" class="btn-primary-modal">${isEdit ? 'Сохранить изменения' : 'Добавить актёра'}</button>
+          </div>
+        </div>
+      </form>
+    `;
+    modal.style.display = 'flex';
+    this.renderKDramaActorTitlePickerList();
+  }
+
+  closeKDramaActorFormModal() {
+    if (this._kdActorAutoSearchTimer) {
+      clearTimeout(this._kdActorAutoSearchTimer);
+      this._kdActorAutoSearchTimer = null;
+    }
+    const modal = document.getElementById('kdActorFormModal');
+    if (modal) modal.style.display = 'none';
+    this._kdActorFormState = null;
+  }
+
+  setKDramaActorFormGender(gender) {
+    if (!this._kdActorFormState) return;
+    this._kdActorFormState.gender = gender === 'female' ? 'female' : 'male';
+    const mBtn = document.getElementById('kdActorGenderMaleBtn');
+    const fBtn = document.getElementById('kdActorGenderFemaleBtn');
+    if (mBtn) mBtn.classList.toggle('active', this._kdActorFormState.gender === 'male');
+    if (fBtn) fBtn.classList.toggle('active', this._kdActorFormState.gender === 'female');
+  }
+
+  setKDramaActorFormCountry(country) {
+    const inp = document.getElementById('kdActorFormCountry');
+    if (inp) inp.value = country;
+  }
+
+  onKDramaActorBirthInput(val) {
+    const zInp = document.getElementById('kdActorFormZodiac');
+    if (!zInp) return;
+    const computed = computeZodiacFromBirth(val);
+    if (computed) {
+      zInp.value = computed;
+    }
+  }
+
+  onKDramaActorNameEnInput(val) {
+    if (!this._kdActorFormState || this._kdActorFormState.isEdit || this._kdActorFormState.manualTouched) return;
+    if (this._kdActorAutoSearchTimer) clearTimeout(this._kdActorAutoSearchTimer);
+    const trimmed = String(val || '').trim();
+    if (trimmed.length < 4) return;
+    this._kdActorAutoSearchTimer = setTimeout(() => {
+      if (this._kdActorFormState && !this._kdActorFormState.manualTouched) {
+        this.runKDramaActorAutoSearch(true);
+      }
+    }, 650);
+  }
+
+  onKDramaActorTitleSearch(query) {
+    if (!this._kdActorFormState) return;
+    this._kdActorFormState.searchQuery = String(query || '').trim().toLowerCase();
+    this.renderKDramaActorTitlePickerList();
+  }
+
+  toggleKDramaActorFormTitle(titleId, checked) {
+    if (!this._kdActorFormState) return;
+    this._kdActorFormState.manualTouched = true;
+    if (checked) {
+      this._kdActorFormState.selectedTitleIds.add(titleId);
+    } else {
+      this._kdActorFormState.selectedTitleIds.delete(titleId);
+    }
+  }
+
+  renderKDramaActorTitlePickerList() {
+    const listEl = document.getElementById('kdActorTitlePickerList');
+    if (!listEl || !this._kdActorFormState) return;
+
+    const kd = this.getKDramaState();
+    const { allItems } = this.getKDramaCatalogMap(kd);
+    const q = this._kdActorFormState.searchQuery || '';
+    const autoSet = this._kdActorFormState.autoMatchedIds;
+    const selSet = this._kdActorFormState.selectedTitleIds;
+
+    const statusBadgeText = (item) => {
+      const rt = this.getKDramaItemRuntime(item, kd);
+      if (rt.status === 'watched') return 'Просмотрено';
+      if (rt.status === 'dropped') return 'Брошено';
+      if (rt.inProgress || rt.watched > 0) return 'Смотрю';
+      return 'На потом';
+    };
+
+    const filtered = allItems.filter(item => {
+      if (!q) return true;
+      return item.titleRu.toLowerCase().includes(q) || item.titleEn.toLowerCase().includes(q);
+    });
+
+    // Поднимаем автонайденные и отмеченные наверх списка
+    filtered.sort((a, b) => {
+      const aAuto = autoSet.has(a.id) ? 2 : (selSet.has(a.id) ? 1 : 0);
+      const bAuto = autoSet.has(b.id) ? 2 : (selSet.has(b.id) ? 1 : 0);
+      return bAuto - aAuto;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div style="padding: 10px; text-align: center; font-size: 12px; color: var(--text-muted);">Совпадений не найдено</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(item => {
+      const isChecked = selSet.has(item.id);
+      const isAuto = autoSet.has(item.id);
+      const stLabel = statusBadgeText(item);
+      return `
+        <label class="kd-title-picker-item">
+          <span class="kd-title-picker-left">
+            <input type="checkbox" class="hw-checkbox" ${isChecked ? 'checked' : ''} onchange="app.toggleKDramaActorFormTitle('${item.id}', this.checked)" />
+            <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${this.escapeHtml(item.titleRu)} (${this.escapeHtml(item.titleEn)})">
+              <strong>${this.escapeHtml(item.titleRu)}</strong> <span class="kpi-sub">(${this.escapeHtml(item.titleEn)})</span>
+            </span>
+          </span>
+          <span class="kd-title-picker-right">
+            ${isAuto ? `<span class="kd-auto-badge">Автонайдено</span>` : ''}
+            <span class="kd-badge">${stLabel}</span>
+          </span>
+        </label>
+      `;
+    }).join('');
+  }
+
+  async fetchWikipediaArticleExtract(lang, query) {
+    if (typeof fetch !== 'function' || !query) return '';
+    const base = `https://${lang}.wikipedia.org/w/api.php`;
+    const searchUrl = `${base}?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=3&format=json&origin=*`;
+    const sRes = await fetch(searchUrl);
+    if (!sRes.ok) return '';
+    const sJson = await sRes.json();
+    const hits = (sJson && sJson.query && sJson.query.search) || [];
+    if (!hits.length) return '';
+
+    const preferred = hits.find(h => /actor|actress|singer|актёр|актриса|певец|певица|filmography|south korean/i.test(h.snippet || '')) || hits[0];
+    const pageTitle = preferred && preferred.title;
+    if (!pageTitle) return '';
+
+    const extractUrl = `${base}?action=query&prop=extracts|revisions&explaintext=1&rvprop=content&rvslots=main&formatversion=2&titles=${encodeURIComponent(pageTitle)}&redirects=1&format=json&origin=*`;
+    const pRes = await fetch(extractUrl);
+    if (!pRes.ok) return '';
+    const pJson = await pRes.json();
+    const page = pJson && pJson.query && pJson.query.pages && pJson.query.pages[0];
+    if (!page || page.missing) return '';
+    const extractText = page.extract || '';
+    const revContent = (page.revisions && page.revisions[0] && page.revisions[0].slots && page.revisions[0].slots.main && page.revisions[0].slots.main.content) || '';
+    return `${extractText}\n${revContent}`;
+  }
+
+  async runKDramaActorAutoSearch(isAuto = false) {
+    if (!this._kdActorFormState) return;
+    const statusEl = document.getElementById('kdActorAutoSearchStatus');
+    const nameEnInput = document.getElementById('kdActorFormNameEn');
+    const nameRuInput = document.getElementById('kdActorFormNameRu');
+
+    let nameEn = nameEnInput ? (nameEnInput.value || '').trim() : '';
+    let nameRu = nameRuInput ? (nameRuInput.value || '').trim() : '';
+    if ((!nameEn && !nameRu) && this._kdActorFormState.actorId) {
+      const existing = this.getKDramaActorById(this._kdActorFormState.actorId);
+      if (existing) {
+        nameEn = existing.nameEn || '';
+        nameRu = existing.nameRu || '';
+      }
+    }
+
+    if (!nameEn && !nameRu) {
+      if (!isAuto) this.showToast('Введите имя актёра на английском или русском');
+      return;
+    }
+
+    if (statusEl) statusEl.textContent = '⏳ Ищем фильмографию в Wikipedia...';
+
+    try {
+      const kd = this.getKDramaState();
+      const { allItems } = this.getKDramaCatalogMap(kd);
+      let articleText = '';
+
+      if (nameEn) {
+        articleText = await this.fetchWikipediaArticleExtract('en', nameEn);
+      }
+      let matched = matchActorWorksInArticle(articleText, allItems);
+
+      if (matched.size === 0 && nameRu) {
+        const ruText = await this.fetchWikipediaArticleExtract('ru', nameRu);
+        matched = matchActorWorksInArticle(ruText, allItems);
+      }
+
+      if (!this._kdActorFormState) return;
+      this._kdActorFormState.autoMatchedIds = matched;
+      matched.forEach(id => this._kdActorFormState.selectedTitleIds.add(id));
+
+      if (statusEl) {
+        statusEl.textContent = matched.size > 0
+          ? `✨ Найдено совпадений: ${matched.size} (отмечены и подняты наверх)`
+          : 'Автопоиск ничего не нашёл — выберите тайтлы вручную ниже';
+      }
+      this.renderKDramaActorTitlePickerList();
+    } catch (err) {
+      if (statusEl) {
+        statusEl.textContent = 'Не удалось подключиться к Википедии — выберите тайтлы вручную';
+      }
+    }
+  }
+
+  submitKDramaActorForm(e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    if (!this._kdActorFormState) return;
+
+    const st = this._kdActorFormState;
+    const kdCur = this.getKDramaState();
+    const { allItems } = this.getKDramaCatalogMap(kdCur);
+    const existingActor = st.actorId ? this.getKDramaActorById(st.actorId, kdCur) : null;
+
+    let actorId = st.actorId;
+    let updatedCustomActor = null;
+
+    if (!st.isBuiltInEdit) {
+      const nameRu = ((document.getElementById('kdActorFormNameRu') || {}).value || '').trim();
+      const nameEn = ((document.getElementById('kdActorFormNameEn') || {}).value || '').trim();
+      const rawBirth = ((document.getElementById('kdActorFormBirth') || {}).value || '').trim();
+      const parsedBirth = parseActorBirthParts(rawBirth);
+      const birth = parsedBirth ? parsedBirth.formatted : (rawBirth || '—');
+      let zodiac = ((document.getElementById('kdActorFormZodiac') || {}).value || '').trim();
+      if (!zodiac && parsedBirth) {
+        zodiac = computeZodiacFromBirth(parsedBirth.formatted);
+      }
+      const rawHeight = ((document.getElementById('kdActorFormHeight') || {}).value || '').trim();
+      const height = formatActorHeight(rawHeight);
+      const country = ((document.getElementById('kdActorFormCountry') || {}).value || 'Южная Корея').trim() || 'Южная Корея';
+
+      if (!nameRu || !nameEn) {
+        this.showToast('Введите имя актёра на русском и английском');
+        return;
+      }
+
+      if (!actorId) {
+        actorId = `ka_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      }
+      updatedCustomActor = {
+        id: actorId,
+        isCustom: true,
+        gender: st.gender === 'female' ? 'female' : 'male',
+        photo: (existingActor && existingActor.photo) || '',
+        nameRu,
+        nameEn,
+        birth,
+        zodiac: zodiac || '—',
+        height,
+        country
+      };
+    }
+
+    const selectedSet = st.selectedTitleIds;
+
+    this.saveKDramaState(kd => {
+      let nextCustomActors = Array.isArray(kd.customActors) ? [...kd.customActors] : [];
+      let nextActorsOrder = Array.isArray(kd.actorsOrder) ? [...kd.actorsOrder] : this.getKDramaActorsCatalog(kd).allActors.map(a => a.id);
+
+      if (updatedCustomActor) {
+        const idx = nextCustomActors.findIndex(a => a.id === actorId);
+        if (idx >= 0) {
+          nextCustomActors[idx] = updatedCustomActor;
+        } else {
+          nextCustomActors.push(updatedCustomActor);
+        }
+        if (!nextActorsOrder.includes(actorId)) {
+          nextActorsOrder.push(actorId);
+        }
+      }
+
+      const nextCustomLinks = { ...(kd.customActorLinks || {}) };
+      const nextRemovedLinks = { ...(kd.removedActorLinks || {}) };
+
+      allItems.forEach(item => {
+        const inBase = Array.isArray(item.actors) && item.actors.includes(actorId);
+        const want = selectedSet.has(item.id);
+        const curAdded = new Set(Array.isArray(nextCustomLinks[item.id]) ? nextCustomLinks[item.id] : []);
+        const curRemoved = new Set(Array.isArray(nextRemovedLinks[item.id]) ? nextRemovedLinks[item.id] : []);
+
+        if (want) {
+          curRemoved.delete(actorId);
+          if (!inBase) curAdded.add(actorId);
+        } else {
+          curAdded.delete(actorId);
+          if (inBase) curRemoved.add(actorId);
+        }
+
+        if (curAdded.size > 0) nextCustomLinks[item.id] = Array.from(curAdded);
+        else delete nextCustomLinks[item.id];
+
+        if (curRemoved.size > 0) nextRemovedLinks[item.id] = Array.from(curRemoved);
+        else delete nextRemovedLinks[item.id];
+      });
+
+      return {
+        ...kd,
+        customActors: nextCustomActors,
+        actorsOrder: nextActorsOrder,
+        customActorLinks: nextCustomLinks,
+        removedActorLinks: nextRemovedLinks
+      };
+    });
+
+    const toastName = updatedCustomActor ? updatedCustomActor.nameRu : (existingActor ? existingActor.nameRu : '');
+    this.closeKDramaActorFormModal();
+    this.showToast(st.isEdit ? `✓ Анкета обновлена: ${toastName}` : `➕ Актёр добавлен: ${toastName}`);
+    this.renderKDramaSection();
+  }
+
+  async deleteKDramaCustomActor(actorId, fromModal = false) {
+    const kdCur = this.getKDramaState();
+    const actor = this.getKDramaActorById(actorId, kdCur);
+    if (!actor || !actor.isCustom) return;
+    if (typeof confirm === 'function' && !confirm(`Удалить «${actor.nameRu}» из «Мои актёры»?`)) {
+      return;
+    }
+
+    if (this.actorPhotoBlobUrls && this.actorPhotoBlobUrls[actorId]) {
+      if (this.actorPhotoBlobUrls[actorId].startsWith('blob:') && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+        try { URL.revokeObjectURL(this.actorPhotoBlobUrls[actorId]); } catch (e) {}
+      }
+      delete this.actorPhotoBlobUrls[actorId];
+    }
+    delete this._kdActorNaturalDims[actorId];
+    await ActorPhotoDB.delete(actorId);
+
+    this.saveKDramaState(kd => {
+      const nextCustomActors = (kd.customActors || []).filter(a => a.id !== actorId);
+      const nextOrder = (kd.actorsOrder || []).filter(id => id !== actorId);
+      const nextPhotos = { ...(kd.customActorPhotos || {}) };
+      delete nextPhotos[actorId];
+      const nextCrops = { ...(kd.actorPhotoCrops || {}) };
+      delete nextCrops[actorId];
+
+      const cleanLinkMap = (m) => {
+        const out = {};
+        Object.entries(m || {}).forEach(([tid, arr]) => {
+          const filtered = (arr || []).filter(aid => aid !== actorId);
+          if (filtered.length) out[tid] = filtered;
+        });
+        return out;
+      };
+
+      const nextCustomItems = (kd.customItems || []).map(item => ({
+        ...item,
+        actors: (item.actors || []).filter(aid => aid !== actorId)
+      }));
+
+      return {
+        ...kd,
+        customActors: nextCustomActors,
+        customItems: nextCustomItems,
+        actorsOrder: nextOrder,
+        customActorPhotos: nextPhotos,
+        actorPhotoCrops: nextCrops,
+        customActorLinks: cleanLinkMap(kd.customActorLinks),
+        removedActorLinks: cleanLinkMap(kd.removedActorLinks)
+      };
+    });
+
+    if (fromModal) this.closeKDramaActorFormModal();
+    this.showToast(`🗑 Актёр удалён: ${actor.nameRu}`);
+    this.renderKDramaSection();
+  }
+
   renderKDramaActorsTabHtml(watchedItems, runtimeMap, kDramaState) {
+    const { allActors, byId: actorsById } = this.getKDramaActorsCatalog(kDramaState);
     const actorsOrder = (kDramaState && Array.isArray(kDramaState.actorsOrder))
       ? kDramaState.actorsOrder
-      : KDRAMA_ACTORS.map(a => a.id);
-    const orderedActors = actorsOrder.map(id => KDRAMA_ACTORS_BY_ID[id]).filter(Boolean);
+      : allActors.map(a => a.id);
+    const orderedActors = actorsOrder.map(id => actorsById[id]).filter(Boolean);
     const maleCount = orderedActors.filter(a => a.gender === 'male').length;
     const femaleCount = orderedActors.filter(a => a.gender === 'female').length;
     const genderFilter = this.kDramaActorGenderFilter || 'all';
@@ -13645,23 +14669,36 @@ class DiaryApp {
               ${this.escapeHtml(p.label)}
             </button>
           `).join('')}
+          <button type="button" class="kd-add-btn" onclick="app.openKDramaActorFormModal()">+ Добавить</button>
         </div>
         ${filteredActors.length > 1 ? `<span class="kpi-sub">⠿ Перетащите карточку (или удерживайте на телефоне), чтобы изменить порядок</span>` : ''}
       </div>
 
       <div class="kd-actors-grid" id="kdActorsGrid" aria-label="Карточки актёров">
         ${filteredActors.map(actor => {
-          const actorWatched = watchedItems.filter(item => Array.isArray(item.actors) && item.actors.includes(actor.id));
+          const actorWatched = watchedItems.filter(item => this.getKDramaItemActors(item, kDramaState).includes(actor.id));
           const photoMeta = this.getActorPhotoSrc(actor, kDramaState);
           const initials = this.getKDramaActorInitials(actor);
+          const savedCrop = (kDramaState && kDramaState.actorPhotoCrops && kDramaState.actorPhotoCrops[actor.id]) || null;
+          const cachedDim = this._kdActorNaturalDims && this._kdActorNaturalDims[actor.id];
+          let imgCropClass = '';
+          let imgCropStyle = '';
+          if (savedCrop && cachedDim && cachedDim.w > 0 && cachedDim.h > 0) {
+            const g = this.computeKDramaCropGeometry(cachedDim.w, cachedDim.h, savedCrop);
+            imgCropClass = ' has-crop';
+            imgCropStyle = ` style="width: ${g.widthPct.toFixed(4)}%; height: ${g.heightPct.toFixed(4)}%; left: ${g.leftPct.toFixed(4)}%; top: ${g.topPct.toFixed(4)}%;"`;
+          }
+          const hasPhotoSrc = Boolean(photoMeta && photoMeta.src);
           return `
             <article class="kd-actor-card" data-kd-actor-id="${actor.id}" draggable="true" data-kd-draggable="true">
               <div class="kd-actor-photo-wrap">
-                <img class="kd-actor-photo" referrerpolicy="no-referrer" src="${this.escapeHtml(photoMeta.src)}" alt="${this.escapeHtml(actor.nameRu)}" loading="lazy"
-                     onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
-                <div class="kd-actor-photo-fallback" style="display: none;">${this.escapeHtml(initials)}</div>
+                ${hasPhotoSrc ? `
+                  <img class="kd-actor-photo${imgCropClass}"${imgCropStyle} referrerpolicy="no-referrer" src="${this.escapeHtml(photoMeta.src)}" alt="${this.escapeHtml(actor.nameRu)}" loading="lazy"
+                       onload="app.applyKDramaCardImgCrop(this, '${actor.id}')"
+                       onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
+                ` : ''}
+                <div class="kd-actor-photo-fallback" style="display: ${hasPhotoSrc ? 'none' : 'flex'};">${this.escapeHtml(initials)}</div>
                 <span class="kd-drag-handle kd-actor-drag-overlay" title="Зажмите и перетащите для изменения порядка" aria-label="Перетащить актёра" onclick="event.stopPropagation()">⠿</span>
-                <button type="button" class="kd-actor-photo-btn" title="Сменить фото актёра" aria-label="Сменить фото ${this.escapeHtml(actor.nameRu)}" onclick="event.stopPropagation(); app.openKDramaActorPhotoModal('${actor.id}')">📷</button>
               </div>
 
               <div class="kd-actor-header">
@@ -13669,7 +14706,14 @@ class DiaryApp {
                   <div class="kd-title-ru">${this.escapeHtml(actor.nameRu)}</div>
                   <div class="kd-title-en">${this.escapeHtml(actor.nameEn)}</div>
                 </div>
-                <span class="kd-badge ${actorWatched.length > 0 ? 'is-drama' : ''}" style="flex-shrink: 0;">Просмотрено: ${actorWatched.length}</span>
+                <div class="kd-actor-header-right">
+                  <span class="kd-badge ${actorWatched.length > 0 ? 'is-drama' : ''}">Просмотрено: ${actorWatched.length}</span>
+                  <div class="kd-actor-btn-row">
+                    <button type="button" class="kd-edit-photo-btn" onclick="event.stopPropagation(); app.openKDramaActorPhotoModal('${actor.id}')">Edit a photo</button>
+                    <button type="button" class="kd-actor-mini-btn" title="Редактировать анкету и дорамы" aria-label="Редактировать ${this.escapeHtml(actor.nameRu)}" onclick="event.stopPropagation(); app.openKDramaActorFormModal('${actor.id}')">✎</button>
+                    ${actor.isCustom ? `<button type="button" class="kd-actor-mini-btn is-danger" title="Удалить актёра" aria-label="Удалить ${this.escapeHtml(actor.nameRu)}" onclick="event.stopPropagation(); app.deleteKDramaCustomActor('${actor.id}')">🗑</button>` : ''}
+                  </div>
+                </div>
               </div>
 
               <div class="kd-actor-bio-table">
@@ -13770,7 +14814,7 @@ class DiaryApp {
       { id: 'watchlist', icon: '📌', label: 'На потом', count: watchlistItems.length },
       { id: 'watching', icon: '▶️', label: 'Смотрю', count: watchingItems.length },
       { id: 'watched', icon: '✅', label: 'Просмотрено', count: watchedItems.length },
-      { id: 'actors', icon: '🎭', label: 'Мои актёры', count: KDRAMA_ACTORS.length },
+      { id: 'actors', icon: '🎭', label: 'Мои актёры', count: this.getKDramaActorsCatalog(kDramaState).allActors.length },
       { id: 'favorites', icon: '★', label: 'Избранное', count: favoriteItems.length },
       { id: 'dropped', icon: '⛔', label: 'Брошенные', count: droppedItems.length }
     ];
@@ -13910,7 +14954,16 @@ class DiaryApp {
     if (this.kDramaSubTab === 'watchlist') {
       this.bindKDramaCardDragAndDrop(container.querySelector('#kdWatchlistGrid'), '.kd-media-card', 'kdId', (from, to) => this.reorderKDramaWatchlist(from, to));
     } else if (this.kDramaSubTab === 'actors') {
-      this.bindKDramaCardDragAndDrop(container.querySelector('#kdActorsGrid'), '.kd-actor-card', 'kdActorId', (from, to) => this.reorderKDramaActors(from, to));
+      const actorsGrid = container.querySelector('#kdActorsGrid');
+      this.bindKDramaCardDragAndDrop(actorsGrid, '.kd-actor-card', 'kdActorId', (from, to) => this.reorderKDramaActors(from, to));
+      if (actorsGrid && typeof actorsGrid.querySelectorAll === 'function') {
+        actorsGrid.querySelectorAll('.kd-actor-card[data-kd-actor-id]').forEach(card => {
+          const img = card.querySelector('img.kd-actor-photo');
+          if (img && img.complete && img.naturalWidth > 0) {
+            this.applyKDramaCardImgCrop(img, card.dataset.kdActorId);
+          }
+        });
+      }
     }
   }
 
