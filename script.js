@@ -1311,32 +1311,244 @@ const KDRAMA_TASK_PRESETS = [
   "✍️ Своё задание ≤25 мин"
 ];
 
-const KDRAMA_CATALOG = [
-  // Приоритет 1 — смотреть первыми (старт с 11.01.2027)
-  { id: "kd_dear_x", title: "Dear X", episodes: 12, priority: 1 },
-  { id: "kd_perfect_crown", title: "Perfect Crown", episodes: 12, priority: 1 },
-  { id: "kd_resident_playbook", title: "Resident Playbook", episodes: 12, priority: 1 },
-  { id: "kd_my_demon", title: "My Demon", episodes: 16, priority: 1 },
-  { id: "kd_sweet_home", title: "Милый дом (Sweet Home S1–S3)", episodes: 28, priority: 1, partsNote: "S1: 1–10 • S2: 11–20 • S3: 21–28" },
-  { id: "kd_red_sky", title: "Lovers of the Red Sky", episodes: 16, priority: 1 },
-  { id: "kd_glory", title: "Слава (The Glory, ч. 1–2)", episodes: 16, priority: 1, partsNote: "ч. 1: 1–8 • ч. 2: 9–16" },
-  // Приоритет 2 — основная очередь
-  { id: "kd_moving", title: "В движении (Moving)", episodes: 20, priority: 2 },
-  { id: "kd_psycho", title: "Псих, но всё в порядке", episodes: 16, priority: 2 },
-  { id: "kd_undercover_love", title: "Любовь под прикрытием", episodes: 12, priority: 2 },
-  { id: "kd_recharge", title: "Подзаряди меня (Take Charge of My Heart / Recharge Me, 2026)", episodes: 10, priority: 2, rating: "~8.0" },
-  { id: "kd_soundtrack", title: "Саундтрек (Soundtrack)", episodes: 4, priority: 2 },
-  { id: "kd_family_choice", title: "Семья по выбору (Family by Choice, 2024)", episodes: 16, priority: 2, rating: "~8.2" },
-  { id: "kd_watermelon", title: "Мерцающий арбуз (Twinkling Watermelon, 2023)", episodes: 16, priority: 2, rating: "~8.9" },
-  { id: "kd_lovely_runner", title: "Хватай Сон-джэ и беги (Lovely Runner, 2024)", episodes: 16, priority: 2, rating: "~8.8" },
-  { id: "kd_2521", title: "Двадцать пять, двадцать один / 2521 (2022)", episodes: 16, priority: 2, rating: "~8.7" },
-  { id: "kd_dots", title: "Потомки солнца (Descendants of the Sun, 2016)", episodes: 16, priority: 2, rating: "~8.3" },
-  { id: "kd_kingdom", title: "Королевство (Kingdom, S1–S2)", episodes: 12, priority: 2, partsNote: "S1: 1–6 • S2: 7–12", rating: "~8.2" },
-  { id: "kd_shop_killers", title: "Магазин для убийц (A Shop for Killers, 2024)", episodes: 8, priority: 2, rating: "~8.1" },
-  { id: "kd_queen_mantis", title: "Богомол: Первородный грех (Queen Mantis, 2025)", episodes: 8, priority: 2, rating: "~8.1" },
-  { id: "kd_strangers_hell", title: "Незнакомцы из ада (Strangers from Hell, 2019)", episodes: 10, priority: 2, rating: "~8.1" },
-  { id: "kd_light_shop", title: "Магазин ламп (Light Shop, 2024)", episodes: 8, priority: 2, rating: "~8.0" }
+const KDRAMA_ACTORS = [
+  { id: "kim_seonho", nameRu: "Ким Сон Хо", nameEn: "Kim Seon-ho", birth: "08.05.1986", zodiac: "Тигр, Телец", height: "183 см", country: "Южная Корея" },
+  { id: "go_younjung", nameRu: "Го Юн Чжон", nameEn: "Go Youn-jung", birth: "22.04.1996", zodiac: "Крыса, Телец", height: "163 см", country: "Южная Корея" },
+  { id: "han_sohee", nameRu: "Хан Со Хи", nameEn: "Han So-hee", birth: "18.11.1993", zodiac: "Петух, Скорпион", height: "165 см", country: "Южная Корея" },
+  { id: "ahn_hyoseop", nameRu: "Ан Хё Соп", nameEn: "Ahn Hyo-seop", birth: "17.04.1995", zodiac: "Свинья, Овен", height: "188 см", country: "Южная Корея" },
+  { id: "kim_minkyu", nameRu: "Ким Мин Гю", nameEn: "Kim Min-kyu", birth: "25.12.1994", zodiac: "Собака, Козерог", height: "183 см", country: "Южная Корея" },
+  { id: "seol_inah", nameRu: "Соль Ин А", nameEn: "Seol In-ah", birth: "03.01.1996", zodiac: "Свинья, Козерог", height: "167 см", country: "Южная Корея" },
+  { id: "kim_sejeong", nameRu: "Ким Се Чжон", nameEn: "Kim Se-jeong", birth: "28.08.1996", zodiac: "Крыса, Дева", height: "164 см", country: "Южная Корея" },
+  { id: "kim_jisoo", nameRu: "Ким Джи Су", nameEn: "Kim Ji-soo", birth: "03.01.1995", zodiac: "Собака, Козерог", height: "162 см", country: "Южная Корея" },
+  { id: "seo_kangjoon", nameRu: "Со Кан Джун", nameEn: "Seo Kang-joon", birth: "12.10.1993", zodiac: "Петух, Весы", height: "183 см", country: "Южная Корея" },
+  { id: "lomon", nameRu: "Пак Соломон / Ломон", nameEn: "Lomon", birth: "11.11.1999", zodiac: "Кролик, Скорпион", height: "183 см", country: "Южная Корея" },
+  { id: "yoon_chanyoung", nameRu: "Юн Чхан Ён", nameEn: "Yoon Chan-young", birth: "25.04.2001", zodiac: "Змея, Телец", height: "177 см", country: "Южная Корея" },
+  { id: "park_jihoon", nameRu: "Пак Джи Хун", nameEn: "Park Ji-hoon", birth: "29.05.1999", zodiac: "Кролик, Близнецы", height: "173 см", country: "Южная Корея" },
+  { id: "lee_sangyi", nameRu: "Ли Сан И", nameEn: "Lee Sang-yi", birth: "27.11.1991", zodiac: "Коза, Стрелец", height: "183 см", country: "Южная Корея" },
+  { id: "woo_dohwan", nameRu: "У До Хван", nameEn: "Woo Do-hwan", birth: "12.07.1992", zodiac: "Обезьяна, Рак", height: "180 см", country: "Южная Корея" },
+  { id: "park_jinyoung", nameRu: "Пак Джин Ён", nameEn: "Park Jin-young", birth: "22.09.1994", zodiac: "Собака, Дева", height: "178 см", country: "Южная Корея" },
+  { id: "jin_kijoo", nameRu: "Чжин Ки Чжу", nameEn: "Jin Ki-joo", birth: "26.01.1989", zodiac: "Дракон, Водолей", height: "171 см", country: "Южная Корея" },
+  { id: "kim_yoojung", nameRu: "Ким Ю Чжон", nameEn: "Kim Yoo-jung", birth: "22.09.1999", zodiac: "Кролик, Дева", height: "165 см", country: "Южная Корея" },
+  { id: "kim_sohyun", nameRu: "Ким Со Хён", nameEn: "Kim So-hyun", birth: "04.06.1999", zodiac: "Кролик, Близнецы", height: "165 см", country: "Южная Корея" },
+  { id: "park_bogum", nameRu: "Пак Бо Гом", nameEn: "Park Bo-gum", birth: "16.06.1993", zodiac: "Петух, Близнецы", height: "182 см", country: "Южная Корея" },
+  { id: "iu", nameRu: "АйЮ / Ли Чжи Ын", nameEn: "IU", birth: "16.05.1993", zodiac: "Петух, Телец", height: "162 см", country: "Южная Корея" }
 ];
+
+const KDRAMA_WATCHED_MOVIES = [
+  { id: "km_ziam", type: "movie", titleRu: "Кулаки против зомби", titleEn: "Ziam", year: "2025", country: "Таиланд", episodes: 1, durationMin: 95, intl: 5.3, my: 8, actors: [], initialStatus: "watched" },
+  { id: "km_officer_black_belt", type: "movie", titleRu: "Чёрный пояс офицера / Коп с чёрным поясом", titleEn: "Officer Black Belt", year: "2024", country: "Юж. Корея", episodes: 1, durationMin: 108, intl: 7.4, my: 8, actors: [], initialStatus: "watched" },
+  { id: "km_alive", type: "movie", titleRu: "Выжить", titleEn: "#Alive", year: "2020", country: "Юж. Корея", episodes: 1, durationMin: 98, intl: 6.4, my: 9, actors: [], initialStatus: "watched" },
+  { id: "km_shark_beginning", type: "movie", titleRu: "Акула: Начало", titleEn: "Shark: The Beginning", year: "2021", country: "Юж. Корея", episodes: 1, durationMin: 108, intl: 7.3, my: 8, actors: [], initialStatus: "watched" },
+  { id: "km_unlocked", type: "movie", titleRu: "Украденная личность", titleEn: "Unlocked", year: "2023", country: "Юж. Корея", episodes: 1, durationMin: 117, intl: 6.9, my: 7, actors: [], initialStatus: "watched" },
+  { id: "km_colony", type: "movie", titleRu: "Колония", titleEn: "Colony / Gunche", year: "2026", country: "Юж. Корея", episodes: 1, durationMin: 115, intl: 6.5, my: 10, actors: [], initialStatus: "watched" },
+  { id: "km_salmokji", type: "movie", titleRu: "Сальмокчи / Проклятие Сальмокджи", titleEn: "Salmokji: Whispering Water", year: "2026", country: "Юж. Корея", episodes: 1, durationMin: 95, intl: 5.8, my: 6, actors: [], initialStatus: "watched" },
+  { id: "km_even_if_love_disappears", type: "movie", titleRu: "Даже если эта любовь исчезнет сегодня ночью", titleEn: "Even If This Love Disappears from the World Tonight", year: "2025", country: "Юж. Корея", episodes: 1, durationMin: 108, intl: 7.5, my: 9, actors: [], initialStatus: "watched" },
+  { id: "km_in_our_prime", type: "movie", titleRu: "Гений математики", titleEn: "In Our Prime", year: "2022", country: "Юж. Корея", episodes: 1, durationMin: 117, intl: 7.6, my: 9.5, actors: [], initialStatus: "watched" }
+];
+
+const KDRAMA_WATCHED_DRAMAS = [
+  { id: "kw_revenge_of_others", type: "drama", titleRu: "Месть от третьего лица", titleEn: "Revenge of Others", year: "2022", country: "Юж. Корея", episodes: 12, avgEpMin: 60, intl: 8.0, my: 10, actors: ["lomon"], initialStatus: "watched" },
+  { id: "kw_rookie_cops", type: "drama", titleRu: "Копы-новички", titleEn: "Rookie Cops", year: "2022", country: "Юж. Корея", episodes: 16, avgEpMin: 60, intl: 7.8, my: 9, actors: [], initialStatus: "watched" },
+  { id: "kw_study_group", type: "drama", titleRu: "Учебная группа", titleEn: "Study Group", year: "2025", country: "Юж. Корея", episodes: 10, avgEpMin: 50, intl: 8.5, my: 10, actors: [], initialStatus: "watched" },
+  { id: "kw_happiness", type: "drama", titleRu: "Счастье", titleEn: "Happiness", year: "2021", country: "Юж. Корея", episodes: 12, avgEpMin: 65, intl: 8.4, my: 10, actors: [], initialStatus: "watched" },
+  { id: "kw_trauma_code", type: "drama", titleRu: "Травматологический центр: Золотой час", titleEn: "The Trauma Code: Heroes on Call", year: "2025", country: "Юж. Корея", episodes: 8, avgEpMin: 55, intl: 8.7, my: 8.5, actors: [], initialStatus: "watched" },
+  { id: "kw_love_next_door", type: "drama", titleRu: "Сын маминой подруги", titleEn: "Love Next Door", year: "2024", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 8.1, my: 9, actors: [], initialStatus: "watched" },
+  { id: "kw_weak_hero_1", type: "drama", titleRu: "Слабый герой", titleEn: "Weak Hero Class 1", year: "2022", country: "Юж. Корея", episodes: 8, avgEpMin: 40, intl: 8.8, my: 10, actors: ["park_jihoon"], initialStatus: "watched" },
+  { id: "kw_duty_after_school", type: "drama", titleRu: "Обязанности после школы", titleEn: "Duty After School", year: "2023", country: "Юж. Корея", episodes: 10, avgEpMin: 60, intl: 7.8, my: 10, actors: [], initialStatus: "watched" },
+  { id: "kw_all_of_us_are_dead", type: "drama", titleRu: "Мы все мертвы", titleEn: "All of Us Are Dead", year: "2022", country: "Юж. Корея", episodes: 12, avgEpMin: 60, intl: 7.9, my: 10, actors: ["lomon", "yoon_chanyoung"], initialStatus: "watched" },
+  { id: "kw_bloodhounds", type: "drama", titleRu: "Охотничьи псы", titleEn: "Bloodhounds", year: "2023", country: "Юж. Корея", episodes: 8, avgEpMin: 60, intl: 8.4, my: 10, actors: ["woo_dohwan", "lee_sangyi"], initialStatus: "watched" },
+  { id: "kw_night_has_come", type: "drama", titleRu: "Наступила ночь", titleEn: "Night Has Come", year: "2023", country: "Юж. Корея", episodes: 12, avgEpMin: 35, intl: 7.6, my: 8, actors: [], initialStatus: "watched" },
+  { id: "kw_undercover_high_school", type: "drama", titleRu: "Под прикрытием в старшей школе", titleEn: "Undercover High School", year: "2025", country: "Юж. Корея", episodes: 12, avgEpMin: 65, intl: 8.2, my: 10, actors: ["seo_kangjoon", "jin_kijoo"], initialStatus: "watched" },
+  { id: "kw_weak_hero_2", type: "drama", titleRu: "Слабый герой (2 сезон)", titleEn: "Weak Hero Class 2", year: "2025", country: "Юж. Корея", episodes: 8, avgEpMin: 45, intl: 8.5, my: 10, actors: ["park_jihoon"], initialStatus: "watched" },
+  { id: "kw_karma", type: "drama", titleRu: "Карма", titleEn: "Karma", year: "2025", country: "Юж. Корея", episodes: 6, avgEpMin: 50, intl: 8.1, my: 8, actors: [], initialStatus: "watched" },
+  { id: "kw_hierarchy", type: "drama", titleRu: "Иерархия", titleEn: "Hierarchy", year: "2024", country: "Юж. Корея", episodes: 7, avgEpMin: 60, intl: 6.8, my: 9, actors: [], initialStatus: "watched" },
+  { id: "kw_pyramid_game", type: "drama", titleRu: "Игра в пирамиду", titleEn: "Pyramid Game", year: "2024", country: "Юж. Корея", episodes: 10, avgEpMin: 55, intl: 8.2, my: 9, actors: [], initialStatus: "watched" },
+  { id: "kw_one_high_school_heroes", type: "drama", titleRu: "Герой старшей школы", titleEn: "ONE: High School Heroes", year: "2025", country: "Юж. Корея", episodes: 8, avgEpMin: 45, intl: 7.8, my: 10, actors: [], initialStatus: "watched" },
+  { id: "kw_good_boy", type: "drama", titleRu: "Хороший мальчик", titleEn: "Good Boy", year: "2025", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 8.0, my: 10, actors: ["park_bogum", "kim_sohyun", "lee_sangyi"], initialStatus: "watched" },
+  { id: "kw_s_line", type: "drama", titleRu: "Линия С", titleEn: "S Line", year: "2025", country: "Юж. Корея", episodes: 6, avgEpMin: 50, intl: 7.4, my: 8, actors: [], initialStatus: "watched" },
+  { id: "kw_newtopia", type: "drama", titleRu: "Ньютопия", titleEn: "Newtopia", year: "2025", country: "Юж. Корея", episodes: 8, avgEpMin: 55, intl: 7.3, my: 10, actors: ["kim_jisoo"], initialStatus: "watched" },
+  { id: "kw_shark_storm", type: "drama", titleRu: "Акула: Шторм", titleEn: "Shark: The Storm", year: "2025", country: "Юж. Корея", episodes: 6, avgEpMin: 30, intl: 7.7, my: 8, actors: [], initialStatus: "watched" },
+  { id: "kw_vigilante", type: "drama", titleRu: "Линчеватель", titleEn: "Vigilante", year: "2023", country: "Юж. Корея", episodes: 8, avgEpMin: 45, intl: 8.1, my: 9, actors: [], initialStatus: "watched" },
+  { id: "kw_hs_return_gangster", type: "drama", titleRu: "Бандит, ставший старшеклассником", titleEn: "High School Return of a Gangster", year: "2024", country: "Юж. Корея", episodes: 8, avgEpMin: 45, intl: 8.2, my: 10, actors: ["yoon_chanyoung"], initialStatus: "watched" },
+  { id: "kw_uncanny_counter_1", type: "drama", titleRu: "Чудесный слух 1 сезон", titleEn: "The Uncanny Counter", year: "2020–2021", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 8.3, my: 10, actors: ["kim_sejeong"], initialStatus: "watched" },
+  { id: "kw_uncanny_counter_2", type: "drama", titleRu: "Чудесный слух 2 сезон", titleEn: "The Uncanny Counter 2: Counter Punch", year: "2023", country: "Юж. Корея", episodes: 12, avgEpMin: 65, intl: 7.7, my: 10, actors: ["kim_sejeong"], initialStatus: "watched" },
+  { id: "kw_alice_borderland_1", type: "drama", titleRu: "Алиса в Пограничье 1 сезон", titleEn: "Alice in Borderland", year: "2020", country: "Япония", episodes: 8, avgEpMin: 50, intl: 8.2, my: 10, actors: [], initialStatus: "watched" },
+  { id: "kw_alice_borderland_2", type: "drama", titleRu: "Алиса в Пограничье 2 сезон", titleEn: "Alice in Borderland 2", year: "2022", country: "Япония", episodes: 8, avgEpMin: 60, intl: 8.4, my: 10, actors: [], initialStatus: "watched" },
+  { id: "kw_alice_borderland_3", type: "drama", titleRu: "Алиса в Пограничье 3 сезон", titleEn: "Alice in Borderland 3", year: "2025", country: "Япония", episodes: 6, avgEpMin: 60, intl: 7.6, my: 9, actors: [], initialStatus: "watched" },
+  { id: "kw_bloodhounds_2", type: "drama", titleRu: "Охотничьи псы 2 сезон", titleEn: "Bloodhounds 2", year: "2026", country: "Юж. Корея", episodes: 7, avgEpMin: 60, intl: 8.0, my: 10, actors: ["woo_dohwan", "lee_sangyi"], initialStatus: "watched" },
+  { id: "kw_true_lesson", type: "drama", titleRu: "Истинное образование", titleEn: "True Lesson / Get Schooled", year: "2026", country: "Юж. Корея", episodes: 10, avgEpMin: 60, intl: 8.0, my: 10, actors: [], note: "1 буллинг в школе, 2 автомеханик, 3 девочки, 4 учитель, 5 родитель, 6 нарко торг школе, 7 азарт игры, 8 родитель ребенок, 9 взлом акк, 10 наркота месть", initialStatus: "watched" },
+  { id: "kw_boyfriend_on_demand", type: "drama", titleRu: "Парень по подписке", titleEn: "Boyfriend on Demand", year: "2026", country: "Юж. Корея", episodes: 8, avgEpMin: 60, intl: 7.4, my: 10, actors: ["kim_jisoo"], initialStatus: "watched" },
+  { id: "kw_bitch_x_rich", type: "drama", titleRu: "Международная старшая школа Чхондам", titleEn: "Bitch X Rich", year: "2023–2025", country: "Юж. Корея", episodes: 11, avgEpMin: 35, intl: 7.3, my: 9, actors: [], note: "1 сезон (10 сер.) + 2 сезон (1 сер.)", initialStatus: "watched" },
+  { id: "kw_our_sticky_love", type: "drama", titleRu: "Эта проклятая любовь / Липкая любовь", titleEn: "Our Sticky Love", year: "2026", country: "Юж. Корея", episodes: 12, avgEpMin: 60, intl: 7.8, my: 10, actors: [], initialStatus: "watched" },
+  { id: "kw_when_life_gives_tangerines", type: "drama", titleRu: "Когда жизнь дает тебе мандарины", titleEn: "When Life Gives You Tangerines", year: "2025", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 9.1, my: 8.5, actors: ["iu", "park_bogum", "kim_seonho"], initialStatus: "watched" },
+  { id: "kw_business_proposal", type: "drama", titleRu: "Деловое предложение", titleEn: "Business Proposal", year: "2022", country: "Юж. Корея", episodes: 12, avgEpMin: 60, intl: 8.6, my: 10, actors: ["ahn_hyoseop", "kim_sejeong", "kim_minkyu", "seol_inah"], initialStatus: "watched" },
+  { id: "kw_my_name", type: "drama", titleRu: "Моё имя", titleEn: "My Name", year: "2021", country: "Юж. Корея", episodes: 8, avgEpMin: 50, intl: 7.9, my: 10, actors: ["han_sohee"], initialStatus: "watched" },
+  { id: "kw_100_days_of_lies", type: "drama", titleRu: "100 дней лжи", titleEn: "100 Days of Lies / 100 Days of Deception", year: "2026", country: "Юж. Корея", episodes: 16, avgEpMin: 60, intl: 8.7, my: 10, actors: ["kim_yoojung", "park_jinyoung"], initialStatus: "watched" },
+  { id: "kw_can_this_love_be_translated", type: "drama", titleRu: "Можно ли перевести эту любовь?", titleEn: "Can This Love Be Translated?", year: "2026", country: "Юж. Корея", episodes: 12, avgEpMin: 60, intl: 7.8, my: 8, actors: ["kim_seonho", "go_younjung"], initialStatus: "watched" }
+];
+
+const KDRAMA_WATCHLIST_DRAMAS = [
+  { id: "kd_sweet_home_1", type: "drama", titleRu: "Милый дом 1 сезон", titleEn: "Sweet Home", year: "2020", country: "Юж. Корея", episodes: 10, avgEpMin: 55, intl: 7.4, actors: ["go_younjung"], initialStatus: "watchlist" },
+  { id: "kd_sweet_home_2", type: "drama", titleRu: "Милый дом 2 сезон", titleEn: "Sweet Home 2", year: "2023", country: "Юж. Корея", episodes: 8, avgEpMin: 60, intl: 6.6, actors: [], initialStatus: "watchlist" },
+  { id: "kd_sweet_home_3", type: "drama", titleRu: "Милый дом 3 сезон", titleEn: "Sweet Home 3", year: "2024", country: "Юж. Корея", episodes: 8, avgEpMin: 60, intl: 7.0, actors: [], initialStatus: "watchlist" },
+  { id: "kd_dear_x", type: "drama", titleRu: "Дорогой Икс", titleEn: "Dear X", year: "2025", country: "Юж. Корея", episodes: 12, avgEpMin: 60, intl: 7.6, actors: ["kim_yoojung"], initialStatus: "watchlist" },
+  { id: "kd_vincenzo", type: "drama", titleRu: "Винченцо", titleEn: "Vincenzo", year: "2021", country: "Юж. Корея", episodes: 20, avgEpMin: 80, intl: 8.4, actors: [], initialStatus: "watchlist" },
+  { id: "kd_red_sky", type: "drama", titleRu: "Алые небеса", titleEn: "Lovers of the Red Sky", year: "2021", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 7.6, actors: ["ahn_hyoseop", "kim_yoojung"], initialStatus: "watchlist" },
+  { id: "kd_resident_playbook", type: "drama", titleRu: "Жизнь однажды мудрого ординатора", titleEn: "Resident Playbook", year: "2025", country: "Юж. Корея", episodes: 12, avgEpMin: 65, intl: 8.0, actors: ["go_younjung"], initialStatus: "watchlist" },
+  { id: "kd_doctor_x_mafia", type: "drama", titleRu: "Доктор Икс: Эпоха белой мафии", titleEn: "Doctor X: Age of the White Mafia", year: "2026", country: "Юж. Корея", episodes: 12, avgEpMin: 60, intl: 7.5, actors: [], initialStatus: "watchlist" },
+  { id: "kd_soundtrack", type: "drama", titleRu: "Саундтрек №1", titleEn: "Soundtrack #1", year: "2022", country: "Юж. Корея", episodes: 4, avgEpMin: 45, intl: 7.8, actors: ["han_sohee"], initialStatus: "watchlist" },
+  { id: "kd_watermelon", type: "drama", titleRu: "Мерцающий арбуз", titleEn: "Twinkling Watermelon", year: "2023", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 8.9, actors: ["seol_inah"], initialStatus: "watchlist" },
+  { id: "kd_lovely_runner", type: "drama", titleRu: "Хватай Сон-джэ и беги", titleEn: "Lovely Runner", year: "2024", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 8.8, actors: [], initialStatus: "watchlist" },
+  { id: "kd_2521", type: "drama", titleRu: "Двадцать пять, двадцать один / 2521", titleEn: "Twenty-Five Twenty-One", year: "2022", country: "Юж. Корея", episodes: 16, avgEpMin: 70, intl: 8.7, actors: [], initialStatus: "watchlist" },
+  { id: "kd_glory", type: "drama", titleRu: "Слава / Триумф", titleEn: "The Glory", year: "2022–2023", country: "Юж. Корея", episodes: 16, avgEpMin: 55, intl: 8.5, partsNote: "2 части по 8 сер.", actors: [], initialStatus: "watchlist" },
+  { id: "kd_moving", type: "drama", titleRu: "В движении / Перемещение", titleEn: "Moving", year: "2023", country: "Юж. Корея", episodes: 20, avgEpMin: 55, intl: 8.5, actors: ["go_younjung"], initialStatus: "watchlist" },
+  { id: "kd_mouse", type: "drama", titleRu: "Мышь", titleEn: "Mouse", year: "2021", country: "Юж. Корея", episodes: 20, avgEpMin: 70, intl: 8.4, actors: [], initialStatus: "watchlist" },
+  { id: "kd_queen_of_tears", type: "drama", titleRu: "Королева слёз", titleEn: "Queen of Tears", year: "2024", country: "Юж. Корея", episodes: 16, avgEpMin: 75, intl: 8.4, actors: [], initialStatus: "watchlist" },
+  { id: "kd_psycho", type: "drama", titleRu: "Псих, но всё в порядке", titleEn: "It's Okay to Not Be Okay", year: "2020", country: "Юж. Корея", episodes: 16, avgEpMin: 70, intl: 8.4, actors: [], initialStatus: "watchlist" },
+  { id: "kd_true_beauty", type: "drama", titleRu: "Истинная красота", titleEn: "True Beauty", year: "2020–2021", country: "Юж. Корея", episodes: 16, avgEpMin: 70, intl: 8.4, actors: [], initialStatus: "watchlist" },
+  { id: "kd_deaths_game", type: "drama", titleRu: "И Джэ, скоро умрёшь / Игра смерти", titleEn: "Death's Game", year: "2023–2024", country: "Юж. Корея", episodes: 8, avgEpMin: 50, intl: 8.3, actors: ["go_younjung"], initialStatus: "watchlist" },
+  { id: "kd_perfect_crown", type: "drama", titleRu: "Жена принца XXI века / Идеальная корона", titleEn: "Perfect Crown", year: "2026", country: "Юж. Корея", episodes: 12, avgEpMin: 60, intl: 8.3, actors: ["iu"], initialStatus: "watchlist" },
+  { id: "kd_my_demon", type: "drama", titleRu: "Мой демон", titleEn: "My Demon", year: "2023–2024", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 8.3, actors: ["kim_yoojung", "lee_sangyi"], initialStatus: "watchlist" },
+  { id: "kd_dots", type: "drama", titleRu: "Потомки солнца", titleEn: "Descendants of the Sun", year: "2016", country: "Юж. Корея", episodes: 16, avgEpMin: 60, intl: 8.3, actors: [], initialStatus: "watchlist" },
+  { id: "kd_kingdom", type: "drama", titleRu: "Королевство", titleEn: "Kingdom", year: "2019–2020", country: "Юж. Корея", episodes: 12, avgEpMin: 50, intl: 8.2, partsNote: "2 сезона по 6 сер.", actors: [], initialStatus: "watchlist" },
+  { id: "kd_family_choice", type: "drama", titleRu: "Семья по выбору", titleEn: "Family by Choice", year: "2024", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 8.2, actors: [], initialStatus: "watchlist" },
+  { id: "kd_shop_killers", type: "drama", titleRu: "Магазин для убийц", titleEn: "A Shop for Killers", year: "2024", country: "Юж. Корея", episodes: 8, avgEpMin: 50, intl: 8.1, actors: [], initialStatus: "watchlist" },
+  { id: "kd_queen_mantis", type: "drama", titleRu: "Богомол: Первородный грех", titleEn: "Queen Mantis / The Mantis: Original Sin", year: "2025", country: "Юж. Корея", episodes: 8, avgEpMin: 60, intl: 8.1, actors: [], initialStatus: "watchlist" },
+  { id: "kd_strangers_hell", type: "drama", titleRu: "Незнакомцы из ада", titleEn: "Strangers from Hell", year: "2019", country: "Юж. Корея", episodes: 10, avgEpMin: 60, intl: 8.1, actors: [], initialStatus: "watchlist" },
+  { id: "kd_recharge", type: "drama", titleRu: "Заряди меня / Подзаряди меня", titleEn: "Take Charge of My Heart / Recharge Me", year: "2026", country: "Юж. Корея", episodes: 10, avgEpMin: 60, intl: 8.0, actors: [], initialStatus: "watchlist" },
+  { id: "kd_light_shop", type: "drama", titleRu: "Магазин ламп", titleEn: "Light Shop", year: "2024", country: "Юж. Корея", episodes: 8, avgEpMin: 45, intl: 8.0, actors: [], initialStatus: "watchlist" },
+  { id: "kd_penthouse", type: "drama", titleRu: "Пентхаус", titleEn: "The Penthouse", year: "2020–2021", country: "Юж. Корея", episodes: 48, avgEpMin: 70, intl: 8.0, partsNote: "21 + 13 + 14 сер.", actors: [], initialStatus: "watchlist" },
+  { id: "kd_k2", type: "drama", titleRu: "К2 — Телохранитель", titleEn: "The K2", year: "2016", country: "Юж. Корея", episodes: 16, avgEpMin: 60, intl: 8.0, actors: [], initialStatus: "watchlist" },
+  { id: "kd_wonderfools", type: "drama", titleRu: "Суперчудаки / Чудо-дураки", titleEn: "The Wonderfools", year: "2026", country: "Юж. Корея", episodes: 8, avgEpMin: 60, intl: 7.9, actors: [], initialStatus: "watchlist" },
+  { id: "kd_typhoon_family", type: "drama", titleRu: "Босс компании «Тайфун»", titleEn: "Typhoon Family", year: "2025", country: "Юж. Корея", episodes: 16, avgEpMin: 60, intl: 7.9, actors: [], initialStatus: "watchlist" },
+  { id: "kd_manager_kim", type: "drama", titleRu: "Менеджер Ким", titleEn: "Manager Kim", year: "2026", country: "Юж. Корея", episodes: 10, avgEpMin: 60, intl: 7.9, actors: [], initialStatus: "watchlist" },
+  { id: "kd_blind", type: "drama", titleRu: "Слепцы", titleEn: "Blind", year: "2022", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 7.9, actors: [], initialStatus: "watchlist" },
+  { id: "kd_extracurricular", type: "drama", titleRu: "Факультатив / Внеклассные занятия", titleEn: "Extracurricular", year: "2020", country: "Юж. Корея", episodes: 10, avgEpMin: 50, intl: 7.9, actors: [], initialStatus: "watchlist" },
+  { id: "kd_touch_your_heart", type: "drama", titleRu: "Коснуться твоего сердца", titleEn: "Touch Your Heart", year: "2019", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 7.9, actors: [], initialStatus: "watchlist" },
+  { id: "kd_when_phone_rings", type: "drama", titleRu: "Номер, который вы набрали", titleEn: "When the Phone Rings", year: "2024", country: "Юж. Корея", episodes: 12, avgEpMin: 65, intl: 7.8, actors: [], initialStatus: "watchlist" },
+  { id: "kd_class_of_lies", type: "drama", titleRu: "Класс лжи", titleEn: "Class of Lies", year: "2019", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 7.8, actors: [], initialStatus: "watchlist" },
+  { id: "kd_school_2017", type: "drama", titleRu: "Школа 2017", titleEn: "School 2017", year: "2017", country: "Юж. Корея", episodes: 16, avgEpMin: 60, intl: 7.7, actors: ["kim_sejeong", "seol_inah"], initialStatus: "watchlist" },
+  { id: "kd_still_shining", type: "drama", titleRu: "Сияние", titleEn: "Still Shining", year: "2026", country: "Юж. Корея", episodes: 10, avgEpMin: 60, intl: 7.6, actors: ["park_jinyoung"], initialStatus: "watchlist" },
+  { id: "kd_the_manipulated", type: "drama", titleRu: "Слепленный город / Скульптурный город", titleEn: "The Manipulated", year: "2025", country: "Юж. Корея", episodes: 12, avgEpMin: 55, intl: 7.6, actors: [], initialStatus: "watchlist" },
+  { id: "kd_trigger", type: "drama", titleRu: "Триггер / Курок", titleEn: "Trigger", year: "2025", country: "Юж. Корея", episodes: 10, avgEpMin: 55, intl: 7.5, actors: [], initialStatus: "watchlist" },
+  { id: "kd_head_over_heels", type: "drama", titleRu: "Вверх тормашками", titleEn: "Head Over Heels", year: "2025", country: "Юж. Корея", episodes: 12, avgEpMin: 60, intl: 7.5, actors: [], seedEp1Watched: true, initialStatus: "watchlist" },
+  { id: "kd_first_night_duke", type: "drama", titleRu: "Я украла первую ночь главного героя", titleEn: "The First Night with the Duke", year: "2025", country: "Юж. Корея", episodes: 12, avgEpMin: 60, intl: 7.5, actors: [], initialStatus: "watchlist" },
+  { id: "kd_blue_birthday", type: "drama", titleRu: "День рождения в печали", titleEn: "Blue Birthday", year: "2021", country: "Юж. Корея", episodes: 16, avgEpMin: 25, intl: 7.5, actors: [], initialStatus: "watchlist" },
+  { id: "kd_love_all_play", type: "drama", titleRu: "Иду к тебе со скоростью 493 км/ч", titleEn: "Love All Play", year: "2022", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 7.5, actors: [], initialStatus: "watchlist" },
+  { id: "kd_dog_knows_everything", type: "drama", titleRu: "Пёсель знает всё", titleEn: "Dog Knows Everything", year: "2024", country: "Юж. Корея", episodes: 12, avgEpMin: 60, intl: 7.3, actors: [], initialStatus: "watchlist" },
+  { id: "kd_potato_lab", type: "drama", titleRu: "Институт исследования картофеля", titleEn: "The Potato Lab", year: "2025", country: "Юж. Корея", episodes: 12, avgEpMin: 65, intl: 7.2, actors: [], initialStatus: "watchlist" },
+  { id: "kd_law_school", type: "drama", titleRu: "Юридическая школа", titleEn: "Law School", year: "2021", country: "Юж. Корея", episodes: 16, avgEpMin: 65, intl: 7.9, actors: ["go_younjung"], initialStatus: "watchlist" }
+];
+
+const KDRAMA_WATCHLIST_MOVIES = [
+  { id: "km_remember", type: "movie", titleRu: "В поисках тела", titleEn: "Re/Member / Karada Sagashi", year: "2022", country: "Япония", episodes: 1, durationMin: 101, intl: 5.9, actors: [], initialStatus: "watchlist" },
+  { id: "km_final_interview", type: "movie", titleRu: "Заключительное интервью / Последнее собеседование", titleEn: "Final Interview", year: "2026", country: "Юж. Корея", episodes: 1, durationMin: 106, intl: 6.4, actors: [], initialStatus: "watchlist" }
+];
+
+const KDRAMA_ALL_ITEMS = [
+  ...KDRAMA_WATCHED_MOVIES,
+  ...KDRAMA_WATCHED_DRAMAS,
+  ...KDRAMA_WATCHLIST_DRAMAS,
+  ...KDRAMA_WATCHLIST_MOVIES
+];
+
+const KDRAMA_ITEMS_BY_ID = Object.fromEntries(KDRAMA_ALL_ITEMS.map(item => [item.id, item]));
+const KDRAMA_CATALOG = KDRAMA_ALL_ITEMS;
+
+function normalizeKDramaState(rawKDrama) {
+  const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+  const src = isObj(rawKDrama) ? rawKDrama : {};
+  const isMigrated = Boolean(src.v44Migrated);
+
+  const episodes = isObj(src.episodes) ? { ...src.episodes } : {};
+  if (!isMigrated && !episodes['kd_head_over_heels_1']) {
+    episodes['kd_head_over_heels_1'] = {
+      preset: KDRAMA_TASK_PRESETS[0],
+      customText: '',
+      taskDone: true,
+      watched: true
+    };
+  }
+
+  const statuses = {};
+  const myRatings = {};
+  const defaultWatchlistOrder = [
+    ...KDRAMA_WATCHLIST_DRAMAS.map(d => d.id),
+    ...KDRAMA_WATCHLIST_MOVIES.map(m => m.id)
+  ];
+  const defaultWatchedOrder = [
+    ...KDRAMA_WATCHED_MOVIES.map(m => m.id),
+    ...KDRAMA_WATCHED_DRAMAS.map(d => d.id)
+  ];
+
+  KDRAMA_ALL_ITEMS.forEach(item => {
+    statuses[item.id] = item.initialStatus || 'watchlist';
+    if (typeof item.my === 'number') {
+      myRatings[item.id] = item.my;
+    }
+  });
+
+  if (isMigrated && isObj(src.statuses)) {
+    Object.entries(src.statuses).forEach(([id, st]) => {
+      if (KDRAMA_ITEMS_BY_ID[id] && ['watchlist', 'watching', 'watched', 'dropped'].includes(st)) {
+        statuses[id] = st;
+      }
+    });
+  }
+
+  if (isObj(src.myRatings)) {
+    Object.entries(src.myRatings).forEach(([id, val]) => {
+      const n = parseFloat(val);
+      if (KDRAMA_ITEMS_BY_ID[id] && Number.isFinite(n) && n >= 1 && n <= 10) {
+        myRatings[id] = Math.round(n * 2) / 2;
+      }
+    });
+  }
+
+  const favorites = {};
+  if (isObj(src.favorites)) {
+    Object.entries(src.favorites).forEach(([id, flag]) => {
+      if (KDRAMA_ITEMS_BY_ID[id] && flag) {
+        favorites[id] = true;
+      }
+    });
+  }
+
+  const buildOrder = (rawArr, defaultArr) => {
+    if (!isMigrated || !Array.isArray(rawArr)) return [...defaultArr];
+    const seen = new Set();
+    const out = [];
+    rawArr.forEach(id => {
+      if (KDRAMA_ITEMS_BY_ID[id] && !seen.has(id)) {
+        seen.add(id);
+        out.push(id);
+      }
+    });
+    defaultArr.forEach(id => {
+      if (!seen.has(id)) {
+        seen.add(id);
+        out.push(id);
+      }
+    });
+    KDRAMA_ALL_ITEMS.forEach(item => {
+      if (!seen.has(item.id) && statuses[item.id] === 'watchlist') {
+        seen.add(item.id);
+        out.push(item.id);
+      }
+    });
+    return out;
+  };
+
+  return {
+    v44Migrated: true,
+    episodes,
+    statuses,
+    myRatings,
+    favorites,
+    watchlistOrder: buildOrder(src.watchlistOrder, defaultWatchlistOrder),
+    watchedOrder: buildOrder(src.watchedOrder, defaultWatchedOrder)
+  };
+}
 
 function buildKoreanPlan() {
   const plan = {};
@@ -2695,8 +2907,10 @@ class DiaryApp {
     this.selfDevWeekIndex = this.ssWeekIndex;
     this.koreanStage = this.calcInitialKoreanStage(now);
     this.koreanWeekIndex = this.ssWeekIndex;
-    this.kDramaFilter = 'all'; // 'all' | 'p1' | 'p2' | 'in-progress' | 'done'
-    this.kDramaExpanded = new Set(['kd_dear_x']);
+    this.kDramaSubTab = 'watchlist'; // 'watchlist' | 'watching' | 'watched' | 'actors' | 'favorites' | 'dropped'
+    this.kDramaMediaFilter = 'all'; // 'all' | 'drama' | 'movie'
+    this.kDramaWatchedSubSlot = 'all'; // 'all' | 'drama' | 'movie'
+    this.kDramaExpanded = new Set();
 
     // Состояние UI-виджетов
     this.habitsDrawerOpen = false;
@@ -2878,9 +3092,18 @@ class DiaryApp {
     }
 
     this.closeMobileSidebar();
+    this.syncGlobalKpiVisibility();
 
     // Мгновенное обновление Live-индикатора для активной вкладки
     this.updateLiveIndicator();
+  }
+
+  syncGlobalKpiVisibility() {
+    const kpiBar = document.getElementById('globalKpiBar');
+    if (!kpiBar) return;
+    const hideKpi = (this.activeMainTab === 'k-drama' || this.activeMainTab === 'korean');
+    kpiBar.classList.toggle('is-kpi-hidden', hideKpi);
+    kpiBar.style.display = hideKpi ? 'none' : '';
   }
 
   /* --------------------------------------------------------------------------
@@ -3137,9 +3360,7 @@ class DiaryApp {
           { id: 'sde_2', text: 'Как технологии меняют глубину чтения и мышления', done: false }
         ]
       },
-      kDrama: {
-        episodes: {}
-      },
+      kDrama: normalizeKDramaState(null),
       legacyArchive: {
         migratedAt: null,
         selfStudyV1: {},
@@ -3161,9 +3382,7 @@ class DiaryApp {
         }
       : base.selfDevBacklog;
     const rawKDrama = isObj(raw.kDrama) ? raw.kDrama : null;
-    const kDrama = {
-      episodes: (rawKDrama && isObj(rawKDrama.episodes)) ? rawKDrama.episodes : {}
-    };
+    const kDrama = normalizeKDramaState(rawKDrama);
     const rawProto = isObj(raw.ieltsTopProtocol) ? raw.ieltsTopProtocol : null;
     const ieltsTopProtocol = {
       wt1Types: (rawProto && isObj(rawProto.wt1Types)) ? rawProto.wt1Types : {},
@@ -4289,12 +4508,33 @@ class DiaryApp {
               ...(inc.ieltsCustomReasons || {})
             },
             selfDevBacklog: (parsed.state.selfDevBacklog) ? inc.selfDevBacklog : currentState.selfDevBacklog,
-            kDrama: {
+            kDrama: normalizeKDramaState({
+              ...(currentState.kDrama || {}),
+              ...(inc.kDrama || {}),
+              v44Migrated: true,
               episodes: {
                 ...(currentState.kDrama ? currentState.kDrama.episodes : {}),
                 ...(inc.kDrama ? inc.kDrama.episodes : {})
-              }
-            },
+              },
+              statuses: {
+                ...(currentState.kDrama ? currentState.kDrama.statuses : {}),
+                ...(inc.kDrama ? inc.kDrama.statuses : {})
+              },
+              myRatings: {
+                ...(currentState.kDrama ? currentState.kDrama.myRatings : {}),
+                ...(inc.kDrama ? inc.kDrama.myRatings : {})
+              },
+              favorites: {
+                ...(currentState.kDrama ? currentState.kDrama.favorites : {}),
+                ...(inc.kDrama ? inc.kDrama.favorites : {})
+              },
+              watchlistOrder: (inc.kDrama && inc.kDrama.v44Migrated && Array.isArray(inc.kDrama.watchlistOrder))
+                ? inc.kDrama.watchlistOrder
+                : (currentState.kDrama ? currentState.kDrama.watchlistOrder : undefined),
+              watchedOrder: (inc.kDrama && inc.kDrama.v44Migrated && Array.isArray(inc.kDrama.watchedOrder))
+                ? inc.kDrama.watchedOrder
+                : (currentState.kDrama ? currentState.kDrama.watchedOrder : undefined)
+            }),
             todoList: inc.todoList.length ? inc.todoList : currentState.todoList,
             errorLog: inc.errorLog.length ? inc.errorLog : currentState.errorLog,
             ieltsMocks: inc.ieltsMocks.length ? inc.ieltsMocks : currentState.ieltsMocks
@@ -6878,6 +7118,7 @@ class DiaryApp {
         this.closeTodoModal();
         this.closeSlotStatsModal();
         this.closeSsDayModal();
+        this.closeKDramaRatingModal();
         this.closeHolidayPopover();
         return;
       }
@@ -9228,6 +9469,7 @@ class DiaryApp {
   renderGlobalKpiBar() {
     const container = document.getElementById('globalKpiBar');
     if (!container) return;
+    this.syncGlobalKpiVisibility();
 
     const userData = this.getSsUserData();
     const todayISO = this.toISODate(new Date());
@@ -11815,13 +12057,27 @@ class DiaryApp {
   }
 
   /* --------------------------------------------------------------------------
-     ВКЛАДКА 7: K-DRAMA UNLOCK (22 ДОРАМЫ • РАЗБЛОКИРОВКА СЕРИЙ ЧЕРЕЗ ЗАДАНИЕ)
+     ВКЛАДКА 7: K-DRAMA (ПРОФИЛЬ, ПРОСМОТРЕНО, ОЧЕРЕДЬ UNLOCK, АКТЁРЫ)
      -------------------------------------------------------------------------- */
 
-  getKDramaEpState(dramaId, epNum) {
+  getKDramaState() {
     const state = this.getStateV3();
+    return normalizeKDramaState(state.kDrama);
+  }
+
+  saveKDramaState(updater) {
+    const state = this.getStateV3();
+    const cur = normalizeKDramaState(state.kDrama);
+    const next = typeof updater === 'function' ? updater(cur) : { ...cur, ...updater };
+    state.kDrama = normalizeKDramaState(next);
+    this.saveStateV3(state);
+    return state.kDrama;
+  }
+
+  getKDramaEpState(dramaId, epNum, kDramaState = null) {
+    const kd = kDramaState || this.getKDramaState();
     const key = `${dramaId}_${epNum}`;
-    const raw = (state.kDrama && state.kDrama.episodes && state.kDrama.episodes[key]) || {};
+    const raw = (kd.episodes && kd.episodes[key]) || {};
     return {
       preset: raw.preset || KDRAMA_TASK_PRESETS[0],
       customText: raw.customText || '',
@@ -11831,25 +12087,123 @@ class DiaryApp {
   }
 
   saveKDramaEpState(dramaId, epNum, patch) {
-    const state = this.getStateV3();
-    if (!state.kDrama || typeof state.kDrama !== 'object') {
-      state.kDrama = { episodes: {} };
+    this.saveKDramaState(kd => {
+      const key = `${dramaId}_${epNum}`;
+      const cur = this.getKDramaEpState(dramaId, epNum, kd);
+      const next = { ...cur, ...patch };
+      if (!next.taskDone) {
+        next.watched = false;
+      }
+      return {
+        ...kd,
+        episodes: {
+          ...kd.episodes,
+          [key]: next
+        }
+      };
+    });
+  }
+
+  getKDramaItemRuntime(item, kDramaState) {
+    const status = (kDramaState.statuses && kDramaState.statuses[item.id]) || item.initialStatus || 'watchlist';
+    const totalUnits = item.type === 'movie' ? 1 : (item.episodes || 1);
+    let unlocked = 0;
+    let watched = 0;
+    if (status === 'watched') {
+      unlocked = totalUnits;
+      watched = totalUnits;
+    } else {
+      for (let ep = 1; ep <= totalUnits; ep++) {
+        const st = this.getKDramaEpState(item.id, ep, kDramaState);
+        if (st.taskDone) unlocked++;
+        if (st.watched) watched++;
+      }
     }
-    if (!state.kDrama.episodes || typeof state.kDrama.episodes !== 'object') {
-      state.kDrama.episodes = {};
-    }
-    const key = `${dramaId}_${epNum}`;
-    const cur = this.getKDramaEpState(dramaId, epNum);
-    const next = { ...cur, ...patch };
-    if (!next.taskDone) {
-      next.watched = false;
-    }
-    state.kDrama.episodes[key] = next;
-    this.saveStateV3(state);
+    const myRating = typeof kDramaState.myRatings[item.id] === 'number'
+      ? kDramaState.myRatings[item.id]
+      : (typeof item.my === 'number' ? item.my : null);
+    return {
+      status,
+      unlocked,
+      watched,
+      totalUnits,
+      pct: totalUnits === 0 ? 0 : Math.round((watched / totalUnits) * 100),
+      inProgress: status !== 'watched' && status !== 'dropped' && watched > 0 && watched < totalUnits,
+      isDone: status === 'watched',
+      myRating,
+      isFavorite: Boolean(kDramaState.favorites && kDramaState.favorites[item.id])
+    };
+  }
+
+  formatKDramaDuration(totalMin, approx = false) {
+    const mins = Math.max(0, Math.round(totalMin || 0));
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    const prefix = approx ? '~' : '';
+    if (h === 0) return `${prefix}${m} мин`;
+    return `${prefix}${h} ч ${String(m).padStart(2, '0')} мин`;
+  }
+
+  getKDramaItemTotalMinutes(item) {
+    if (item.type === 'movie') return item.durationMin || 100;
+    return (item.episodes || 0) * (item.avgEpMin || 60);
+  }
+
+  calcKDramaWatchedStats(watchedItems) {
+    let movieCount = 0;
+    let movieTotalMin = 0;
+    let dramaCount = 0;
+    let dramaTotalEp = 0;
+    let dramaTotalMin = 0;
+
+    watchedItems.forEach(item => {
+      if (item.type === 'movie') {
+        movieCount++;
+        movieTotalMin += this.getKDramaItemTotalMinutes(item);
+      } else {
+        dramaCount++;
+        dramaTotalEp += (item.episodes || 0);
+        dramaTotalMin += this.getKDramaItemTotalMinutes(item);
+      }
+    });
+
+    return {
+      movieCount,
+      movieTotalMin,
+      dramaCount,
+      dramaTotalEp,
+      dramaTotalMin,
+      totalTitles: movieCount + dramaCount,
+      totalMin: movieTotalMin + dramaTotalMin
+    };
+  }
+
+  setKDramaSubTab(subTab) {
+    const valid = ['watchlist', 'watching', 'watched', 'actors', 'favorites', 'dropped'];
+    this.kDramaSubTab = valid.includes(subTab) ? subTab : 'watchlist';
+    this.renderKDramaSection();
+  }
+
+  setKDramaMediaFilter(filter) {
+    const valid = ['all', 'drama', 'movie'];
+    this.kDramaMediaFilter = valid.includes(filter) ? filter : 'all';
+    this.renderKDramaSection();
+  }
+
+  setKDramaWatchedSubSlot(slot) {
+    const valid = ['all', 'drama', 'movie'];
+    this.kDramaWatchedSubSlot = valid.includes(slot) ? slot : 'all';
+    this.renderKDramaSection();
   }
 
   setKDramaFilter(filter) {
-    this.kDramaFilter = filter || 'all';
+    if (filter === 'in-progress') {
+      this.kDramaSubTab = 'watching';
+    } else if (filter === 'done') {
+      this.kDramaSubTab = 'watched';
+    } else {
+      this.kDramaSubTab = 'watchlist';
+    }
     this.renderKDramaSection();
   }
 
@@ -11884,14 +12238,357 @@ class DiaryApp {
   toggleKDramaWatched(dramaId, epNum) {
     const cur = this.getKDramaEpState(dramaId, epNum);
     if (!cur.taskDone) return;
-    this.saveKDramaEpState(dramaId, epNum, { watched: !cur.watched });
+    const nextWatched = !cur.watched;
+    this.saveKDramaEpState(dramaId, epNum, { watched: nextWatched });
+    this.renderKDramaSection();
+
+    if (nextWatched) {
+      const item = KDRAMA_ITEMS_BY_ID[dramaId];
+      if (item) {
+        const kd = this.getKDramaState();
+        const rt = this.getKDramaItemRuntime(item, kd);
+        if (rt.status !== 'watched' && rt.status !== 'dropped' && rt.watched >= rt.totalUnits) {
+          this.openKDramaRatingModal(dramaId, { moveToWatched: true });
+        }
+      }
+    }
+  }
+
+  finishKDramaItem(itemId) {
+    const item = KDRAMA_ITEMS_BY_ID[itemId];
+    if (!item) return;
+    this.openKDramaRatingModal(itemId, { moveToWatched: true });
+  }
+
+  dropKDramaItem(itemId) {
+    const item = KDRAMA_ITEMS_BY_ID[itemId];
+    if (!item) return;
+    this.saveKDramaState(kd => ({
+      ...kd,
+      statuses: {
+        ...(kd.statuses || {}),
+        [itemId]: 'dropped'
+      }
+    }));
+    this.showToast(`⛔ Перенесено в «Брошенные»: ${item.titleRu}`);
     this.renderKDramaSection();
   }
 
+  restoreKDramaItem(itemId) {
+    const item = KDRAMA_ITEMS_BY_ID[itemId];
+    if (!item) return;
+    this.saveKDramaState(kd => {
+      const nextOrder = Array.isArray(kd.watchlistOrder) ? [...kd.watchlistOrder] : [];
+      if (!nextOrder.includes(itemId)) {
+        nextOrder.push(itemId);
+      }
+      return {
+        ...kd,
+        statuses: {
+          ...(kd.statuses || {}),
+          [itemId]: 'watchlist'
+        },
+        watchlistOrder: nextOrder
+      };
+    });
+    this.showToast(`↩ Возвращено в очередь: ${item.titleRu}`);
+    this.renderKDramaSection();
+  }
+
+  reorderKDramaWatchlist(fromId, targetId) {
+    if (!fromId || !targetId || fromId === targetId) return false;
+    let changed = false;
+    this.saveKDramaState(kd => {
+      const order = Array.isArray(kd.watchlistOrder) ? [...kd.watchlistOrder] : [];
+      const fromIdx = order.indexOf(fromId);
+      const targetIdx = order.indexOf(targetId);
+      if (fromIdx === -1 || targetIdx === -1) return kd;
+      order.splice(fromIdx, 1);
+      const newTargetIdx = order.indexOf(targetId);
+      const insertAt = fromIdx < targetIdx ? newTargetIdx + 1 : newTargetIdx;
+      order.splice(insertAt, 0, fromId);
+      changed = true;
+      return {
+        ...kd,
+        watchlistOrder: order
+      };
+    });
+    if (changed) {
+      this.renderKDramaSection();
+    }
+    return changed;
+  }
+
+  bindKDramaDragAndDrop(gridEl) {
+    if (!gridEl || typeof gridEl.addEventListener !== 'function') return;
+
+    const isInteractiveTarget = (target) => Boolean(
+      target && typeof target.closest === 'function' && target.closest('button, input, select, label, option, textarea')
+    );
+
+    const clearDragClasses = () => {
+      gridEl.querySelectorAll('.kd-media-card').forEach(c => {
+        c.classList.remove('is-dragging', 'is-drag-over');
+      });
+    };
+
+    let draggedId = null;
+
+    gridEl.addEventListener('dragstart', (e) => {
+      if (isInteractiveTarget(e.target)) {
+        e.preventDefault();
+        return;
+      }
+      const card = e.target.closest('.kd-media-card[data-kd-draggable="true"]');
+      if (!card) return;
+      draggedId = card.dataset.kdId;
+      card.classList.add('is-dragging');
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', draggedId);
+      }
+    });
+
+    gridEl.addEventListener('dragover', (e) => {
+      if (!draggedId) return;
+      const card = e.target.closest('.kd-media-card[data-kd-draggable="true"]');
+      if (!card || card.dataset.kdId === draggedId) return;
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+      gridEl.querySelectorAll('.kd-media-card.is-drag-over').forEach(el => {
+        if (el !== card) el.classList.remove('is-drag-over');
+      });
+      card.classList.add('is-drag-over');
+    });
+
+    gridEl.addEventListener('dragleave', (e) => {
+      const card = e.target.closest('.kd-media-card[data-kd-draggable="true"]');
+      if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
+        card.classList.remove('is-drag-over');
+      }
+    });
+
+    gridEl.addEventListener('drop', (e) => {
+      if (!draggedId) return;
+      const targetCard = e.target.closest('.kd-media-card[data-kd-draggable="true"]');
+      e.preventDefault();
+      const from = draggedId;
+      draggedId = null;
+      clearDragClasses();
+      if (targetCard && targetCard.dataset.kdId && targetCard.dataset.kdId !== from) {
+        this.reorderKDramaWatchlist(from, targetCard.dataset.kdId);
+      }
+    });
+
+    gridEl.addEventListener('dragend', () => {
+      draggedId = null;
+      clearDragClasses();
+    });
+
+    // Тач-поддержка: долгое нажатие (~220 мс) для перетаскивания на телефоне/планшете
+    let touchTimer = null;
+    let touchDragId = null;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchTargetId = null;
+
+    const resetTouchState = () => {
+      if (touchTimer) {
+        clearTimeout(touchTimer);
+        touchTimer = null;
+      }
+      touchDragId = null;
+      touchTargetId = null;
+      clearDragClasses();
+    };
+
+    gridEl.addEventListener('touchstart', (e) => {
+      if (isInteractiveTarget(e.target) || !e.touches || e.touches.length !== 1) return;
+      const card = e.target.closest('.kd-media-card[data-kd-draggable="true"]');
+      if (!card) return;
+      const touch = e.touches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      touchTimer = setTimeout(() => {
+        touchDragId = card.dataset.kdId;
+        card.classList.add('is-dragging');
+      }, 220);
+    }, { passive: true });
+
+    gridEl.addEventListener('touchmove', (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      if (!touchDragId) {
+        if (touchTimer && (Math.abs(touch.clientX - touchStartX) > 10 || Math.abs(touch.clientY - touchStartY) > 10)) {
+          clearTimeout(touchTimer);
+          touchTimer = null;
+        }
+        return;
+      }
+      if (e.cancelable) e.preventDefault();
+      if (typeof document.elementFromPoint === 'function') {
+        const under = document.elementFromPoint(touch.clientX, touch.clientY);
+        const overCard = under ? under.closest('.kd-media-card[data-kd-draggable="true"]') : null;
+        gridEl.querySelectorAll('.kd-media-card.is-drag-over').forEach(el => el.classList.remove('is-drag-over'));
+        if (overCard && overCard.dataset.kdId !== touchDragId) {
+          overCard.classList.add('is-drag-over');
+          touchTargetId = overCard.dataset.kdId;
+        } else {
+          touchTargetId = null;
+        }
+      }
+    }, { passive: false });
+
+    gridEl.addEventListener('touchend', () => {
+      const from = touchDragId;
+      const to = touchTargetId;
+      resetTouchState();
+      if (from && to && from !== to) {
+        this.reorderKDramaWatchlist(from, to);
+      }
+    });
+
+    gridEl.addEventListener('touchcancel', resetTouchState);
+  }
+
+  toggleKDramaFavorite(itemId) {
+    const item = KDRAMA_ITEMS_BY_ID[itemId];
+    if (!item) return;
+    let isFavNow = false;
+    this.saveKDramaState(kd => {
+      const nextFavs = { ...(kd.favorites || {}) };
+      if (nextFavs[itemId]) {
+        delete nextFavs[itemId];
+        isFavNow = false;
+      } else {
+        nextFavs[itemId] = true;
+        isFavNow = true;
+      }
+      return { ...kd, favorites: nextFavs };
+    });
+    this.showToast(isFavNow ? `★ Добавлено в избранное: ${item.titleRu}` : `Убрано из избранного: ${item.titleRu}`);
+    this.renderKDramaSection();
+  }
+
+  setKDramaMyRating(itemId, ratingVal) {
+    const n = parseFloat(ratingVal);
+    if (!KDRAMA_ITEMS_BY_ID[itemId] || !Number.isFinite(n) || n < 1 || n > 10) return;
+    const rounded = Math.round(n * 2) / 2;
+    this.saveKDramaState(kd => ({
+      ...kd,
+      myRatings: {
+        ...(kd.myRatings || {}),
+        [itemId]: rounded
+      }
+    }));
+    this.renderKDramaSection();
+  }
+
+  openKDramaRatingModal(itemId, options = {}) {
+    const item = KDRAMA_ITEMS_BY_ID[itemId];
+    const modal = document.getElementById('kdRatingModal');
+    const body = document.getElementById('kdRatingModalBody');
+    const titleEl = document.getElementById('kdRatingModalTitle');
+    const subEl = document.getElementById('kdRatingModalSubtitle');
+    if (!item || !modal || !body) return;
+
+    const kd = this.getKDramaState();
+    const curRating = typeof kd.myRatings[itemId] === 'number' ? kd.myRatings[itemId] : 9;
+    this._kdRatingModalCtx = {
+      itemId,
+      selectedRating: curRating,
+      moveToWatched: Boolean(options.moveToWatched)
+    };
+
+    if (titleEl) titleEl.textContent = options.moveToWatched ? 'Тайтл завершён! Ваша оценка' : 'Моя оценка';
+    if (subEl) subEl.textContent = `${item.titleRu} (${item.titleEn}, ${item.year})`;
+
+    const values = [];
+    for (let v = 1; v <= 10; v += 0.5) {
+      values.push(v);
+    }
+
+    body.innerHTML = `
+      <div class="kd-rating-options-grid">
+        ${values.map(v => `
+          <button type="button" class="kd-rating-opt-btn ${v === curRating ? 'active' : ''}" data-kd-rate="${v}" onclick="app.setKDramaModalRating(${v})">
+            ${v}/10
+          </button>
+        `).join('')}
+      </div>
+      <div class="modal-footer" style="padding: 4px 0 0; margin-top: 4px; display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" class="kd-action-btn" onclick="app.closeKDramaRatingModal()">Отмена</button>
+        <button type="button" class="btn-primary-modal" onclick="app.confirmKDramaRatingModal()">
+          ${options.moveToWatched ? 'Сохранить и перенести в «Просмотрено»' : 'Сохранить оценку'}
+        </button>
+      </div>
+    `;
+    modal.style.display = 'flex';
+  }
+
+  setKDramaModalRating(val) {
+    if (!this._kdRatingModalCtx) return;
+    this._kdRatingModalCtx.selectedRating = val;
+    const body = document.getElementById('kdRatingModalBody');
+    if (body) {
+      body.querySelectorAll('[data-kd-rate]').forEach(btn => {
+        btn.classList.toggle('active', parseFloat(btn.getAttribute('data-kd-rate')) === val);
+      });
+    }
+  }
+
+  confirmKDramaRatingModal() {
+    if (!this._kdRatingModalCtx) return;
+    const { itemId, selectedRating, moveToWatched } = this._kdRatingModalCtx;
+    const rounded = Math.round(parseFloat(selectedRating) * 2) / 2;
+    this.saveKDramaState(kd => {
+      const nextRatings = { ...(kd.myRatings || {}), [itemId]: rounded };
+      const nextStatuses = { ...(kd.statuses || {}) };
+      const nextWatchedOrder = Array.isArray(kd.watchedOrder) ? [...kd.watchedOrder] : [];
+      let nextEpisodes = kd.episodes || {};
+      if (moveToWatched) {
+        nextStatuses[itemId] = 'watched';
+        if (!nextWatchedOrder.includes(itemId)) {
+          nextWatchedOrder.push(itemId);
+        }
+        const item = KDRAMA_ITEMS_BY_ID[itemId];
+        if (item) {
+          const totalUnits = item.type === 'movie' ? 1 : (item.episodes || 1);
+          nextEpisodes = { ...nextEpisodes };
+          for (let ep = 1; ep <= totalUnits; ep++) {
+            const key = `${itemId}_${ep}`;
+            const curEp = nextEpisodes[key] || {};
+            nextEpisodes[key] = {
+              preset: curEp.preset || KDRAMA_TASK_PRESETS[0],
+              customText: curEp.customText || '',
+              taskDone: true,
+              watched: true
+            };
+          }
+        }
+      }
+      return {
+        ...kd,
+        episodes: nextEpisodes,
+        myRatings: nextRatings,
+        statuses: nextStatuses,
+        watchedOrder: nextWatchedOrder
+      };
+    });
+    this.closeKDramaRatingModal();
+    this.showToast(moveToWatched ? `✓ Перенесено в «Просмотрено» (${rounded}/10)` : `★ Оценка обновлена: ${rounded}/10`);
+    this.renderKDramaSection();
+  }
+
+  closeKDramaRatingModal() {
+    const modal = document.getElementById('kdRatingModal');
+    if (modal) modal.style.display = 'none';
+    this._kdRatingModalCtx = null;
+  }
+
   formatKDramaEpisodeLabel(drama, epNum) {
-    if (drama.id === 'kd_sweet_home') {
-      const season = epNum <= 10 ? 'S1' : (epNum <= 20 ? 'S2' : 'S3');
-      return `Серия ${epNum} (${season})`;
+    if (drama.type === 'movie') {
+      return `Фильм (${this.formatKDramaDuration(drama.durationMin || 100)})`;
     }
     if (drama.id === 'kd_glory') {
       const part = epNum <= 8 ? 'ч. 1' : 'ч. 2';
@@ -11901,11 +12598,204 @@ class DiaryApp {
       const season = epNum <= 6 ? 'S1' : 'S2';
       return `Серия ${epNum} (${season})`;
     }
+    if (drama.id === 'kd_penthouse') {
+      const season = epNum <= 21 ? 'S1' : (epNum <= 34 ? 'S2' : 'S3');
+      return `Серия ${epNum} (${season})`;
+    }
     return `Серия ${epNum}`;
   }
 
   isKDramaSprintPaused(dateISO = this.toISODate(new Date())) {
     return Boolean(dateISO && dateISO >= '2027-05-22' && dateISO <= '2027-06-10');
+  }
+
+  renderKDramaWatchedCardHtml(item, idx, runtime) {
+    const isMovie = item.type === 'movie';
+    const formatText = isMovie
+      ? `1 фильм • ${this.formatKDramaDuration(item.durationMin || 100)}`
+      : `${item.episodes} сер. • ${this.formatKDramaDuration(this.getKDramaItemTotalMinutes(item), true)}`;
+    const myRateLabel = runtime.myRating !== null ? `${runtime.myRating}/10` : 'Оценить';
+
+    return `
+      <article class="kd-watched-item">
+        <div class="kd-watched-main">
+          <span class="kd-watched-index">#${idx + 1}</span>
+          <div style="min-width: 0; flex: 1;">
+            <div class="kd-title-ru">${this.escapeHtml(item.titleRu)}</div>
+            <div class="kd-title-en">${this.escapeHtml(item.titleEn)}</div>
+            <div class="kd-card-meta-row">
+              <span class="kd-badge ${isMovie ? 'is-movie' : 'is-drama'}">${isMovie ? 'Фильм' : 'Дорама'}</span>
+              <span class="kd-badge">${this.escapeHtml(item.year)}</span>
+              <span class="kd-badge">${this.escapeHtml(item.country)}</span>
+              <span class="kd-badge">${this.escapeHtml(formatText)}</span>
+              <span class="kd-badge is-rating">★ ~${item.intl}</span>
+            </div>
+            ${item.note ? `<div class="kd-watched-note">${this.escapeHtml(item.note)}</div>` : ''}
+          </div>
+        </div>
+        <div class="kd-watched-right">
+          <button type="button" class="kd-my-rating-btn" onclick="app.openKDramaRatingModal('${item.id}')" title="Изменить мою оценку (1–10)">
+            Моя: ${myRateLabel} ✎
+          </button>
+          <button type="button" class="kd-icon-btn ${runtime.isFavorite ? 'is-fav-active' : ''}" onclick="app.toggleKDramaFavorite('${item.id}')" title="${runtime.isFavorite ? 'Убрать из избранного' : 'В избранное'}">
+            ${runtime.isFavorite ? '★ Избр.' : '☆'}
+          </button>
+        </div>
+      </article>
+    `;
+  }
+
+  renderKDramaQueueCardHtml(item, runtime, kDramaState, options = {}) {
+    const isMovie = item.type === 'movie';
+    const isExpanded = this.kDramaExpanded.has(item.id);
+    const isDraggable = Boolean(options.draggable);
+    const totalUnits = runtime.totalUnits;
+    let episodesHtml = '';
+    if (isExpanded) {
+      const rows = [];
+      for (let ep = 1; ep <= totalUnits; ep++) {
+        const epSt = this.getKDramaEpState(item.id, ep, kDramaState);
+        const epLabel = this.formatKDramaEpisodeLabel(item, ep);
+        const isCustomPreset = epSt.preset === '✍️ Своё задание ≤25 мин';
+        rows.push(`
+          <div class="kd-ep-row ${epSt.taskDone ? 'is-unlocked' : ''} ${epSt.watched ? 'is-watched' : ''}">
+            <div class="kd-ep-top">
+              <label class="kd-ep-step-label">
+                <input type="checkbox" class="hw-checkbox" ${epSt.taskDone ? 'checked' : ''} onchange="app.toggleKDramaTask('${item.id}', ${ep})" />
+                <span>1) Задание &le;25 мин</span>
+              </label>
+              <label class="kd-ep-step-label ${!epSt.taskDone ? 'is-locked' : ''}">
+                <input type="checkbox" class="hw-checkbox" ${epSt.watched ? 'checked' : ''} ${!epSt.taskDone ? 'disabled' : ''} onchange="app.toggleKDramaWatched('${item.id}', ${ep})" />
+                <span>${epSt.watched ? '✅' : (epSt.taskDone ? '🔓' : '🔒')} ${epLabel}</span>
+              </label>
+            </div>
+            <div class="kd-ep-controls">
+              <select class="ss-inline-tag-select kd-preset-select" aria-label="Задание для разблокировки ${epLabel}" onchange="app.setKDramaPreset('${item.id}', ${ep}, this.value)">
+                ${KDRAMA_TASK_PRESETS.map(p => `<option value="${this.escapeHtml(p)}" ${epSt.preset === p ? 'selected' : ''}>${this.escapeHtml(p)}</option>`).join('')}
+              </select>
+            </div>
+            ${isCustomPreset ? `
+              <input type="text" class="ss-inline-input" placeholder="Своё задание ≤25 мин..." value="${this.escapeHtml(epSt.customText)}" onchange="app.setKDramaCustomText('${item.id}', ${ep}, this.value)" />
+            ` : ''}
+          </div>
+        `);
+      }
+      episodesHtml = `<div class="kd-episodes-list">${rows.join('')}</div>`;
+    }
+
+    const formatBadge = isMovie
+      ? `Фильм • ${this.formatKDramaDuration(item.durationMin || 100)}`
+      : `Дорама • ${item.episodes} сер.`;
+
+    return `
+      <article class="kd-media-card ${runtime.isDone ? 'is-complete' : ''}" data-kd-id="${item.id}" ${isDraggable ? 'draggable="true" data-kd-draggable="true"' : ''}>
+        <div class="kd-card-top" style="cursor: pointer;" onclick="app.toggleKDramaCard('${item.id}')">
+          <div class="kd-card-title-wrap">
+            ${isDraggable ? `<span class="kd-drag-handle" title="Зажмите и перетащите для изменения порядка" aria-label="Перетащить карточку" onclick="event.stopPropagation()">⠿</span>` : ''}
+            <div style="min-width: 0;">
+              <div class="kd-title-ru">${this.escapeHtml(item.titleRu)}</div>
+              <div class="kd-title-en">${this.escapeHtml(item.titleEn)}</div>
+              <div class="kd-card-meta-row">
+                <span class="kd-badge ${isMovie ? 'is-movie' : 'is-drama'}">${this.escapeHtml(formatBadge)}</span>
+                <span class="kd-badge">${this.escapeHtml(item.year)}</span>
+                <span class="kd-badge">${this.escapeHtml(item.country)}</span>
+                ${item.intl ? `<span class="kd-badge is-rating">★ ~${item.intl}</span>` : ''}
+                ${item.partsNote ? `<span class="kpi-sub">${this.escapeHtml(item.partsNote)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+            <button type="button" class="kd-icon-btn ${runtime.isFavorite ? 'is-fav-active' : ''}" onclick="event.stopPropagation(); app.toggleKDramaFavorite('${item.id}')" title="${runtime.isFavorite ? 'Убрать из избранного' : 'В избранное'}">
+              ${runtime.isFavorite ? '★' : '☆'}
+            </button>
+            <span class="ap-unit-progress-pill ${runtime.isDone ? 'is-done' : ''}">${runtime.watched}/${totalUnits}</span>
+            <span class="kpi-sub">${isExpanded ? '▲' : '▼'}</span>
+          </div>
+        </div>
+
+        <div class="ap-unit-progress-track">
+          <div class="ap-unit-progress-fill" style="width: ${runtime.pct}%;"></div>
+        </div>
+
+        <div class="kd-card-actions">
+          <button type="button" class="kd-action-btn" onclick="app.toggleKDramaCard('${item.id}')">
+            ${isExpanded ? 'Свернуть' : (isMovie ? `Разбл.: ${runtime.unlocked}/1` : `Открыть ${totalUnits} сер. (разбл.: ${runtime.unlocked})`)}
+          </button>
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            ${runtime.status === 'dropped' ? `
+              <button type="button" class="kd-action-btn is-primary" onclick="app.restoreKDramaItem('${item.id}')">↩ Вернуть</button>
+            ` : `
+              <button type="button" class="kd-action-btn is-primary" onclick="app.finishKDramaItem('${item.id}')" title="Завершить и выставить оценку">✓ Завершить</button>
+              <button type="button" class="kd-icon-btn is-danger" onclick="app.dropKDramaItem('${item.id}')" title="Перенести в брошенные">Бросить</button>
+            `}
+          </div>
+        </div>
+
+        ${episodesHtml}
+      </article>
+    `;
+  }
+
+  renderKDramaActorsTabHtml(watchedItems, runtimeMap) {
+    return `
+      <div class="kd-actors-grid" aria-label="Карточки актёров (20)">
+        ${KDRAMA_ACTORS.map(actor => {
+          const actorWatched = watchedItems.filter(item => Array.isArray(item.actors) && item.actors.includes(actor.id));
+          return `
+            <article class="kd-actor-card" data-kd-actor-id="${actor.id}">
+              <div class="kd-actor-header">
+                <div style="min-width: 0;">
+                  <div class="kd-title-ru">${this.escapeHtml(actor.nameRu)}</div>
+                  <div class="kd-title-en">${this.escapeHtml(actor.nameEn)}</div>
+                </div>
+                <span class="kd-badge ${actorWatched.length > 0 ? 'is-drama' : ''}">Просмотрено: ${actorWatched.length}</span>
+              </div>
+
+              <div class="kd-actor-bio-table">
+                <div class="kd-actor-bio-row">
+                  <span class="kd-actor-bio-label">ДР</span>
+                  <span class="kd-actor-bio-val">${this.escapeHtml(actor.birth)}</span>
+                </div>
+                <div class="kd-actor-bio-row">
+                  <span class="kd-actor-bio-label">Зодиак</span>
+                  <span class="kd-actor-bio-val">${this.escapeHtml(actor.zodiac)}</span>
+                </div>
+                <div class="kd-actor-bio-row">
+                  <span class="kd-actor-bio-label">Рост</span>
+                  <span class="kd-actor-bio-val">${this.escapeHtml(actor.height)}</span>
+                </div>
+                <div class="kd-actor-bio-row">
+                  <span class="kd-actor-bio-label">Страна</span>
+                  <span class="kd-actor-bio-val">${this.escapeHtml(actor.country)}</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="kd-actor-watched-title">Просмотренные дорамы с актёром</div>
+                ${actorWatched.length === 0 ? `
+                  <div class="kpi-sub">Пока нет просмотренных тайтлов с этим актёром.</div>
+                ` : `
+                  <div class="kd-actor-watched-list">
+                    ${actorWatched.map(item => {
+                      const rt = runtimeMap[item.id];
+                      const rateText = (rt && rt.myRating !== null) ? `${rt.myRating}/10` : '—';
+                      return `
+                        <div class="kd-actor-watched-item">
+                          <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${this.escapeHtml(item.titleRu)} (${this.escapeHtml(item.year)})">
+                            ${this.escapeHtml(item.titleRu)} <span class="kpi-sub">(${this.escapeHtml(item.year)})</span>
+                          </span>
+                          <span class="kd-badge is-rating" style="flex-shrink: 0;">★ ${rateText}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                `}
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `;
   }
 
   renderKDramaSection() {
@@ -11914,56 +12804,164 @@ class DiaryApp {
 
     const todayISO = this.toISODate(new Date());
     const isSprintPaused = this.isKDramaSprintPaused(todayISO);
+    const kDramaState = this.getKDramaState();
 
-    let totalEpisodes = 0;
-    let totalUnlocked = 0;
-    let totalWatched = 0;
+    const runtimeMap = {};
+    let queueTotalUnits = 0;
+    let queueUnlocked = 0;
+    let queueWatched = 0;
 
-    const dramaStatsMap = {};
-    KDRAMA_CATALOG.forEach(d => {
-      let dUnlocked = 0;
-      let dWatched = 0;
-      for (let ep = 1; ep <= d.episodes; ep++) {
-        const st = this.getKDramaEpState(d.id, ep);
-        if (st.taskDone) dUnlocked++;
-        if (st.watched) dWatched++;
+    KDRAMA_ALL_ITEMS.forEach(item => {
+      const rt = this.getKDramaItemRuntime(item, kDramaState);
+      runtimeMap[item.id] = rt;
+      if (rt.status !== 'watched' && rt.status !== 'dropped') {
+        queueTotalUnits += rt.totalUnits;
+        queueUnlocked += rt.unlocked;
+        queueWatched += rt.watched;
       }
-      totalEpisodes += d.episodes;
-      totalUnlocked += dUnlocked;
-      totalWatched += dWatched;
-      dramaStatsMap[d.id] = {
-        unlocked: dUnlocked,
-        watched: dWatched,
-        pct: d.episodes === 0 ? 0 : Math.round((dWatched / d.episodes) * 100),
-        isDone: dWatched === d.episodes,
-        inProgress: dUnlocked > 0 && dWatched < d.episodes
-      };
     });
 
-    const totalPct = totalEpisodes === 0 ? 0 : Math.round((totalWatched / totalEpisodes) * 100);
+    const totalPct = queueTotalUnits === 0 ? 0 : Math.round((queueWatched / queueTotalUnits) * 100);
     const cntEl = document.getElementById('kDramaProgressCountText');
-    if (cntEl) cntEl.textContent = `Серий: ${totalWatched} из ${totalEpisodes} (разбл. ${totalUnlocked})`;
+    if (cntEl) cntEl.textContent = `В очереди: просмотрено ${queueWatched} из ${queueTotalUnits} (разбл. ${queueUnlocked})`;
     const pctEl = document.getElementById('kDramaProgressPercentBadge');
     if (pctEl) pctEl.textContent = `${totalPct}%`;
     const barEl = document.getElementById('kDramaHeaderProgressBar');
     if (barEl) barEl.style.width = `${totalPct}%`;
 
-    const filteredDramas = KDRAMA_CATALOG.filter(d => {
-      const st = dramaStatsMap[d.id];
-      if (this.kDramaFilter === 'p1') return d.priority === 1;
-      if (this.kDramaFilter === 'p2') return d.priority === 2;
-      if (this.kDramaFilter === 'in-progress') return st.inProgress || (st.watched > 0 && !st.isDone);
-      if (this.kDramaFilter === 'done') return st.isDone;
-      return true;
-    });
+    const watchlistItems = kDramaState.watchlistOrder
+      .map(id => KDRAMA_ITEMS_BY_ID[id])
+      .filter(item => item && runtimeMap[item.id].status === 'watchlist' && runtimeMap[item.id].watched === 0);
 
-    const filters = [
-      { id: 'all', label: `Все (${KDRAMA_CATALOG.length})` },
-      { id: 'p1', label: 'Приоритет 1 (Сначала)' },
-      { id: 'p2', label: 'Приоритет 2 (Очередь)' },
-      { id: 'in-progress', label: 'В процессе' },
-      { id: 'done', label: 'Завершено' }
+    const watchingItems = kDramaState.watchlistOrder
+      .map(id => KDRAMA_ITEMS_BY_ID[id])
+      .filter(item => item && (runtimeMap[item.id].status === 'watching' || (runtimeMap[item.id].status === 'watchlist' && runtimeMap[item.id].watched > 0)));
+
+    const watchedItems = kDramaState.watchedOrder
+      .map(id => KDRAMA_ITEMS_BY_ID[id])
+      .filter(item => item && runtimeMap[item.id].status === 'watched');
+
+    const favoriteItems = KDRAMA_ALL_ITEMS.filter(item => runtimeMap[item.id].isFavorite);
+    const droppedItems = KDRAMA_ALL_ITEMS.filter(item => runtimeMap[item.id].status === 'dropped');
+
+    const profileTabs = [
+      { id: 'watchlist', icon: '📌', label: 'На потом', count: watchlistItems.length },
+      { id: 'watching', icon: '▶️', label: 'Смотрю', count: watchingItems.length },
+      { id: 'watched', icon: '✅', label: 'Просмотрено', count: watchedItems.length },
+      { id: 'actors', icon: '🎭', label: 'Мои актёры', count: KDRAMA_ACTORS.length },
+      { id: 'favorites', icon: '★', label: 'Избранное', count: favoriteItems.length },
+      { id: 'dropped', icon: '⛔', label: 'Брошенные', count: droppedItems.length }
     ];
+
+    const mediaFilters = [
+      { id: 'all', label: 'Все' },
+      { id: 'drama', label: 'Дорамы' },
+      { id: 'movie', label: 'Фильмы' }
+    ];
+
+    let bodyHtml = '';
+
+    if (this.kDramaSubTab === 'watched') {
+      const stats = this.calcKDramaWatchedStats(watchedItems);
+      const watchedSubSlots = [
+        { id: 'all', label: 'Общее (Все)', count: watchedItems.length },
+        { id: 'drama', label: 'Дорамы (Серии)', count: stats.dramaCount },
+        { id: 'movie', label: 'Фильмы (Короткометраж / Полный метр)', count: stats.movieCount }
+      ];
+      const filteredWatched = watchedItems.filter(item => {
+        if (this.kDramaWatchedSubSlot === 'drama') return item.type === 'drama';
+        if (this.kDramaWatchedSubSlot === 'movie') return item.type === 'movie';
+        return true;
+      });
+
+      bodyHtml = `
+        <div class="kd-watched-stats-grid" aria-label="Статистика просмотренного времени">
+          <div class="kd-stat-card">
+            <span class="kd-stat-label">🎬 Фильмы</span>
+            <span class="kd-stat-value">${stats.movieCount} шт. • ${this.formatKDramaDuration(stats.movieTotalMin, false)}</span>
+            <span class="kd-stat-sub">Точная сумма хронометража</span>
+          </div>
+          <div class="kd-stat-card">
+            <span class="kd-stat-label">📺 Дорамы</span>
+            <span class="kd-stat-value">${stats.dramaCount} шт. • ${stats.dramaTotalEp} сер.</span>
+            <span class="kd-stat-sub">${this.formatKDramaDuration(stats.dramaTotalMin, true)}</span>
+          </div>
+          <div class="kd-stat-card">
+            <span class="kd-stat-label">⏱️ Общее время</span>
+            <span class="kd-stat-value">${stats.totalTitles} тайтлов</span>
+            <span class="kd-stat-sub">${this.formatKDramaDuration(stats.totalMin, true)}</span>
+          </div>
+        </div>
+
+        <div class="kd-subfilters-row">
+          <div class="kd-pills-group" role="group" aria-label="Подслоты Просмотрено">
+            ${watchedSubSlots.map(s => `
+              <button type="button" class="kd-pill-btn ${this.kDramaWatchedSubSlot === s.id ? 'active' : ''}" onclick="app.setKDramaWatchedSubSlot('${s.id}')">
+                <span>${this.escapeHtml(s.label)}</span>
+                <span class="kd-pill-count">${s.count}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        ${filteredWatched.length === 0 ? `
+          <div class="kd-empty-state">В этом подслоте пока нет просмотренных тайтлов.</div>
+        ` : `
+          <div class="kd-watched-list">
+            ${filteredWatched.map((item, idx) => this.renderKDramaWatchedCardHtml(item, idx, runtimeMap[item.id])).join('')}
+          </div>
+        `}
+      `;
+    } else if (this.kDramaSubTab === 'watchlist' || this.kDramaSubTab === 'watching') {
+      const isWatchlist = this.kDramaSubTab === 'watchlist';
+      const sourceList = isWatchlist ? watchlistItems : watchingItems;
+      const filteredList = sourceList.filter(item => {
+        if (this.kDramaMediaFilter === 'drama') return item.type === 'drama';
+        if (this.kDramaMediaFilter === 'movie') return item.type === 'movie';
+        return true;
+      });
+
+      bodyHtml = `
+        <div class="kd-subfilters-row">
+          <div class="kd-pills-group" role="group" aria-label="Фильтр типа тайтлов">
+            ${mediaFilters.map(f => `
+              <button type="button" class="kd-pill-btn ${this.kDramaMediaFilter === f.id ? 'active' : ''}" onclick="app.setKDramaMediaFilter('${f.id}')">
+                ${this.escapeHtml(f.label)}
+              </button>
+            `).join('')}
+          </div>
+          ${isWatchlist && filteredList.length > 1 ? `<span class="kpi-sub">⠿ Перетащите карточку (или удерживайте на телефоне), чтобы изменить порядок</span>` : ''}
+        </div>
+
+        ${filteredList.length === 0 ? `
+          <div class="kd-empty-state">В этом разделе пока нет тайтлов.</div>
+        ` : `
+          <div class="kd-watchlist-grid" ${isWatchlist ? 'id="kdWatchlistGrid"' : ''}>
+            ${filteredList.map(item => this.renderKDramaQueueCardHtml(item, runtimeMap[item.id], kDramaState, { draggable: isWatchlist })).join('')}
+          </div>
+        `}
+      `;
+    } else if (this.kDramaSubTab === 'favorites') {
+      bodyHtml = favoriteItems.length === 0 ? `
+        <div class="kd-empty-state">Пока нет избранных тайтлов. Нажмите «☆» на любой карточке, чтобы добавить сюда.</div>
+      ` : `
+        <div class="kd-watched-list">
+          ${favoriteItems.map((item, idx) => runtimeMap[item.id].status === 'watched'
+            ? this.renderKDramaWatchedCardHtml(item, idx, runtimeMap[item.id])
+            : this.renderKDramaQueueCardHtml(item, runtimeMap[item.id], kDramaState)).join('')}
+        </div>
+      `;
+    } else if (this.kDramaSubTab === 'dropped') {
+      bodyHtml = droppedItems.length === 0 ? `
+        <div class="kd-empty-state">Список брошенных тайтлов пуст.</div>
+      ` : `
+        <div class="kd-watchlist-grid">
+          ${droppedItems.map(item => this.renderKDramaQueueCardHtml(item, runtimeMap[item.id], kDramaState)).join('')}
+        </div>
+      `;
+    } else {
+      bodyHtml = this.renderKDramaActorsTabHtml(watchedItems, runtimeMap);
+    }
 
     container.innerHTML = `
       ${isSprintPaused ? `
@@ -11972,90 +12970,23 @@ class DiaryApp {
           <span class="kpi-mode-chip">PAUSED</span>
         </div>
       ` : ''}
-      <div class="ap-filter-pills" role="group" aria-label="Фильтр K-Drama">
-        ${filters.map(f => `
-          <button type="button" class="ap-filter-pill ${this.kDramaFilter === f.id ? 'active' : ''}" onclick="app.setKDramaFilter('${f.id}')">
-            ${this.escapeHtml(f.label)}
+
+      <nav class="kd-profile-tabs" role="tablist" aria-label="Разделы профиля K-Drama">
+        ${profileTabs.map(t => `
+          <button type="button" role="tab" aria-selected="${this.kDramaSubTab === t.id ? 'true' : 'false'}" class="kd-profile-tab ${this.kDramaSubTab === t.id ? 'active' : ''}" onclick="app.setKDramaSubTab('${t.id}')">
+            <span>${t.icon}</span>
+            <span>${this.escapeHtml(t.label)}</span>
+            <span class="kd-tab-count">${t.count}</span>
           </button>
         `).join('')}
-      </div>
+      </nav>
 
-      ${filteredDramas.length === 0 ? `
-        <div style="text-align: center; padding: 36px; color: var(--text-muted); background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
-          В этой категории пока нет дорам.
-        </div>
-      ` : `
-        <div class="ap-master-checklist-grid">
-          ${filteredDramas.map(d => {
-            const st = dramaStatsMap[d.id];
-            const isExpanded = this.kDramaExpanded.has(d.id);
-            let episodesHtml = '';
-            if (isExpanded) {
-              const rows = [];
-              for (let ep = 1; ep <= d.episodes; ep++) {
-                const epSt = this.getKDramaEpState(d.id, ep);
-                const epLabel = this.formatKDramaEpisodeLabel(d, ep);
-                const isCustomPreset = epSt.preset === '✍️ Своё задание ≤25 мин';
-                rows.push(`
-                  <div class="kd-ep-row ${epSt.taskDone ? 'is-unlocked' : ''} ${epSt.watched ? 'is-watched' : ''}">
-                    <div class="kd-ep-top">
-                      <label class="kd-ep-step-label">
-                        <input type="checkbox" class="hw-checkbox" ${epSt.taskDone ? 'checked' : ''} onchange="app.toggleKDramaTask('${d.id}', ${ep})" />
-                        <span>1) Задание &le;25 мин</span>
-                      </label>
-                      <label class="kd-ep-step-label ${!epSt.taskDone ? 'is-locked' : ''}">
-                        <input type="checkbox" class="hw-checkbox" ${epSt.watched ? 'checked' : ''} ${!epSt.taskDone ? 'disabled' : ''} onchange="app.toggleKDramaWatched('${d.id}', ${ep})" />
-                        <span>${epSt.watched ? '✅' : (epSt.taskDone ? '🔓' : '🔒')} ${epLabel}</span>
-                      </label>
-                    </div>
-                    <div class="kd-ep-controls">
-                      <select class="ss-inline-tag-select kd-preset-select" aria-label="Задание для разблокировки ${epLabel}" onchange="app.setKDramaPreset('${d.id}', ${ep}, this.value)">
-                        ${KDRAMA_TASK_PRESETS.map(p => `<option value="${this.escapeHtml(p)}" ${epSt.preset === p ? 'selected' : ''}>${this.escapeHtml(p)}</option>`).join('')}
-                      </select>
-                    </div>
-                    ${isCustomPreset ? `
-                      <input type="text" class="ss-inline-input" placeholder="Своё задание ≤25 мин..." value="${this.escapeHtml(epSt.customText)}" onchange="app.setKDramaCustomText('${d.id}', ${ep}, this.value)" />
-                    ` : ''}
-                  </div>
-                `);
-              }
-              episodesHtml = `<div class="kd-episodes-list">${rows.join('')}</div>`;
-            }
-
-            return `
-              <article class="ap-unit-card ${st.isDone ? 'is-unit-complete' : ''}">
-                <div class="ap-unit-card-header" style="cursor: pointer;" onclick="app.toggleKDramaCard('${d.id}')">
-                  <div class="ap-unit-title-group">
-                    <span class="ap-unit-code">${this.escapeHtml(d.title)}</span>
-                    <div class="kd-card-meta-row">
-                      <span class="kd-prio-badge ${d.priority === 1 ? 'kd-prio-1' : 'kd-prio-2'}">
-                        ${d.priority === 1 ? 'Приоритет 1 • с 11.01' : 'Приоритет 2'}
-                      </span>
-                      ${d.rating ? `<span class="kd-prio-badge kd-prio-2">⭐ ${this.escapeHtml(d.rating)}</span>` : ''}
-                      ${d.partsNote ? `<span class="kpi-sub">${this.escapeHtml(d.partsNote)}</span>` : ''}
-                    </div>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 6px;">
-                    <span class="ap-unit-progress-pill ${st.isDone ? 'is-done' : ''}">${st.watched}/${d.episodes}</span>
-                    <span class="kpi-sub">${isExpanded ? '▲' : '▼'}</span>
-                  </div>
-                </div>
-
-                <div class="ap-unit-progress-track">
-                  <div class="ap-unit-progress-fill" style="width: ${st.pct}%;"></div>
-                </div>
-
-                ${isExpanded ? episodesHtml : `
-                  <button type="button" class="ss-btn-add-trigger" onclick="app.toggleKDramaCard('${d.id}')">
-                    Открыть ${d.episodes} сер. (разблокировано: ${st.unlocked})
-                  </button>
-                `}
-              </article>
-            `;
-          }).join('')}
-        </div>
-      `}
+      ${bodyHtml}
     `;
+
+    if (this.kDramaSubTab === 'watchlist') {
+      this.bindKDramaDragAndDrop(container.querySelector('#kdWatchlistGrid'));
+    }
   }
 
   pluralize(n, forms) {

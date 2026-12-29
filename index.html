@@ -736,12 +736,12 @@
             <div class="ss-title-row">
               <span class="ss-header-icon" aria-hidden="true">🎬</span>
               <div>
-                <h2 class="ss-heading">K-Drama Unlock &bull; 22 дорамы</h2>
-                <p class="ss-subheading">Старт с 11.01.2027 &bull; Разблокировка каждой серии через выполнение полезного задания &le; 25 мин</p>
+                <h2 class="ss-heading">K-Drama • Профиль и Очередь</h2>
+                <p class="ss-subheading">Очередь дорам и фильмов с разблокировкой &le; 25 мин, учёт часов просмотра и база актёров</p>
               </div>
             </div>
             <div class="ss-header-badges">
-              <span class="ss-curriculum-badge">Приоритет 1 &rarr; Приоритет 2</span>
+              <span class="ss-curriculum-badge">Очередь &bull; Просмотрено &bull; Актёры</span>
               <span class="ss-period-tag">🔒 Задание &le;25 мин &rarr; 🔓 Серия</span>
             </div>
           </div>
@@ -1058,6 +1058,23 @@
       <div class="modal-footer">
         <button type="button" class="btn-primary-modal" onclick="app.closeSlotStatsModal()">Закрыть</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Оценка K-Drama (1–10) -->
+  <div id="kdRatingModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="kdRatingModalTitle" onclick="if(event.target === this) app.closeKDramaRatingModal()">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon" aria-hidden="true">⭐</span>
+          <div>
+            <h3 class="modal-title" id="kdRatingModalTitle">Моя оценка</h3>
+            <p class="modal-subtitle" id="kdRatingModalSubtitle">Выберите балл от 1 до 10</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="app.closeKDramaRatingModal()" title="Закрыть (Esc)" aria-label="Закрыть окно оценки">&times;</button>
+      </div>
+      <div class="kd-rating-modal-body" id="kdRatingModalBody"></div>
     </div>
   </div>
 
