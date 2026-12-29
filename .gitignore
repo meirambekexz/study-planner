@@ -21,6 +21,11 @@ IELTS/
 LISTENING 25 11 2026/
 днев новый/
 
+# Портреты актёров K-Drama (должны попадать в репозиторий для GitHub Pages)
+!assets/
+!assets/actors/
+!assets/actors/*
+
 # Системный и IDE мусор
 .DS_Store
 Thumbs.db

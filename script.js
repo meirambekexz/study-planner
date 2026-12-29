@@ -1312,27 +1312,28 @@ const KDRAMA_TASK_PRESETS = [
 ];
 
 const KDRAMA_ACTORS = [
-  { id: "kim_seonho", nameRu: "Ким Сон Хо", nameEn: "Kim Seon-ho", birth: "08.05.1986", zodiac: "Тигр, Телец", height: "183 см", country: "Южная Корея" },
-  { id: "go_younjung", nameRu: "Го Юн Чжон", nameEn: "Go Youn-jung", birth: "22.04.1996", zodiac: "Крыса, Телец", height: "163 см", country: "Южная Корея" },
-  { id: "han_sohee", nameRu: "Хан Со Хи", nameEn: "Han So-hee", birth: "18.11.1993", zodiac: "Петух, Скорпион", height: "165 см", country: "Южная Корея" },
-  { id: "ahn_hyoseop", nameRu: "Ан Хё Соп", nameEn: "Ahn Hyo-seop", birth: "17.04.1995", zodiac: "Свинья, Овен", height: "188 см", country: "Южная Корея" },
-  { id: "kim_minkyu", nameRu: "Ким Мин Гю", nameEn: "Kim Min-kyu", birth: "25.12.1994", zodiac: "Собака, Козерог", height: "183 см", country: "Южная Корея" },
-  { id: "seol_inah", nameRu: "Соль Ин А", nameEn: "Seol In-ah", birth: "03.01.1996", zodiac: "Свинья, Козерог", height: "167 см", country: "Южная Корея" },
-  { id: "kim_sejeong", nameRu: "Ким Се Чжон", nameEn: "Kim Se-jeong", birth: "28.08.1996", zodiac: "Крыса, Дева", height: "164 см", country: "Южная Корея" },
-  { id: "kim_jisoo", nameRu: "Ким Джи Су", nameEn: "Kim Ji-soo", birth: "03.01.1995", zodiac: "Собака, Козерог", height: "162 см", country: "Южная Корея" },
-  { id: "seo_kangjoon", nameRu: "Со Кан Джун", nameEn: "Seo Kang-joon", birth: "12.10.1993", zodiac: "Петух, Весы", height: "183 см", country: "Южная Корея" },
-  { id: "lomon", nameRu: "Пак Соломон / Ломон", nameEn: "Lomon", birth: "11.11.1999", zodiac: "Кролик, Скорпион", height: "183 см", country: "Южная Корея" },
-  { id: "yoon_chanyoung", nameRu: "Юн Чхан Ён", nameEn: "Yoon Chan-young", birth: "25.04.2001", zodiac: "Змея, Телец", height: "177 см", country: "Южная Корея" },
-  { id: "park_jihoon", nameRu: "Пак Джи Хун", nameEn: "Park Ji-hoon", birth: "29.05.1999", zodiac: "Кролик, Близнецы", height: "173 см", country: "Южная Корея" },
-  { id: "lee_sangyi", nameRu: "Ли Сан И", nameEn: "Lee Sang-yi", birth: "27.11.1991", zodiac: "Коза, Стрелец", height: "183 см", country: "Южная Корея" },
-  { id: "woo_dohwan", nameRu: "У До Хван", nameEn: "Woo Do-hwan", birth: "12.07.1992", zodiac: "Обезьяна, Рак", height: "180 см", country: "Южная Корея" },
-  { id: "park_jinyoung", nameRu: "Пак Джин Ён", nameEn: "Park Jin-young", birth: "22.09.1994", zodiac: "Собака, Дева", height: "178 см", country: "Южная Корея" },
-  { id: "jin_kijoo", nameRu: "Чжин Ки Чжу", nameEn: "Jin Ki-joo", birth: "26.01.1989", zodiac: "Дракон, Водолей", height: "171 см", country: "Южная Корея" },
-  { id: "kim_yoojung", nameRu: "Ким Ю Чжон", nameEn: "Kim Yoo-jung", birth: "22.09.1999", zodiac: "Кролик, Дева", height: "165 см", country: "Южная Корея" },
-  { id: "kim_sohyun", nameRu: "Ким Со Хён", nameEn: "Kim So-hyun", birth: "04.06.1999", zodiac: "Кролик, Близнецы", height: "165 см", country: "Южная Корея" },
-  { id: "park_bogum", nameRu: "Пак Бо Гом", nameEn: "Park Bo-gum", birth: "16.06.1993", zodiac: "Петух, Близнецы", height: "182 см", country: "Южная Корея" },
-  { id: "iu", nameRu: "АйЮ / Ли Чжи Ын", nameEn: "IU", birth: "16.05.1993", zodiac: "Петух, Телец", height: "162 см", country: "Южная Корея" }
+  { id: "kim_seonho", gender: "male", photo: "assets/actors/kim_seonho.jpg", nameRu: "Ким Сон Хо", nameEn: "Kim Seon-ho", birth: "08.05.1986", zodiac: "Тигр, Телец", height: "183 см", country: "Южная Корея" },
+  { id: "go_younjung", gender: "female", photo: "assets/actors/go_younjung.jpg", nameRu: "Го Юн Чжон", nameEn: "Go Youn-jung", birth: "22.04.1996", zodiac: "Крыса, Телец", height: "163 см", country: "Южная Корея" },
+  { id: "han_sohee", gender: "female", photo: "assets/actors/han_sohee.jpg", nameRu: "Хан Со Хи", nameEn: "Han So-hee", birth: "18.11.1993", zodiac: "Петух, Скорпион", height: "165 см", country: "Южная Корея" },
+  { id: "ahn_hyoseop", gender: "male", photo: "assets/actors/ahn_hyoseop.jpg", nameRu: "Ан Хё Соп", nameEn: "Ahn Hyo-seop", birth: "17.04.1995", zodiac: "Свинья, Овен", height: "188 см", country: "Южная Корея" },
+  { id: "kim_minkyu", gender: "male", photo: "assets/actors/kim_minkyu.jpg", nameRu: "Ким Мин Гю", nameEn: "Kim Min-kyu", birth: "25.12.1994", zodiac: "Собака, Козерог", height: "183 см", country: "Южная Корея" },
+  { id: "seol_inah", gender: "female", photo: "assets/actors/seol_inah.jpg", nameRu: "Соль Ин А", nameEn: "Seol In-ah", birth: "03.01.1996", zodiac: "Свинья, Козерог", height: "167 см", country: "Южная Корея" },
+  { id: "kim_sejeong", gender: "female", photo: "assets/actors/kim_sejeong.jpg", nameRu: "Ким Се Чжон", nameEn: "Kim Se-jeong", birth: "28.08.1996", zodiac: "Крыса, Дева", height: "164 см", country: "Южная Корея" },
+  { id: "kim_jisoo", gender: "female", photo: "assets/actors/kim_jisoo.jpg", nameRu: "Ким Джи Су", nameEn: "Kim Ji-soo", birth: "03.01.1995", zodiac: "Собака, Козерог", height: "162 см", country: "Южная Корея" },
+  { id: "seo_kangjoon", gender: "male", photo: "assets/actors/seo_kangjoon.jpg", nameRu: "Со Кан Джун", nameEn: "Seo Kang-joon", birth: "12.10.1993", zodiac: "Петух, Весы", height: "183 см", country: "Южная Корея" },
+  { id: "lomon", gender: "male", photo: "assets/actors/lomon.jpg", nameRu: "Пак Соломон / Ломон", nameEn: "Lomon", birth: "11.11.1999", zodiac: "Кролик, Скорпион", height: "183 см", country: "Южная Корея" },
+  { id: "yoon_chanyoung", gender: "male", photo: "assets/actors/yoon_chanyoung.jpg", nameRu: "Юн Чхан Ён", nameEn: "Yoon Chan-young", birth: "25.04.2001", zodiac: "Змея, Телец", height: "177 см", country: "Южная Корея" },
+  { id: "park_jihoon", gender: "male", photo: "assets/actors/park_jihoon.jpg", nameRu: "Пак Джи Хун", nameEn: "Park Ji-hoon", birth: "29.05.1999", zodiac: "Кролик, Близнецы", height: "173 см", country: "Южная Корея" },
+  { id: "lee_sangyi", gender: "male", photo: "assets/actors/lee_sangyi.jpg", nameRu: "Ли Сан И", nameEn: "Lee Sang-yi", birth: "27.11.1991", zodiac: "Коза, Стрелец", height: "183 см", country: "Южная Корея" },
+  { id: "woo_dohwan", gender: "male", photo: "assets/actors/woo_dohwan.jpg", nameRu: "У До Хван", nameEn: "Woo Do-hwan", birth: "12.07.1992", zodiac: "Обезьяна, Рак", height: "180 см", country: "Южная Корея" },
+  { id: "park_jinyoung", gender: "male", photo: "assets/actors/park_jinyoung.jpg", nameRu: "Пак Джин Ён", nameEn: "Park Jin-young", birth: "22.09.1994", zodiac: "Собака, Дева", height: "178 см", country: "Южная Корея" },
+  { id: "jin_kijoo", gender: "female", photo: "assets/actors/jin_kijoo.jpg", nameRu: "Чжин Ки Чжу", nameEn: "Jin Ki-joo", birth: "26.01.1989", zodiac: "Дракон, Водолей", height: "171 см", country: "Южная Корея" },
+  { id: "kim_yoojung", gender: "female", photo: "assets/actors/kim_yoojung.jpg", nameRu: "Ким Ю Чжон", nameEn: "Kim Yoo-jung", birth: "22.09.1999", zodiac: "Кролик, Дева", height: "165 см", country: "Южная Корея" },
+  { id: "kim_sohyun", gender: "female", photo: "assets/actors/kim_sohyun.jpg", nameRu: "Ким Со Хён", nameEn: "Kim So-hyun", birth: "04.06.1999", zodiac: "Кролик, Близнецы", height: "165 см", country: "Южная Корея" },
+  { id: "park_bogum", gender: "male", photo: "assets/actors/park_bogum.jpg", nameRu: "Пак Бо Гом", nameEn: "Park Bo-gum", birth: "16.06.1993", zodiac: "Петух, Близнецы", height: "182 см", country: "Южная Корея" },
+  { id: "iu", gender: "female", photo: "assets/actors/iu.jpg", nameRu: "АйЮ / Ли Чжи Ын", nameEn: "IU", birth: "16.05.1993", zodiac: "Петух, Телец", height: "162 см", country: "Южная Корея" }
 ];
+const KDRAMA_ACTORS_BY_ID = Object.fromEntries(KDRAMA_ACTORS.map(a => [a.id, a]));
 
 const KDRAMA_WATCHED_MOVIES = [
   { id: "km_ziam", type: "movie", titleRu: "Кулаки против зомби", titleEn: "Ziam", year: "2025", country: "Таиланд", episodes: 1, durationMin: 95, intl: 5.3, my: 8, actors: [], initialStatus: "watched" },
@@ -1376,7 +1377,7 @@ const KDRAMA_WATCHED_DRAMAS = [
   { id: "kw_alice_borderland_2", type: "drama", titleRu: "Алиса в Пограничье 2 сезон", titleEn: "Alice in Borderland 2", year: "2022", country: "Япония", episodes: 8, avgEpMin: 60, intl: 8.4, my: 10, actors: [], initialStatus: "watched" },
   { id: "kw_alice_borderland_3", type: "drama", titleRu: "Алиса в Пограничье 3 сезон", titleEn: "Alice in Borderland 3", year: "2025", country: "Япония", episodes: 6, avgEpMin: 60, intl: 7.6, my: 9, actors: [], initialStatus: "watched" },
   { id: "kw_bloodhounds_2", type: "drama", titleRu: "Охотничьи псы 2 сезон", titleEn: "Bloodhounds 2", year: "2026", country: "Юж. Корея", episodes: 7, avgEpMin: 60, intl: 8.0, my: 10, actors: ["woo_dohwan", "lee_sangyi"], initialStatus: "watched" },
-  { id: "kw_true_lesson", type: "drama", titleRu: "Истинное образование", titleEn: "True Lesson / Get Schooled", year: "2026", country: "Юж. Корея", episodes: 10, avgEpMin: 60, intl: 8.0, my: 10, actors: [], note: "1 буллинг в школе, 2 автомеханик, 3 девочки, 4 учитель, 5 родитель, 6 нарко торг школе, 7 азарт игры, 8 родитель ребенок, 9 взлом акк, 10 наркота месть", initialStatus: "watched" },
+  { id: "kw_true_lesson", type: "drama", titleRu: "Истинное образование", titleEn: "True Lesson / Get Schooled", year: "2026", country: "Юж. Корея", episodes: 10, avgEpMin: 60, intl: 8.0, my: 10, actors: [], note: "1 школьный буллинг, 2 автомеханик, 3 конфликт девочек, 4 учитель, 5 родитель, 6 н@ркоторговля в школе, 7 азартные игры, 8 родитель и ребёнок, 9 взлом аккаунта, 10 н@ркотики и месть.", initialStatus: "watched" },
   { id: "kw_boyfriend_on_demand", type: "drama", titleRu: "Парень по подписке", titleEn: "Boyfriend on Demand", year: "2026", country: "Юж. Корея", episodes: 8, avgEpMin: 60, intl: 7.4, my: 10, actors: ["kim_jisoo"], initialStatus: "watched" },
   { id: "kw_bitch_x_rich", type: "drama", titleRu: "Международная старшая школа Чхондам", titleEn: "Bitch X Rich", year: "2023–2025", country: "Юж. Корея", episodes: 11, avgEpMin: 35, intl: 7.3, my: 9, actors: [], note: "1 сезон (10 сер.) + 2 сезон (1 сер.)", initialStatus: "watched" },
   { id: "kw_our_sticky_love", type: "drama", titleRu: "Эта проклятая любовь / Липкая любовь", titleEn: "Our Sticky Love", year: "2026", country: "Юж. Корея", episodes: 12, avgEpMin: 60, intl: 7.8, my: 10, actors: [], initialStatus: "watched" },
@@ -1470,18 +1471,56 @@ function normalizeKDramaState(rawKDrama) {
     };
   }
 
+  const customItems = [];
+  const customSeen = new Set();
+  if (Array.isArray(src.customItems)) {
+    src.customItems.forEach(rawItem => {
+      if (!isObj(rawItem) || !rawItem.id || customSeen.has(rawItem.id) || KDRAMA_ITEMS_BY_ID[rawItem.id]) return;
+      const type = rawItem.type === 'movie' ? 'movie' : 'drama';
+      const titleRu = String(rawItem.titleRu || '').trim();
+      const titleEn = String(rawItem.titleEn || '').trim();
+      if (!titleRu) return;
+      customSeen.add(rawItem.id);
+      const episodesNum = type === 'movie' ? 1 : Math.max(1, parseInt(rawItem.episodes, 10) || 12);
+      const avgEpMin = type === 'movie' ? undefined : Math.max(5, parseInt(rawItem.avgEpMin, 10) || 60);
+      const durationMin = type === 'movie' ? Math.max(5, parseInt(rawItem.durationMin, 10) || 100) : undefined;
+      const intlRaw = parseFloat(rawItem.intl);
+      const intl = (Number.isFinite(intlRaw) && intlRaw >= 1 && intlRaw <= 10) ? Math.round(intlRaw * 10) / 10 : null;
+      const actors = Array.isArray(rawItem.actors) ? rawItem.actors.filter(aid => KDRAMA_ACTORS_BY_ID[aid]) : [];
+      customItems.push({
+        id: String(rawItem.id),
+        isCustom: true,
+        type,
+        titleRu,
+        titleEn: titleEn || titleRu,
+        year: String(rawItem.year || '2026').trim(),
+        country: String(rawItem.country || 'Юж. Корея').trim(),
+        episodes: episodesNum,
+        ...(avgEpMin !== undefined ? { avgEpMin } : {}),
+        ...(durationMin !== undefined ? { durationMin } : {}),
+        ...(intl !== null ? { intl } : {}),
+        actors,
+        initialStatus: 'watchlist'
+      });
+    });
+  }
+
+  const allItemsCombined = [...KDRAMA_ALL_ITEMS, ...customItems];
+  const combinedById = Object.fromEntries(allItemsCombined.map(item => [item.id, item]));
+
   const statuses = {};
   const myRatings = {};
   const defaultWatchlistOrder = [
     ...KDRAMA_WATCHLIST_DRAMAS.map(d => d.id),
-    ...KDRAMA_WATCHLIST_MOVIES.map(m => m.id)
+    ...KDRAMA_WATCHLIST_MOVIES.map(m => m.id),
+    ...customItems.map(c => c.id)
   ];
   const defaultWatchedOrder = [
     ...KDRAMA_WATCHED_MOVIES.map(m => m.id),
     ...KDRAMA_WATCHED_DRAMAS.map(d => d.id)
   ];
 
-  KDRAMA_ALL_ITEMS.forEach(item => {
+  allItemsCombined.forEach(item => {
     statuses[item.id] = item.initialStatus || 'watchlist';
     if (typeof item.my === 'number') {
       myRatings[item.id] = item.my;
@@ -1490,7 +1529,7 @@ function normalizeKDramaState(rawKDrama) {
 
   if (isMigrated && isObj(src.statuses)) {
     Object.entries(src.statuses).forEach(([id, st]) => {
-      if (KDRAMA_ITEMS_BY_ID[id] && ['watchlist', 'watching', 'watched', 'dropped'].includes(st)) {
+      if (combinedById[id] && ['watchlist', 'watching', 'watched', 'dropped'].includes(st)) {
         statuses[id] = st;
       }
     });
@@ -1499,7 +1538,7 @@ function normalizeKDramaState(rawKDrama) {
   if (isObj(src.myRatings)) {
     Object.entries(src.myRatings).forEach(([id, val]) => {
       const n = parseFloat(val);
-      if (KDRAMA_ITEMS_BY_ID[id] && Number.isFinite(n) && n >= 1 && n <= 10) {
+      if (combinedById[id] && Number.isFinite(n) && n >= 1 && n <= 10) {
         myRatings[id] = Math.round(n * 2) / 2;
       }
     });
@@ -1508,18 +1547,18 @@ function normalizeKDramaState(rawKDrama) {
   const favorites = {};
   if (isObj(src.favorites)) {
     Object.entries(src.favorites).forEach(([id, flag]) => {
-      if (KDRAMA_ITEMS_BY_ID[id] && flag) {
+      if (combinedById[id] && flag) {
         favorites[id] = true;
       }
     });
   }
 
-  const buildOrder = (rawArr, defaultArr) => {
+  const buildOrder = (rawArr, defaultArr, appendMissingWatchlist = false) => {
     if (!isMigrated || !Array.isArray(rawArr)) return [...defaultArr];
     const seen = new Set();
     const out = [];
     rawArr.forEach(id => {
-      if (KDRAMA_ITEMS_BY_ID[id] && !seen.has(id)) {
+      if (combinedById[id] && !seen.has(id)) {
         seen.add(id);
         out.push(id);
       }
@@ -1530,23 +1569,65 @@ function normalizeKDramaState(rawKDrama) {
         out.push(id);
       }
     });
-    KDRAMA_ALL_ITEMS.forEach(item => {
-      if (!seen.has(item.id) && statuses[item.id] === 'watchlist') {
-        seen.add(item.id);
-        out.push(item.id);
+    if (appendMissingWatchlist) {
+      allItemsCombined.forEach(item => {
+        if (!seen.has(item.id) && statuses[item.id] === 'watchlist') {
+          seen.add(item.id);
+          out.push(item.id);
+        }
+      });
+    }
+    return out;
+  };
+
+  const oldTrueLessonNote = '1 буллинг в школе, 2 автомеханик, 3 девочки, 4 учитель, 5 родитель, 6 нарко торг школе, 7 азарт игры, 8 родитель ребенок, 9 взлом акк, 10 наркота месть';
+  const newTrueLessonNote = '1 школьный буллинг, 2 автомеханик, 3 конфликт девочек, 4 учитель, 5 родитель, 6 н@ркоторговля в школе, 7 азартные игры, 8 родитель и ребёнок, 9 взлом аккаунта, 10 н@ркотики и месть.';
+  const customNotes = isObj(src.customNotes) ? { ...src.customNotes } : {};
+  if (customNotes.kw_true_lesson === oldTrueLessonNote) {
+    customNotes.kw_true_lesson = newTrueLessonNote;
+  }
+
+  const customActorPhotos = {};
+  if (isObj(src.customActorPhotos)) {
+    Object.entries(src.customActorPhotos).forEach(([actorId, photoVal]) => {
+      if (typeof KDRAMA_ACTORS_BY_ID !== 'undefined' && KDRAMA_ACTORS_BY_ID[actorId] && typeof photoVal === 'string' && photoVal.trim()) {
+        customActorPhotos[actorId] = photoVal.trim();
+      }
+    });
+  }
+
+  const defaultActorsOrder = KDRAMA_ACTORS.map(a => a.id);
+  const actorsOrder = (() => {
+    if (!Array.isArray(src.actorsOrder)) return [...defaultActorsOrder];
+    const seen = new Set();
+    const out = [];
+    src.actorsOrder.forEach(id => {
+      if (KDRAMA_ACTORS_BY_ID[id] && !seen.has(id)) {
+        seen.add(id);
+        out.push(id);
+      }
+    });
+    defaultActorsOrder.forEach(id => {
+      if (!seen.has(id)) {
+        seen.add(id);
+        out.push(id);
       }
     });
     return out;
-  };
+  })();
 
   return {
     v44Migrated: true,
     episodes,
+    customItems,
     statuses,
     myRatings,
     favorites,
-    watchlistOrder: buildOrder(src.watchlistOrder, defaultWatchlistOrder),
-    watchedOrder: buildOrder(src.watchedOrder, defaultWatchedOrder)
+    customNotes,
+    customActorPhotos,
+    actorsOrder,
+    watchlistOrder: buildOrder(src.watchlistOrder, defaultWatchlistOrder, true),
+    watchedOrder: buildOrder(src.watchedOrder, defaultWatchedOrder, false)
   };
 }
 
@@ -2910,6 +2991,7 @@ class DiaryApp {
     this.kDramaSubTab = 'watchlist'; // 'watchlist' | 'watching' | 'watched' | 'actors' | 'favorites' | 'dropped'
     this.kDramaMediaFilter = 'all'; // 'all' | 'drama' | 'movie'
     this.kDramaWatchedSubSlot = 'all'; // 'all' | 'drama' | 'movie'
+    this.kDramaActorGenderFilter = 'all'; // 'all' | 'male' | 'female'
     this.kDramaExpanded = new Set();
 
     // Состояние UI-виджетов
@@ -3093,9 +3175,18 @@ class DiaryApp {
 
     this.closeMobileSidebar();
     this.syncGlobalKpiVisibility();
+    this.syncFooterVisibility();
 
     // Мгновенное обновление Live-индикатора для активной вкладки
     this.updateLiveIndicator();
+  }
+
+  syncFooterVisibility() {
+    const footerEl = document.getElementById('appFooter') || document.querySelector('footer.app-footer');
+    if (!footerEl) return;
+    const hideFooter = (this.activeMainTab !== 'schedule');
+    footerEl.classList.toggle('is-footer-hidden', hideFooter);
+    footerEl.style.display = hideFooter ? 'none' : '';
   }
 
   syncGlobalKpiVisibility() {
@@ -4528,6 +4619,19 @@ class DiaryApp {
                 ...(currentState.kDrama ? currentState.kDrama.favorites : {}),
                 ...(inc.kDrama ? inc.kDrama.favorites : {})
               },
+              customActorPhotos: {
+                ...(currentState.kDrama ? currentState.kDrama.customActorPhotos : {}),
+                ...(inc.kDrama ? inc.kDrama.customActorPhotos : {})
+              },
+              customItems: (() => {
+                const map = new Map();
+                ((currentState.kDrama && currentState.kDrama.customItems) || []).forEach(c => { if (c && c.id) map.set(c.id, c); });
+                ((inc.kDrama && inc.kDrama.customItems) || []).forEach(c => { if (c && c.id) map.set(c.id, c); });
+                return Array.from(map.values());
+              })(),
+              actorsOrder: (inc.kDrama && Array.isArray(inc.kDrama.actorsOrder))
+                ? inc.kDrama.actorsOrder
+                : (currentState.kDrama ? currentState.kDrama.actorsOrder : undefined),
               watchlistOrder: (inc.kDrama && inc.kDrama.v44Migrated && Array.isArray(inc.kDrama.watchlistOrder))
                 ? inc.kDrama.watchlistOrder
                 : (currentState.kDrama ? currentState.kDrama.watchlistOrder : undefined),
@@ -7119,6 +7223,8 @@ class DiaryApp {
         this.closeSlotStatsModal();
         this.closeSsDayModal();
         this.closeKDramaRatingModal();
+        this.closeKDramaActorPhotoModal();
+        this.closeKDramaAddModal();
         this.closeHolidayPopover();
         return;
       }
@@ -12131,7 +12237,8 @@ class DiaryApp {
       inProgress: status !== 'watched' && status !== 'dropped' && watched > 0 && watched < totalUnits,
       isDone: status === 'watched',
       myRating,
-      isFavorite: Boolean(kDramaState.favorites && kDramaState.favorites[item.id])
+      isFavorite: Boolean(kDramaState.favorites && kDramaState.favorites[item.id]),
+      customNote: (kDramaState.customNotes && kDramaState.customNotes[item.id]) || ''
     };
   }
 
@@ -12196,6 +12303,204 @@ class DiaryApp {
     this.renderKDramaSection();
   }
 
+  setKDramaActorGenderFilter(filter) {
+    const valid = ['all', 'male', 'female'];
+    this.kDramaActorGenderFilter = valid.includes(filter) ? filter : 'all';
+    this.renderKDramaSection();
+  }
+
+  getKDramaActorInitials(actor) {
+    const src = (actor && (actor.nameEn || actor.nameRu)) || 'KD';
+    const parts = src.trim().split(/[\s/]+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return src.slice(0, 2).toUpperCase();
+  }
+
+  openKDramaActorPhotoModal(actorId) {
+    const actor = KDRAMA_ACTORS_BY_ID[actorId];
+    const modal = document.getElementById('kdActorPhotoModal');
+    const body = document.getElementById('kdActorPhotoModalBody');
+    const titleEl = document.getElementById('kdActorPhotoModalTitle');
+    const subEl = document.getElementById('kdActorPhotoModalSubtitle');
+    if (!actor || !modal || !body) return;
+
+    const kd = this.getKDramaState();
+    const customUrl = (kd.customActorPhotos && kd.customActorPhotos[actorId]) || '';
+    const activeSrc = customUrl || actor.photo;
+    const isCustom = Boolean(customUrl);
+    this._kdActorPhotoModalId = actorId;
+
+    if (titleEl) titleEl.textContent = `Фото: ${actor.nameRu}`;
+    if (subEl) subEl.textContent = `${actor.nameEn} • вставьте URL или выберите файл с устройства`;
+
+    const initials = this.getKDramaActorInitials(actor);
+    body.innerHTML = `
+      <div class="kd-actor-photo-preview-row">
+        <div class="kd-actor-photo-wrap" style="width: 72px;">
+          <img id="kdActorPhotoPreviewImg" class="kd-actor-photo" src="${this.escapeHtml(activeSrc)}" alt="${this.escapeHtml(actor.nameRu)}"
+               onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
+          <div class="kd-actor-photo-fallback" style="display: none;">${this.escapeHtml(initials)}</div>
+        </div>
+        <div style="min-width: 0; flex: 1; font-size: 12px; color: var(--text-secondary);">
+          <div><strong>Источник:</strong> ${isCustom ? 'Пользовательское фото' : 'Локальный портрет по умолчанию'}</div>
+          <div style="margin-top: 4px; color: var(--text-muted);">Загруженные файлы автоматически сжимаются (до 420×560 JPEG), чтобы не переполнять localStorage.</div>
+        </div>
+      </div>
+
+      <div class="kd-actor-form-field">
+        <label class="kd-actor-form-label" for="kdActorPhotoUrlInput">Ссылка на изображение (URL)</label>
+        <input type="url" id="kdActorPhotoUrlInput" class="ss-inline-input" placeholder="https://example.com/photo.jpg" value="${customUrl && !customUrl.startsWith('data:') ? this.escapeHtml(customUrl) : ''}" />
+      </div>
+
+      <div class="kd-actor-form-field">
+        <label class="kd-actor-form-label" for="kdActorPhotoFileInput">Или выбрать файл с устройства</label>
+        <input type="file" id="kdActorPhotoFileInput" accept="image/*" class="ss-inline-input" onchange="app.handleKDramaActorPhotoFile(this.files && this.files[0]); this.value='';" />
+      </div>
+
+      <div class="modal-footer" style="padding: 6px 0 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="kd-icon-btn is-danger" onclick="app.resetKDramaActorPhoto()" ${!isCustom ? 'disabled style="opacity: 0.45; cursor: not-allowed;"' : ''}>Сбросить</button>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="kd-action-btn" onclick="app.closeKDramaActorPhotoModal()">Отмена</button>
+          <button type="button" class="btn-primary-modal" onclick="app.saveKDramaActorPhotoUrl()">Сохранить URL</button>
+        </div>
+      </div>
+    `;
+    modal.style.display = 'flex';
+  }
+
+  closeKDramaActorPhotoModal() {
+    const modal = document.getElementById('kdActorPhotoModal');
+    if (modal) modal.style.display = 'none';
+    this._kdActorPhotoModalId = null;
+  }
+
+  saveKDramaActorPhotoUrl() {
+    const actorId = this._kdActorPhotoModalId;
+    const input = document.getElementById('kdActorPhotoUrlInput');
+    if (!actorId || !input) return;
+    const url = (input.value || '').trim();
+    if (!url) {
+      this.showToast('Введите URL изображения или выберите файл');
+      return;
+    }
+    this.saveKDramaState(kd => ({
+      ...kd,
+      customActorPhotos: {
+        ...(kd.customActorPhotos || {}),
+        [actorId]: url
+      }
+    }));
+    this.closeKDramaActorPhotoModal();
+    this.showToast('📷 Фото актёра обновлено');
+    this.renderKDramaSection();
+  }
+
+  handleKDramaActorPhotoFile(file) {
+    const actorId = this._kdActorPhotoModalId;
+    if (!actorId || !file) return;
+    if (typeof FileReader === 'undefined') {
+      this.showToast('Чтение файлов не поддерживается в этой среде');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const dataUrl = ev.target && ev.target.result;
+      if (!dataUrl) return;
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxW = 420;
+          const maxH = 560;
+          let w = img.naturalWidth || img.width || maxW;
+          let h = img.naturalHeight || img.height || maxH;
+          const scale = Math.min(1, maxW / w, maxH / h);
+          const cw = Math.max(1, Math.round(w * scale));
+          const ch = Math.max(1, Math.round(h * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = cw;
+          canvas.height = ch;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, cw, ch);
+          const compressed = canvas.toDataURL('image/jpeg', 0.82);
+          this.saveKDramaState(kd => ({
+            ...kd,
+            customActorPhotos: {
+              ...(kd.customActorPhotos || {}),
+              [actorId]: compressed
+            }
+          }));
+          this.closeKDramaActorPhotoModal();
+          this.showToast('📷 Фото сжато и сохранено');
+          this.renderKDramaSection();
+        } catch (err) {
+          this.showToast('Не удалось обработать изображение');
+        }
+      };
+      img.onerror = () => this.showToast('Файл не является корректным изображением');
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  resetKDramaActorPhoto() {
+    const actorId = this._kdActorPhotoModalId;
+    if (!actorId) return;
+    this.saveKDramaState(kd => {
+      const next = { ...(kd.customActorPhotos || {}) };
+      delete next[actorId];
+      return { ...kd, customActorPhotos: next };
+    });
+    this.closeKDramaActorPhotoModal();
+    this.showToast('↩ Фото сброшено к стандартному портрету');
+    this.renderKDramaSection();
+  }
+
+  reorderKDramaActors(fromId, targetId) {
+    if (!fromId || !targetId || fromId === targetId) return false;
+    let changed = false;
+    const filter = this.kDramaActorGenderFilter || 'all';
+    this.saveKDramaState(kd => {
+      const order = Array.isArray(kd.actorsOrder) ? [...kd.actorsOrder] : KDRAMA_ACTORS.map(a => a.id);
+      if (filter === 'all') {
+        const fromIdx = order.indexOf(fromId);
+        const targetIdx = order.indexOf(targetId);
+        if (fromIdx === -1 || targetIdx === -1) return kd;
+        order.splice(fromIdx, 1);
+        const newTargetIdx = order.indexOf(targetId);
+        const insertAt = fromIdx < targetIdx ? newTargetIdx + 1 : newTargetIdx;
+        order.splice(insertAt, 0, fromId);
+        changed = true;
+        return { ...kd, actorsOrder: order };
+      }
+      // В режиме Male / Female переставляем только внутри слотов текущего пола, сохраняя позиции другого пола
+      const slots = [];
+      const subsetIds = [];
+      order.forEach((id, idx) => {
+        const actor = KDRAMA_ACTORS_BY_ID[id];
+        if (actor && actor.gender === filter) {
+          slots.push(idx);
+          subsetIds.push(id);
+        }
+      });
+      const fromSubIdx = subsetIds.indexOf(fromId);
+      const targetSubIdx = subsetIds.indexOf(targetId);
+      if (fromSubIdx === -1 || targetSubIdx === -1) return kd;
+      subsetIds.splice(fromSubIdx, 1);
+      const newTargetSubIdx = subsetIds.indexOf(targetId);
+      const insertAt = fromSubIdx < targetSubIdx ? newTargetSubIdx + 1 : newTargetSubIdx;
+      subsetIds.splice(insertAt, 0, fromId);
+      slots.forEach((slotIdx, i) => {
+        order[slotIdx] = subsetIds[i];
+      });
+      changed = true;
+      return { ...kd, actorsOrder: order };
+    });
+    if (changed) {
+      this.renderKDramaSection();
+    }
+    return changed;
+  }
+
   setKDramaFilter(filter) {
     if (filter === 'in-progress') {
       this.kDramaSubTab = 'watching';
@@ -12235,6 +12540,21 @@ class DiaryApp {
     this.renderKDramaSection();
   }
 
+  getKDramaCatalogMap(kDramaState = null) {
+    const kd = kDramaState || this.getKDramaState();
+    const customItems = Array.isArray(kd.customItems) ? kd.customItems : [];
+    const allItems = [...KDRAMA_ALL_ITEMS, ...customItems];
+    const byId = Object.fromEntries(allItems.map(item => [item.id, item]));
+    return { allItems, byId };
+  }
+
+  getKDramaItemById(itemId, kDramaState = null) {
+    if (KDRAMA_ITEMS_BY_ID[itemId]) return KDRAMA_ITEMS_BY_ID[itemId];
+    const kd = kDramaState || this.getKDramaState();
+    const customItems = Array.isArray(kd.customItems) ? kd.customItems : [];
+    return customItems.find(c => c && c.id === itemId) || null;
+  }
+
   toggleKDramaWatched(dramaId, epNum) {
     const cur = this.getKDramaEpState(dramaId, epNum);
     if (!cur.taskDone) return;
@@ -12243,9 +12563,9 @@ class DiaryApp {
     this.renderKDramaSection();
 
     if (nextWatched) {
-      const item = KDRAMA_ITEMS_BY_ID[dramaId];
+      const kd = this.getKDramaState();
+      const item = this.getKDramaItemById(dramaId, kd);
       if (item) {
-        const kd = this.getKDramaState();
         const rt = this.getKDramaItemRuntime(item, kd);
         if (rt.status !== 'watched' && rt.status !== 'dropped' && rt.watched >= rt.totalUnits) {
           this.openKDramaRatingModal(dramaId, { moveToWatched: true });
@@ -12255,13 +12575,13 @@ class DiaryApp {
   }
 
   finishKDramaItem(itemId) {
-    const item = KDRAMA_ITEMS_BY_ID[itemId];
+    const item = this.getKDramaItemById(itemId);
     if (!item) return;
     this.openKDramaRatingModal(itemId, { moveToWatched: true });
   }
 
   dropKDramaItem(itemId) {
-    const item = KDRAMA_ITEMS_BY_ID[itemId];
+    const item = this.getKDramaItemById(itemId);
     if (!item) return;
     this.saveKDramaState(kd => ({
       ...kd,
@@ -12275,7 +12595,7 @@ class DiaryApp {
   }
 
   restoreKDramaItem(itemId) {
-    const item = KDRAMA_ITEMS_BY_ID[itemId];
+    const item = this.getKDramaItemById(itemId);
     if (!item) return;
     this.saveKDramaState(kd => {
       const nextOrder = Array.isArray(kd.watchlistOrder) ? [...kd.watchlistOrder] : [];
@@ -12320,14 +12640,19 @@ class DiaryApp {
   }
 
   bindKDramaDragAndDrop(gridEl) {
+    return this.bindKDramaCardDragAndDrop(gridEl, '.kd-media-card', 'kdId', (from, to) => this.reorderKDramaWatchlist(from, to));
+  }
+
+  bindKDramaCardDragAndDrop(gridEl, cardSelector, idDatasetKey, onReorder) {
     if (!gridEl || typeof gridEl.addEventListener !== 'function') return;
 
+    const draggableSelector = `${cardSelector}[data-kd-draggable="true"]`;
     const isInteractiveTarget = (target) => Boolean(
       target && typeof target.closest === 'function' && target.closest('button, input, select, label, option, textarea')
     );
 
     const clearDragClasses = () => {
-      gridEl.querySelectorAll('.kd-media-card').forEach(c => {
+      gridEl.querySelectorAll(cardSelector).forEach(c => {
         c.classList.remove('is-dragging', 'is-drag-over');
       });
     };
@@ -12339,9 +12664,9 @@ class DiaryApp {
         e.preventDefault();
         return;
       }
-      const card = e.target.closest('.kd-media-card[data-kd-draggable="true"]');
+      const card = e.target.closest(draggableSelector);
       if (!card) return;
-      draggedId = card.dataset.kdId;
+      draggedId = card.dataset[idDatasetKey];
       card.classList.add('is-dragging');
       if (e.dataTransfer) {
         e.dataTransfer.effectAllowed = 'move';
@@ -12351,18 +12676,18 @@ class DiaryApp {
 
     gridEl.addEventListener('dragover', (e) => {
       if (!draggedId) return;
-      const card = e.target.closest('.kd-media-card[data-kd-draggable="true"]');
-      if (!card || card.dataset.kdId === draggedId) return;
+      const card = e.target.closest(draggableSelector);
+      if (!card || card.dataset[idDatasetKey] === draggedId) return;
       e.preventDefault();
       if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
-      gridEl.querySelectorAll('.kd-media-card.is-drag-over').forEach(el => {
+      gridEl.querySelectorAll(`${cardSelector}.is-drag-over`).forEach(el => {
         if (el !== card) el.classList.remove('is-drag-over');
       });
       card.classList.add('is-drag-over');
     });
 
     gridEl.addEventListener('dragleave', (e) => {
-      const card = e.target.closest('.kd-media-card[data-kd-draggable="true"]');
+      const card = e.target.closest(draggableSelector);
       if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
         card.classList.remove('is-drag-over');
       }
@@ -12370,13 +12695,14 @@ class DiaryApp {
 
     gridEl.addEventListener('drop', (e) => {
       if (!draggedId) return;
-      const targetCard = e.target.closest('.kd-media-card[data-kd-draggable="true"]');
+      const targetCard = e.target.closest(draggableSelector);
       e.preventDefault();
       const from = draggedId;
       draggedId = null;
       clearDragClasses();
-      if (targetCard && targetCard.dataset.kdId && targetCard.dataset.kdId !== from) {
-        this.reorderKDramaWatchlist(from, targetCard.dataset.kdId);
+      const targetId = targetCard ? targetCard.dataset[idDatasetKey] : null;
+      if (targetId && targetId !== from && typeof onReorder === 'function') {
+        onReorder(from, targetId);
       }
     });
 
@@ -12404,13 +12730,13 @@ class DiaryApp {
 
     gridEl.addEventListener('touchstart', (e) => {
       if (isInteractiveTarget(e.target) || !e.touches || e.touches.length !== 1) return;
-      const card = e.target.closest('.kd-media-card[data-kd-draggable="true"]');
+      const card = e.target.closest(draggableSelector);
       if (!card) return;
       const touch = e.touches[0];
       touchStartX = touch.clientX;
       touchStartY = touch.clientY;
       touchTimer = setTimeout(() => {
-        touchDragId = card.dataset.kdId;
+        touchDragId = card.dataset[idDatasetKey];
         card.classList.add('is-dragging');
       }, 220);
     }, { passive: true });
@@ -12428,11 +12754,11 @@ class DiaryApp {
       if (e.cancelable) e.preventDefault();
       if (typeof document.elementFromPoint === 'function') {
         const under = document.elementFromPoint(touch.clientX, touch.clientY);
-        const overCard = under ? under.closest('.kd-media-card[data-kd-draggable="true"]') : null;
-        gridEl.querySelectorAll('.kd-media-card.is-drag-over').forEach(el => el.classList.remove('is-drag-over'));
-        if (overCard && overCard.dataset.kdId !== touchDragId) {
+        const overCard = under ? under.closest(draggableSelector) : null;
+        gridEl.querySelectorAll(`${cardSelector}.is-drag-over`).forEach(el => el.classList.remove('is-drag-over'));
+        if (overCard && overCard.dataset[idDatasetKey] !== touchDragId) {
           overCard.classList.add('is-drag-over');
-          touchTargetId = overCard.dataset.kdId;
+          touchTargetId = overCard.dataset[idDatasetKey];
         } else {
           touchTargetId = null;
         }
@@ -12443,8 +12769,8 @@ class DiaryApp {
       const from = touchDragId;
       const to = touchTargetId;
       resetTouchState();
-      if (from && to && from !== to) {
-        this.reorderKDramaWatchlist(from, to);
+      if (from && to && from !== to && typeof onReorder === 'function') {
+        onReorder(from, to);
       }
     });
 
@@ -12452,7 +12778,7 @@ class DiaryApp {
   }
 
   toggleKDramaFavorite(itemId) {
-    const item = KDRAMA_ITEMS_BY_ID[itemId];
+    const item = this.getKDramaItemById(itemId);
     if (!item) return;
     let isFavNow = false;
     this.saveKDramaState(kd => {
@@ -12472,7 +12798,7 @@ class DiaryApp {
 
   setKDramaMyRating(itemId, ratingVal) {
     const n = parseFloat(ratingVal);
-    if (!KDRAMA_ITEMS_BY_ID[itemId] || !Number.isFinite(n) || n < 1 || n > 10) return;
+    if (!this.getKDramaItemById(itemId) || !Number.isFinite(n) || n < 1 || n > 10) return;
     const rounded = Math.round(n * 2) / 2;
     this.saveKDramaState(kd => ({
       ...kd,
@@ -12485,14 +12811,14 @@ class DiaryApp {
   }
 
   openKDramaRatingModal(itemId, options = {}) {
-    const item = KDRAMA_ITEMS_BY_ID[itemId];
+    const kd = this.getKDramaState();
+    const item = this.getKDramaItemById(itemId, kd);
     const modal = document.getElementById('kdRatingModal');
     const body = document.getElementById('kdRatingModalBody');
     const titleEl = document.getElementById('kdRatingModalTitle');
     const subEl = document.getElementById('kdRatingModalSubtitle');
     if (!item || !modal || !body) return;
 
-    const kd = this.getKDramaState();
     const curRating = typeof kd.myRatings[itemId] === 'number' ? kd.myRatings[itemId] : 9;
     this._kdRatingModalCtx = {
       itemId,
@@ -12551,7 +12877,7 @@ class DiaryApp {
         if (!nextWatchedOrder.includes(itemId)) {
           nextWatchedOrder.push(itemId);
         }
-        const item = KDRAMA_ITEMS_BY_ID[itemId];
+        const item = this.getKDramaItemById(itemId, kd);
         if (item) {
           const totalUnits = item.type === 'movie' ? 1 : (item.episodes || 1);
           nextEpisodes = { ...nextEpisodes };
@@ -12586,6 +12912,216 @@ class DiaryApp {
     this._kdRatingModalCtx = null;
   }
 
+  openKDramaAddModal() {
+    const modal = document.getElementById('kdAddTitleModal');
+    const body = document.getElementById('kdAddTitleModalBody');
+    if (!modal || !body) return;
+
+    this._kdAddFormType = 'drama';
+    const countries = ['Юж. Корея', 'Япония', 'Таиланд', 'Китай', 'США'];
+    body.innerHTML = `
+      <form id="kdAddTitleForm" class="kd-add-form" onsubmit="app.submitKDramaAddForm(event)">
+        <div class="kd-actor-form-field">
+          <span class="kd-actor-form-label">Тип тайтла</span>
+          <div class="kd-type-switch" role="group" aria-label="Тип тайтла">
+            <button type="button" id="kdAddTypeDramaBtn" class="kd-type-opt active" onclick="app.setKDramaAddType('drama')">📺 Дорама</button>
+            <button type="button" id="kdAddTypeMovieBtn" class="kd-type-opt" onclick="app.setKDramaAddType('movie')">🎬 Фильм</button>
+          </div>
+        </div>
+
+        <div class="kd-actor-form-field">
+          <label class="kd-actor-form-label" for="kdAddTitleRu">Основное название (на главную) *</label>
+          <input type="text" id="kdAddTitleRu" class="ss-inline-input" required placeholder="Например: Милый дом 1 сезон" />
+        </div>
+
+        <div class="kd-actor-form-field">
+          <label class="kd-actor-form-label" for="kdAddTitleEn">Название на английском *</label>
+          <input type="text" id="kdAddTitleEn" class="ss-inline-input" required placeholder="Например: Sweet Home" />
+        </div>
+
+        <div id="kdAddDramaFields" class="kd-form-grid-2">
+          <div class="kd-actor-form-field">
+            <label class="kd-actor-form-label" for="kdAddEpisodes">Количество серий *</label>
+            <input type="number" id="kdAddEpisodes" class="ss-inline-input" min="1" max="300" value="12" />
+          </div>
+          <div class="kd-actor-form-field">
+            <label class="kd-actor-form-label" for="kdAddAvgEpMin">Мин. на серию (необяз.)</label>
+            <input type="number" id="kdAddAvgEpMin" class="ss-inline-input" min="5" max="240" value="60" />
+          </div>
+        </div>
+
+        <div id="kdAddMovieFields" class="kd-form-grid-2" style="display: none;">
+          <div class="kd-actor-form-field">
+            <label class="kd-actor-form-label" for="kdAddMovieHours">Часы *</label>
+            <input type="number" id="kdAddMovieHours" class="ss-inline-input" min="0" max="12" value="1" />
+          </div>
+          <div class="kd-actor-form-field">
+            <label class="kd-actor-form-label" for="kdAddMovieMins">Минуты *</label>
+            <input type="number" id="kdAddMovieMins" class="ss-inline-input" min="0" max="59" value="45" />
+          </div>
+        </div>
+
+        <div class="kd-form-grid-2">
+          <div class="kd-actor-form-field">
+            <label class="kd-actor-form-label" for="kdAddYear">Год *</label>
+            <input type="text" id="kdAddYear" class="ss-inline-input" required value="2026" placeholder="2026 или 2024–2025" />
+          </div>
+          <div class="kd-actor-form-field">
+            <label class="kd-actor-form-label" for="kdAddIntl">Международная оценка (1–10)</label>
+            <input type="number" id="kdAddIntl" class="ss-inline-input" min="1" max="10" step="0.1" value="8.0" placeholder="8.2" />
+          </div>
+        </div>
+
+        <div class="kd-actor-form-field">
+          <label class="kd-actor-form-label" for="kdAddCountry">Страна</label>
+          <input type="text" id="kdAddCountry" class="ss-inline-input" value="Юж. Корея" placeholder="Юж. Корея" />
+          <div class="kd-country-chips">
+            ${countries.map(c => `<button type="button" class="kd-country-chip" onclick="app.setKDramaAddCountry('${c}')">${c}</button>`).join('')}
+          </div>
+        </div>
+
+        <details class="kd-actor-picker-details">
+          <summary>🎭 Актёры из «Мои актёры» (необязательно)</summary>
+          <div class="kd-actor-picker-list">
+            ${KDRAMA_ACTORS.map(a => `
+              <label class="kd-actor-picker-item">
+                <input type="checkbox" class="hw-checkbox" name="kdAddActor" value="${a.id}" />
+                <span>${this.escapeHtml(a.nameRu)}</span>
+              </label>
+            `).join('')}
+          </div>
+        </details>
+
+        <div class="modal-footer" style="padding: 6px 0 0; display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="kd-action-btn" onclick="app.closeKDramaAddModal()">Отмена</button>
+          <button type="submit" class="btn-primary-modal">Добавить в «На потом»</button>
+        </div>
+      </form>
+    `;
+    modal.style.display = 'flex';
+  }
+
+  closeKDramaAddModal() {
+    const modal = document.getElementById('kdAddTitleModal');
+    if (modal) modal.style.display = 'none';
+  }
+
+  setKDramaAddType(type) {
+    this._kdAddFormType = type === 'movie' ? 'movie' : 'drama';
+    const dBtn = document.getElementById('kdAddTypeDramaBtn');
+    const mBtn = document.getElementById('kdAddTypeMovieBtn');
+    const dFields = document.getElementById('kdAddDramaFields');
+    const mFields = document.getElementById('kdAddMovieFields');
+    if (dBtn) dBtn.classList.toggle('active', this._kdAddFormType === 'drama');
+    if (mBtn) mBtn.classList.toggle('active', this._kdAddFormType === 'movie');
+    if (dFields) dFields.style.display = this._kdAddFormType === 'drama' ? 'grid' : 'none';
+    if (mFields) mFields.style.display = this._kdAddFormType === 'movie' ? 'grid' : 'none';
+  }
+
+  setKDramaAddCountry(country) {
+    const inp = document.getElementById('kdAddCountry');
+    if (inp) inp.value = country;
+  }
+
+  submitKDramaAddForm(e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    const type = this._kdAddFormType === 'movie' ? 'movie' : 'drama';
+    const titleRu = ((document.getElementById('kdAddTitleRu') || {}).value || '').trim();
+    const titleEn = ((document.getElementById('kdAddTitleEn') || {}).value || '').trim();
+    const year = ((document.getElementById('kdAddYear') || {}).value || '').trim();
+    const country = ((document.getElementById('kdAddCountry') || {}).value || 'Юж. Корея').trim() || 'Юж. Корея';
+    const intlRaw = parseFloat((document.getElementById('kdAddIntl') || {}).value);
+    const intl = (Number.isFinite(intlRaw) && intlRaw >= 1 && intlRaw <= 10) ? Math.round(intlRaw * 10) / 10 : null;
+
+    if (!titleRu || !titleEn || !year) {
+      this.showToast('Заполните обязательные поля: название, английское название и год');
+      return;
+    }
+
+    let episodes = 1;
+    let avgEpMin;
+    let durationMin;
+    if (type === 'drama') {
+      episodes = Math.max(1, parseInt((document.getElementById('kdAddEpisodes') || {}).value, 10) || 12);
+      avgEpMin = Math.max(5, parseInt((document.getElementById('kdAddAvgEpMin') || {}).value, 10) || 60);
+    } else {
+      const hrs = Math.max(0, parseInt((document.getElementById('kdAddMovieHours') || {}).value, 10) || 0);
+      const mins = Math.max(0, Math.min(59, parseInt((document.getElementById('kdAddMovieMins') || {}).value, 10) || 0));
+      durationMin = Math.max(5, hrs * 60 + mins);
+    }
+
+    const actors = [];
+    const formEl = document.getElementById('kdAddTitleForm');
+    if (formEl && typeof formEl.querySelectorAll === 'function') {
+      formEl.querySelectorAll('input[name="kdAddActor"]:checked').forEach(cb => {
+        if (cb.value && KDRAMA_ACTORS_BY_ID[cb.value]) actors.push(cb.value);
+      });
+    }
+
+    const newId = `kc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const newItem = {
+      id: newId,
+      isCustom: true,
+      type,
+      titleRu,
+      titleEn,
+      year,
+      country,
+      episodes,
+      ...(avgEpMin !== undefined ? { avgEpMin } : {}),
+      ...(durationMin !== undefined ? { durationMin } : {}),
+      ...(intl !== null ? { intl } : {}),
+      actors,
+      initialStatus: 'watchlist'
+    };
+
+    this.saveKDramaState(kd => ({
+      ...kd,
+      customItems: [...(kd.customItems || []), newItem],
+      statuses: { ...(kd.statuses || {}), [newId]: 'watchlist' },
+      watchlistOrder: [...(kd.watchlistOrder || []), newId]
+    }));
+
+    this.closeKDramaAddModal();
+    this.kDramaSubTab = 'watchlist';
+    this.showToast(`➕ Добавлено в «На потом»: ${titleRu}`);
+    this.renderKDramaSection();
+  }
+
+  deleteKDramaCustomItem(itemId) {
+    const item = this.getKDramaItemById(itemId);
+    if (!item || !item.isCustom) return;
+    if (typeof confirm === 'function' && !confirm(`Удалить «${item.titleRu}» из списка?`)) {
+      return;
+    }
+    this.saveKDramaState(kd => {
+      const nextCustom = (kd.customItems || []).filter(c => c.id !== itemId);
+      const nextStatuses = { ...(kd.statuses || {}) };
+      delete nextStatuses[itemId];
+      const nextRatings = { ...(kd.myRatings || {}) };
+      delete nextRatings[itemId];
+      const nextFavs = { ...(kd.favorites || {}) };
+      delete nextFavs[itemId];
+      const nextEpisodes = {};
+      Object.entries(kd.episodes || {}).forEach(([k, v]) => {
+        if (!k.startsWith(`${itemId}_`)) nextEpisodes[k] = v;
+      });
+      return {
+        ...kd,
+        customItems: nextCustom,
+        statuses: nextStatuses,
+        myRatings: nextRatings,
+        favorites: nextFavs,
+        episodes: nextEpisodes,
+        watchlistOrder: (kd.watchlistOrder || []).filter(id => id !== itemId),
+        watchedOrder: (kd.watchedOrder || []).filter(id => id !== itemId)
+      };
+    });
+    this.kDramaExpanded.delete(itemId);
+    this.showToast(`🗑 Удалено: ${item.titleRu}`);
+    this.renderKDramaSection();
+  }
+
   formatKDramaEpisodeLabel(drama, epNum) {
     if (drama.type === 'movie') {
       return `Фильм (${this.formatKDramaDuration(drama.durationMin || 100)})`;
@@ -12616,6 +13152,7 @@ class DiaryApp {
       : `${item.episodes} сер. • ${this.formatKDramaDuration(this.getKDramaItemTotalMinutes(item), true)}`;
     const myRateLabel = runtime.myRating !== null ? `${runtime.myRating}/10` : 'Оценить';
 
+    const noteText = (runtime && runtime.customNote) || item.note;
     return `
       <article class="kd-watched-item">
         <div class="kd-watched-main">
@@ -12628,9 +13165,9 @@ class DiaryApp {
               <span class="kd-badge">${this.escapeHtml(item.year)}</span>
               <span class="kd-badge">${this.escapeHtml(item.country)}</span>
               <span class="kd-badge">${this.escapeHtml(formatText)}</span>
-              <span class="kd-badge is-rating">★ ~${item.intl}</span>
+              ${item.intl ? `<span class="kd-badge is-rating">★ ~${item.intl}</span>` : ''}
             </div>
-            ${item.note ? `<div class="kd-watched-note">${this.escapeHtml(item.note)}</div>` : ''}
+            ${noteText ? `<div class="kd-watched-note">${this.escapeHtml(noteText)}</div>` : ''}
           </div>
         </div>
         <div class="kd-watched-right">
@@ -12640,6 +13177,7 @@ class DiaryApp {
           <button type="button" class="kd-icon-btn ${runtime.isFavorite ? 'is-fav-active' : ''}" onclick="app.toggleKDramaFavorite('${item.id}')" title="${runtime.isFavorite ? 'Убрать из избранного' : 'В избранное'}">
             ${runtime.isFavorite ? '★ Избр.' : '☆'}
           </button>
+          ${item.isCustom ? `<button type="button" class="kd-icon-btn is-danger" onclick="app.deleteKDramaCustomItem('${item.id}')" title="Удалить добавленный тайтл" aria-label="Удалить тайтл">🗑</button>` : ''}
         </div>
       </article>
     `;
@@ -12728,6 +13266,7 @@ class DiaryApp {
               <button type="button" class="kd-action-btn is-primary" onclick="app.finishKDramaItem('${item.id}')" title="Завершить и выставить оценку">✓ Завершить</button>
               <button type="button" class="kd-icon-btn is-danger" onclick="app.dropKDramaItem('${item.id}')" title="Перенести в брошенные">Бросить</button>
             `}
+            ${item.isCustom ? `<button type="button" class="kd-icon-btn is-danger" onclick="app.deleteKDramaCustomItem('${item.id}')" title="Удалить добавленный тайтл" aria-label="Удалить тайтл">🗑</button>` : ''}
           </div>
         </div>
 
@@ -12736,19 +13275,60 @@ class DiaryApp {
     `;
   }
 
-  renderKDramaActorsTabHtml(watchedItems, runtimeMap) {
+  renderKDramaActorsTabHtml(watchedItems, runtimeMap, kDramaState) {
+    const actorsOrder = (kDramaState && Array.isArray(kDramaState.actorsOrder))
+      ? kDramaState.actorsOrder
+      : KDRAMA_ACTORS.map(a => a.id);
+    const orderedActors = actorsOrder.map(id => KDRAMA_ACTORS_BY_ID[id]).filter(Boolean);
+    const maleCount = orderedActors.filter(a => a.gender === 'male').length;
+    const femaleCount = orderedActors.filter(a => a.gender === 'female').length;
+    const genderFilter = this.kDramaActorGenderFilter || 'all';
+    const filteredActors = orderedActors.filter(a => genderFilter === 'all' || a.gender === genderFilter);
+    const customPhotos = (kDramaState && kDramaState.customActorPhotos) || {};
+
+    const genderPills = [
+      { id: 'all', label: `Все (${orderedActors.length})` },
+      { id: 'male', label: `Male (${maleCount})` },
+      { id: 'female', label: `Female (${femaleCount})` }
+    ];
+
     return `
-      <div class="kd-actors-grid" aria-label="Карточки актёров (20)">
-        ${KDRAMA_ACTORS.map(actor => {
+      <div class="kd-subfilters-row">
+        <div class="kd-pills-group" role="group" aria-label="Фильтр актёров по полу">
+          ${genderPills.map(p => `
+            <button type="button" class="kd-pill-btn ${genderFilter === p.id ? 'active' : ''}" onclick="app.setKDramaActorGenderFilter('${p.id}')">
+              ${this.escapeHtml(p.label)}
+            </button>
+          `).join('')}
+        </div>
+        ${filteredActors.length > 1 ? `<span class="kpi-sub">⠿ Перетащите карточку (или удерживайте на телефоне), чтобы изменить порядок</span>` : ''}
+      </div>
+
+      <div class="kd-actors-grid" id="kdActorsGrid" aria-label="Карточки актёров">
+        ${filteredActors.map(actor => {
           const actorWatched = watchedItems.filter(item => Array.isArray(item.actors) && item.actors.includes(actor.id));
+          const photoSrc = customPhotos[actor.id] || actor.photo;
+          const initials = this.getKDramaActorInitials(actor);
           return `
-            <article class="kd-actor-card" data-kd-actor-id="${actor.id}">
-              <div class="kd-actor-header">
-                <div style="min-width: 0;">
-                  <div class="kd-title-ru">${this.escapeHtml(actor.nameRu)}</div>
-                  <div class="kd-title-en">${this.escapeHtml(actor.nameEn)}</div>
+            <article class="kd-actor-card" data-kd-actor-id="${actor.id}" draggable="true" data-kd-draggable="true">
+              <div class="kd-actor-top-row">
+                <div class="kd-actor-photo-wrap">
+                  <img class="kd-actor-photo" src="${this.escapeHtml(photoSrc)}" alt="${this.escapeHtml(actor.nameRu)}" loading="lazy"
+                       onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
+                  <div class="kd-actor-photo-fallback" style="display: none;">${this.escapeHtml(initials)}</div>
+                  <button type="button" class="kd-actor-photo-btn" title="Сменить фото актёра" aria-label="Сменить фото ${this.escapeHtml(actor.nameRu)}" onclick="event.stopPropagation(); app.openKDramaActorPhotoModal('${actor.id}')">📷</button>
                 </div>
-                <span class="kd-badge ${actorWatched.length > 0 ? 'is-drama' : ''}">Просмотрено: ${actorWatched.length}</span>
+
+                <div class="kd-actor-header">
+                  <div style="min-width: 0; flex: 1;">
+                    <div class="kd-title-ru">${this.escapeHtml(actor.nameRu)}</div>
+                    <div class="kd-title-en">${this.escapeHtml(actor.nameEn)}</div>
+                    <div class="kd-card-meta-row" style="margin-top: 6px;">
+                      <span class="kd-badge ${actorWatched.length > 0 ? 'is-drama' : ''}">Просмотрено: ${actorWatched.length}</span>
+                    </div>
+                  </div>
+                  <span class="kd-drag-handle" title="Зажмите и перетащите для изменения порядка" aria-label="Перетащить актёра" onclick="event.stopPropagation()">⠿</span>
+                </div>
               </div>
 
               <div class="kd-actor-bio-table">
@@ -12805,13 +13385,14 @@ class DiaryApp {
     const todayISO = this.toISODate(new Date());
     const isSprintPaused = this.isKDramaSprintPaused(todayISO);
     const kDramaState = this.getKDramaState();
+    const { allItems: allKDramaItems, byId: kDramaById } = this.getKDramaCatalogMap(kDramaState);
 
     const runtimeMap = {};
     let queueTotalUnits = 0;
     let queueUnlocked = 0;
     let queueWatched = 0;
 
-    KDRAMA_ALL_ITEMS.forEach(item => {
+    allKDramaItems.forEach(item => {
       const rt = this.getKDramaItemRuntime(item, kDramaState);
       runtimeMap[item.id] = rt;
       if (rt.status !== 'watched' && rt.status !== 'dropped') {
@@ -12830,19 +13411,19 @@ class DiaryApp {
     if (barEl) barEl.style.width = `${totalPct}%`;
 
     const watchlistItems = kDramaState.watchlistOrder
-      .map(id => KDRAMA_ITEMS_BY_ID[id])
+      .map(id => kDramaById[id])
       .filter(item => item && runtimeMap[item.id].status === 'watchlist' && runtimeMap[item.id].watched === 0);
 
     const watchingItems = kDramaState.watchlistOrder
-      .map(id => KDRAMA_ITEMS_BY_ID[id])
+      .map(id => kDramaById[id])
       .filter(item => item && (runtimeMap[item.id].status === 'watching' || (runtimeMap[item.id].status === 'watchlist' && runtimeMap[item.id].watched > 0)));
 
     const watchedItems = kDramaState.watchedOrder
-      .map(id => KDRAMA_ITEMS_BY_ID[id])
+      .map(id => kDramaById[id])
       .filter(item => item && runtimeMap[item.id].status === 'watched');
 
-    const favoriteItems = KDRAMA_ALL_ITEMS.filter(item => runtimeMap[item.id].isFavorite);
-    const droppedItems = KDRAMA_ALL_ITEMS.filter(item => runtimeMap[item.id].status === 'dropped');
+    const favoriteItems = allKDramaItems.filter(item => runtimeMap[item.id].isFavorite);
+    const droppedItems = allKDramaItems.filter(item => runtimeMap[item.id].status === 'dropped');
 
     const profileTabs = [
       { id: 'watchlist', icon: '📌', label: 'На потом', count: watchlistItems.length },
@@ -12929,6 +13510,7 @@ class DiaryApp {
                 ${this.escapeHtml(f.label)}
               </button>
             `).join('')}
+            ${isWatchlist ? `<button type="button" class="kd-add-btn" onclick="app.openKDramaAddModal()">+ Добавить</button>` : ''}
           </div>
           ${isWatchlist && filteredList.length > 1 ? `<span class="kpi-sub">⠿ Перетащите карточку (или удерживайте на телефоне), чтобы изменить порядок</span>` : ''}
         </div>
@@ -12960,7 +13542,7 @@ class DiaryApp {
         </div>
       `;
     } else {
-      bodyHtml = this.renderKDramaActorsTabHtml(watchedItems, runtimeMap);
+      bodyHtml = this.renderKDramaActorsTabHtml(watchedItems, runtimeMap, kDramaState);
     }
 
     container.innerHTML = `
@@ -12985,7 +13567,9 @@ class DiaryApp {
     `;
 
     if (this.kDramaSubTab === 'watchlist') {
-      this.bindKDramaDragAndDrop(container.querySelector('#kdWatchlistGrid'));
+      this.bindKDramaCardDragAndDrop(container.querySelector('#kdWatchlistGrid'), '.kd-media-card', 'kdId', (from, to) => this.reorderKDramaWatchlist(from, to));
+    } else if (this.kDramaSubTab === 'actors') {
+      this.bindKDramaCardDragAndDrop(container.querySelector('#kdActorsGrid'), '.kd-actor-card', 'kdActorId', (from, to) => this.reorderKDramaActors(from, to));
     }
   }
 

@@ -761,7 +761,7 @@
     </div>
 
     <!-- Подвал страницы и управление данными -->
-    <footer class="app-footer">
+    <footer id="appFooter" class="app-footer">
       <p class="footer-desc">окей 10C • ДЗ привязаны к дате и предмету</p>
 
       <!-- Экспорт и импорт в JSON -->
@@ -1075,6 +1075,40 @@
         <button type="button" class="modal-close-btn" onclick="app.closeKDramaRatingModal()" title="Закрыть (Esc)" aria-label="Закрыть окно оценки">&times;</button>
       </div>
       <div class="kd-rating-modal-body" id="kdRatingModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Смена фото актёра K-Drama -->
+  <div id="kdActorPhotoModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="kdActorPhotoModalTitle" onclick="if(event.target === this) app.closeKDramaActorPhotoModal()">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon" aria-hidden="true">📷</span>
+          <div>
+            <h3 class="modal-title" id="kdActorPhotoModalTitle">Фото актёра</h3>
+            <p class="modal-subtitle" id="kdActorPhotoModalSubtitle">Вставьте URL или загрузите файл с устройства</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="app.closeKDramaActorPhotoModal()" title="Закрыть (Esc)" aria-label="Закрыть окно фото">&times;</button>
+      </div>
+      <div class="kd-rating-modal-body" id="kdActorPhotoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Добавление нового тайтла в K-Drama -->
+  <div id="kdAddTitleModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="kdAddTitleModalHeading" onclick="if(event.target === this) app.closeKDramaAddModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon" aria-hidden="true">🎬</span>
+          <div>
+            <h3 class="modal-title" id="kdAddTitleModalHeading">Добавить в «На потом»</h3>
+            <p class="modal-subtitle">Новый тайтл сохранится локально в конец очереди</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="app.closeKDramaAddModal()" title="Закрыть (Esc)" aria-label="Закрыть форму добавления">&times;</button>
+      </div>
+      <div class="kd-rating-modal-body" id="kdAddTitleModalBody"></div>
     </div>
   </div>
 
