@@ -1312,26 +1312,26 @@ const KDRAMA_TASK_PRESETS = [
 ];
 
 const KDRAMA_ACTORS = [
-  { id: "kim_seonho", gender: "male", photo: "assets/actors/kim_seonho.jpg", nameRu: "Ким Сон Хо", nameEn: "Kim Seon-ho", birth: "08.05.1986", zodiac: "Тигр, Телец", height: "183 см", country: "Южная Корея" },
-  { id: "go_younjung", gender: "female", photo: "assets/actors/go_younjung.jpg", nameRu: "Го Юн Чжон", nameEn: "Go Youn-jung", birth: "22.04.1996", zodiac: "Крыса, Телец", height: "163 см", country: "Южная Корея" },
-  { id: "han_sohee", gender: "female", photo: "assets/actors/han_sohee.jpg", nameRu: "Хан Со Хи", nameEn: "Han So-hee", birth: "18.11.1993", zodiac: "Петух, Скорпион", height: "165 см", country: "Южная Корея" },
+  { id: "kim_seonho", gender: "male", photo: "./assets/actors/kim_seonho.jpg", nameRu: "Ким Сон Хо", nameEn: "Kim Seon-ho", birth: "08.05.1986", zodiac: "Тигр, Телец", height: "183 см", country: "Южная Корея" },
+  { id: "go_younjung", gender: "female", photo: "./assets/actors/go_younjung.jpg", nameRu: "Го Юн Чжон", nameEn: "Go Youn-jung", birth: "22.04.1996", zodiac: "Крыса, Телец", height: "163 см", country: "Южная Корея" },
+  { id: "han_sohee", gender: "female", photo: "./assets/actors/han_sohee.jpg", nameRu: "Хан Со Хи", nameEn: "Han So-hee", birth: "18.11.1993", zodiac: "Петух, Скорпион", height: "165 см", country: "Южная Корея" },
   { id: "ahn_hyoseop", gender: "male", photo: "./assets/actors/ahn_hyoseop.png", nameRu: "Ан Хё Соп", nameEn: "Ahn Hyo-seop", birth: "17.04.1995", zodiac: "Свинья, Овен", height: "188 см", country: "Южная Корея" },
-  { id: "kim_minkyu", gender: "male", photo: "assets/actors/kim_minkyu.jpg", nameRu: "Ким Мин Гю", nameEn: "Kim Min-kyu", birth: "25.12.1994", zodiac: "Собака, Козерог", height: "183 см", country: "Южная Корея" },
-  { id: "seol_inah", gender: "female", photo: "assets/actors/seol_inah.jpg", nameRu: "Соль Ин А", nameEn: "Seol In-ah", birth: "03.01.1996", zodiac: "Свинья, Козерог", height: "167 см", country: "Южная Корея" },
-  { id: "kim_sejeong", gender: "female", photo: "assets/actors/kim_sejeong.jpg", nameRu: "Ким Се Чжон", nameEn: "Kim Se-jeong", birth: "28.08.1996", zodiac: "Крыса, Дева", height: "164 см", country: "Южная Корея" },
-  { id: "kim_jisoo", gender: "female", photo: "assets/actors/kim_jisoo.jpg", nameRu: "Ким Джи Су", nameEn: "Kim Ji-soo", birth: "03.01.1995", zodiac: "Собака, Козерог", height: "162 см", country: "Южная Корея" },
-  { id: "seo_kangjoon", gender: "male", photo: "assets/actors/seo_kangjoon.jpg", nameRu: "Со Кан Джун", nameEn: "Seo Kang-joon", birth: "12.10.1993", zodiac: "Петух, Весы", height: "183 см", country: "Южная Корея" },
-  { id: "lomon", gender: "male", photo: "assets/actors/lomon.jpg", nameRu: "Пак Соломон / Ломон", nameEn: "Lomon", birth: "11.11.1999", zodiac: "Кролик, Скорпион", height: "183 см", country: "Южная Корея" },
-  { id: "yoon_chanyoung", gender: "male", photo: "assets/actors/yoon_chanyoung.jpg", nameRu: "Юн Чхан Ён", nameEn: "Yoon Chan-young", birth: "25.04.2001", zodiac: "Змея, Телец", height: "177 см", country: "Южная Корея" },
-  { id: "park_jihoon", gender: "male", photo: "assets/actors/park_jihoon.jpg", nameRu: "Пак Джи Хун", nameEn: "Park Ji-hoon", birth: "29.05.1999", zodiac: "Кролик, Близнецы", height: "173 см", country: "Южная Корея" },
-  { id: "lee_sangyi", gender: "male", photo: "assets/actors/lee_sangyi.jpg", nameRu: "Ли Сан И", nameEn: "Lee Sang-yi", birth: "27.11.1991", zodiac: "Коза, Стрелец", height: "183 см", country: "Южная Корея" },
-  { id: "woo_dohwan", gender: "male", photo: "assets/actors/woo_dohwan.jpg", nameRu: "У До Хван", nameEn: "Woo Do-hwan", birth: "12.07.1992", zodiac: "Обезьяна, Рак", height: "180 см", country: "Южная Корея" },
-  { id: "park_jinyoung", gender: "male", photo: "assets/actors/park_jinyoung.jpg", nameRu: "Пак Джин Ён", nameEn: "Park Jin-young", birth: "22.09.1994", zodiac: "Собака, Дева", height: "178 см", country: "Южная Корея" },
-  { id: "jin_kijoo", gender: "female", photo: "assets/actors/jin_kijoo.jpg", nameRu: "Чжин Ки Чжу", nameEn: "Jin Ki-joo", birth: "26.01.1989", zodiac: "Дракон, Водолей", height: "171 см", country: "Южная Корея" },
-  { id: "kim_yoojung", gender: "female", photo: "assets/actors/kim_yoojung.jpg", nameRu: "Ким Ю Чжон", nameEn: "Kim Yoo-jung", birth: "22.09.1999", zodiac: "Кролик, Дева", height: "165 см", country: "Южная Корея" },
-  { id: "kim_sohyun", gender: "female", photo: "assets/actors/kim_sohyun.jpg", nameRu: "Ким Со Хён", nameEn: "Kim So-hyun", birth: "04.06.1999", zodiac: "Кролик, Близнецы", height: "165 см", country: "Южная Корея" },
-  { id: "park_bogum", gender: "male", photo: "assets/actors/park_bogum.jpg", nameRu: "Пак Бо Гом", nameEn: "Park Bo-gum", birth: "16.06.1993", zodiac: "Петух, Близнецы", height: "182 см", country: "Южная Корея" },
-  { id: "iu", gender: "female", photo: "assets/actors/iu.jpg", nameRu: "АйЮ / Ли Чжи Ын", nameEn: "IU", birth: "16.05.1993", zodiac: "Петух, Телец", height: "162 см", country: "Южная Корея" }
+  { id: "kim_minkyu", gender: "male", photo: "./assets/actors/kim_minkyu.jpg", nameRu: "Ким Мин Гю", nameEn: "Kim Min-kyu", birth: "25.12.1994", zodiac: "Собака, Козерог", height: "183 см", country: "Южная Корея" },
+  { id: "seol_inah", gender: "female", photo: "./assets/actors/seol_inah.jpg", nameRu: "Соль Ин А", nameEn: "Seol In-ah", birth: "03.01.1996", zodiac: "Свинья, Козерог", height: "167 см", country: "Южная Корея" },
+  { id: "kim_sejeong", gender: "female", photo: "./assets/actors/kim_sejeong.jpg", nameRu: "Ким Се Чжон", nameEn: "Kim Se-jeong", birth: "28.08.1996", zodiac: "Крыса, Дева", height: "164 см", country: "Южная Корея" },
+  { id: "kim_jisoo", gender: "female", photo: "./assets/actors/kim_jisoo.jpg", nameRu: "Ким Джи Су", nameEn: "Kim Ji-soo", birth: "03.01.1995", zodiac: "Собака, Козерог", height: "162 см", country: "Южная Корея" },
+  { id: "seo_kangjoon", gender: "male", photo: "./assets/actors/seo_kangjoon.jpg", nameRu: "Со Кан Джун", nameEn: "Seo Kang-joon", birth: "12.10.1993", zodiac: "Петух, Весы", height: "183 см", country: "Южная Корея" },
+  { id: "lomon", gender: "male", photo: "./assets/actors/lomon.jpg", nameRu: "Пак Соломон / Ломон", nameEn: "Lomon", birth: "11.11.1999", zodiac: "Кролик, Скорпион", height: "183 см", country: "Южная Корея" },
+  { id: "yoon_chanyoung", gender: "male", photo: "./assets/actors/yoon_chanyoung.jpg", nameRu: "Юн Чхан Ён", nameEn: "Yoon Chan-young", birth: "25.04.2001", zodiac: "Змея, Телец", height: "177 см", country: "Южная Корея" },
+  { id: "park_jihoon", gender: "male", photo: "./assets/actors/park_jihoon.jpg", nameRu: "Пак Джи Хун", nameEn: "Park Ji-hoon", birth: "29.05.1999", zodiac: "Кролик, Близнецы", height: "173 см", country: "Южная Корея" },
+  { id: "lee_sangyi", gender: "male", photo: "./assets/actors/lee_sangyi.jpg", nameRu: "Ли Сан И", nameEn: "Lee Sang-yi", birth: "27.11.1991", zodiac: "Коза, Стрелец", height: "183 см", country: "Южная Корея" },
+  { id: "woo_dohwan", gender: "male", photo: "./assets/actors/woo_dohwan.jpg", nameRu: "У До Хван", nameEn: "Woo Do-hwan", birth: "12.07.1992", zodiac: "Обезьяна, Рак", height: "180 см", country: "Южная Корея" },
+  { id: "park_jinyoung", gender: "male", photo: "./assets/actors/park_jinyoung.jpg", nameRu: "Пак Джин Ён", nameEn: "Park Jin-young", birth: "22.09.1994", zodiac: "Собака, Дева", height: "178 см", country: "Южная Корея" },
+  { id: "jin_kijoo", gender: "female", photo: "./assets/actors/jin_kijoo.jpg", nameRu: "Чжин Ки Чжу", nameEn: "Jin Ki-joo", birth: "26.01.1989", zodiac: "Дракон, Водолей", height: "171 см", country: "Южная Корея" },
+  { id: "kim_yoojung", gender: "female", photo: "./assets/actors/kim_yoojung.jpg", nameRu: "Ким Ю Чжон", nameEn: "Kim Yoo-jung", birth: "22.09.1999", zodiac: "Кролик, Дева", height: "165 см", country: "Южная Корея" },
+  { id: "kim_sohyun", gender: "female", photo: "./assets/actors/kim_sohyun.jpg", nameRu: "Ким Со Хён", nameEn: "Kim So-hyun", birth: "04.06.1999", zodiac: "Кролик, Близнецы", height: "165 см", country: "Южная Корея" },
+  { id: "park_bogum", gender: "male", photo: "./assets/actors/park_bogum.jpg", nameRu: "Пак Бо Гом", nameEn: "Park Bo-gum", birth: "16.06.1993", zodiac: "Петух, Близнецы", height: "182 см", country: "Южная Корея" },
+  { id: "iu", gender: "female", photo: "./assets/actors/iu.jpg", nameRu: "АйЮ / Ли Чжи Ын", nameEn: "IU", birth: "16.05.1993", zodiac: "Петух, Телец", height: "162 см", country: "Южная Корея" }
 ];
 const KDRAMA_ACTORS_BY_ID = Object.fromEntries(KDRAMA_ACTORS.map(a => [a.id, a]));
 
@@ -14867,7 +14867,7 @@ class DiaryApp {
                 ${hasPhotoSrc ? `
                   <img class="kd-actor-photo${imgCropClass}"${imgCropStyle} referrerpolicy="no-referrer" src="${this.escapeHtml(photoMeta.src)}" alt="${this.escapeHtml(actor.nameRu)}" loading="lazy"
                        onload="app.applyKDramaCardImgCrop(this, '${actor.id}')"
-                       onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
+                       onerror="if(this.dataset.fb!='1'&&'${this.escapeHtml(photoMeta.isCustom && actor.photo ? actor.photo : '')}'){this.dataset.fb='1';this.src='${this.escapeHtml(actor.photo || '')}';return;}this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" />
                 ` : ''}
                 <div class="kd-actor-photo-fallback" style="display: ${hasPhotoSrc ? 'none' : 'flex'};">${this.escapeHtml(initials)}</div>
                 <span class="kd-drag-handle kd-actor-drag-overlay" title="Зажмите и перетащите для изменения порядка" aria-label="Перетащить актёра" onclick="event.stopPropagation()">⠿</span>
