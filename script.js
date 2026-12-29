@@ -1315,7 +1315,7 @@ const KDRAMA_ACTORS = [
   { id: "kim_seonho", gender: "male", photo: "assets/actors/kim_seonho.jpg", nameRu: "Ким Сон Хо", nameEn: "Kim Seon-ho", birth: "08.05.1986", zodiac: "Тигр, Телец", height: "183 см", country: "Южная Корея" },
   { id: "go_younjung", gender: "female", photo: "assets/actors/go_younjung.jpg", nameRu: "Го Юн Чжон", nameEn: "Go Youn-jung", birth: "22.04.1996", zodiac: "Крыса, Телец", height: "163 см", country: "Южная Корея" },
   { id: "han_sohee", gender: "female", photo: "assets/actors/han_sohee.jpg", nameRu: "Хан Со Хи", nameEn: "Han So-hee", birth: "18.11.1993", zodiac: "Петух, Скорпион", height: "165 см", country: "Южная Корея" },
-  { id: "ahn_hyoseop", gender: "male", photo: "assets/actors/ahn_hyoseop.jpg", nameRu: "Ан Хё Соп", nameEn: "Ahn Hyo-seop", birth: "17.04.1995", zodiac: "Свинья, Овен", height: "188 см", country: "Южная Корея" },
+  { id: "ahn_hyoseop", gender: "male", photo: "./assets/actors/ahn_hyoseop.png", nameRu: "Ан Хё Соп", nameEn: "Ahn Hyo-seop", birth: "17.04.1995", zodiac: "Свинья, Овен", height: "188 см", country: "Южная Корея" },
   { id: "kim_minkyu", gender: "male", photo: "assets/actors/kim_minkyu.jpg", nameRu: "Ким Мин Гю", nameEn: "Kim Min-kyu", birth: "25.12.1994", zodiac: "Собака, Козерог", height: "183 см", country: "Южная Корея" },
   { id: "seol_inah", gender: "female", photo: "assets/actors/seol_inah.jpg", nameRu: "Соль Ин А", nameEn: "Seol In-ah", birth: "03.01.1996", zodiac: "Свинья, Козерог", height: "167 см", country: "Южная Корея" },
   { id: "kim_sejeong", gender: "female", photo: "assets/actors/kim_sejeong.jpg", nameRu: "Ким Се Чжон", nameEn: "Kim Se-jeong", birth: "28.08.1996", zodiac: "Крыса, Дева", height: "164 см", country: "Южная Корея" },
@@ -1456,12 +1456,184 @@ const KDRAMA_ALL_ITEMS = [
 const KDRAMA_ITEMS_BY_ID = Object.fromEntries(KDRAMA_ALL_ITEMS.map(item => [item.id, item]));
 const KDRAMA_CATALOG = KDRAMA_ALL_ITEMS;
 
+const KDRAMA_DEFAULT_STATE_SEED = {
+  v44Migrated: true,
+  episodes: {
+    kd_dear_x_1: { preset: "💪 Физ. сет / прыжок 15 мин", customText: "", taskDone: false, watched: false },
+    kd_sweet_home_1: { preset: "🇰🇷 Корейский 20 мин", customText: "", taskDone: true, watched: false },
+    kd_head_over_heels_1: { preset: "💪 Физ. сет / прыжок 15 мин", customText: "", taskDone: true, watched: true },
+    kd_sweet_home_1_1: { preset: "💪 Физ. сет / прыжок 15 мин", customText: "", taskDone: true, watched: true },
+    kc_1798555458197_bmiq_1: { preset: "💪 Физ. сет / прыжок 15 мин", customText: "", taskDone: true, watched: true }
+  },
+  customItems: [
+    { id: "kc_1798555458197_bmiq", isCustom: true, type: "movie", titleRu: "Поезд в Пусан", titleEn: "Train to Busan", year: "2016", country: "Юж. Корея", episodes: 1, durationMin: 118, intl: 7.6, actors: [], initialStatus: "watchlist" },
+    { id: "kc_1798555666958_9hxt", isCustom: true, type: "movie", titleRu: "Балерина", titleEn: "Ballerina", year: "2023", country: "Юж. Корея", episodes: 1, durationMin: 93, intl: 6.3, actors: [], initialStatus: "watchlist" }
+  ],
+  customActors: [
+    { id: "ka_1798553544093_s0hb", isCustom: true, gender: "female", photo: "", nameRu: "Син Ын Су", nameEn: "Shin Eun-soo", birth: "23.10.2002", zodiac: "Лошадь, Весы", height: "165 см", country: "Южная Корея" },
+    { id: "ka_1798553614086_u66k", isCustom: true, gender: "male", photo: "", nameRu: "Чхве Хён Ук", nameEn: "Choi Hyun-wook", birth: "30.01.2002", zodiac: "Лошадь, Водолей", height: "181 см", country: "Южная Корея" },
+    { id: "ka_1798554151452_ovl9", isCustom: true, gender: "male", photo: "", nameRu: "Ан Бо Хён", nameEn: "Ahn Bo-hyun", birth: "16.05.1988", zodiac: "Дракон, Телец", height: "187 см", country: "Южная Корея" },
+    { id: "ka_1798554201937_lrbr", isCustom: true, gender: "male", photo: "", nameRu: "Со Ин Гук", nameEn: "Seo In-guk", birth: "23.10.1987", zodiac: "Кролик, Весы", height: "180 см", country: "Южная Корея" },
+    { id: "ka_1798554241077_6zy4", isCustom: true, gender: "female", photo: "", nameRu: "Цутия Тао", nameEn: "Tao Tsuchiya", birth: "03.02.1995", zodiac: "Свинья, Водолей", height: "155 см", country: "Япония" },
+    { id: "ka_1798554287696_eycd", isCustom: true, gender: "male", photo: "", nameRu: "Ямадзаки Кэнто", nameEn: "Kento Yamazaki", birth: "07.09.1994", zodiac: "Собака, Дева", height: "178 см", country: "Япония" },
+    { id: "ka_1798554321178_vbqs", isCustom: true, gender: "male", photo: "", nameRu: "Чо Пён Гю", nameEn: "Cho Byeong-kyu", birth: "23.04.1996", zodiac: "Крыса, Телец", height: "173 см", country: "Южная Корея" },
+    { id: "ka_1798554356199_str2", isCustom: true, gender: "female", photo: "", nameRu: "Пак Джи Ху", nameEn: "Park Ji-hu", birth: "07.11.2003", zodiac: "Коза, Скорпион", height: "160 см", country: "Южная Корея" },
+    { id: "ka_1798554396067_8n6q", isCustom: true, gender: "male", photo: "", nameRu: "Чон Хэ Ин", nameEn: "Jung Hae-in", birth: "01.04.1988", zodiac: "Дракон, Овен", height: "178 см", country: "Южная Корея" },
+    { id: "ka_1798554425804_3q61", isCustom: true, gender: "female", photo: "", nameRu: "Чон Со Мин", nameEn: "Jung So-min", birth: "16.03.1989", zodiac: "Змея, Рыбы", height: "165 см", country: "Южная Корея" },
+    { id: "ka_1798554469403_2cey", isCustom: true, gender: "female", photo: "", nameRu: "Син Йе Ын", nameEn: "Shin Ye-eun", birth: "18.01.1998", zodiac: "Тигр, Козерог", height: "170 см", country: "Южная Корея" }
+  ],
+  customActorLinks: {
+    kd_watermelon: ["ka_1798553614086_u66k", "ka_1798553544093_s0hb"],
+    kw_weak_hero_1: ["ka_1798553614086_u66k"],
+    kw_weak_hero_2: ["ka_1798553614086_u66k"],
+    kw_alice_borderland_1: ["ka_1798554241077_6zy4", "ka_1798554287696_eycd"],
+    kw_alice_borderland_2: ["ka_1798554241077_6zy4"],
+    kw_alice_borderland_3: ["ka_1798554241077_6zy4"],
+    kw_all_of_us_are_dead: ["ka_1798554356199_str2"],
+    kw_love_next_door: ["ka_1798554396067_8n6q", "ka_1798554425804_3q61"],
+    kw_revenge_of_others: ["ka_1798554469403_2cey"],
+    kd_glory: ["ka_1798554469403_2cey"],
+    kw_boyfriend_on_demand: ["ka_1798554201937_lrbr"],
+    kw_my_name: ["ka_1798554151452_ovl9"],
+    kw_uncanny_counter_1: ["ka_1798554321178_vbqs"],
+    kw_uncanny_counter_2: ["ka_1798554321178_vbqs"]
+  },
+  removedActorLinks: {},
+  statuses: {
+    km_ziam: "watched", km_officer_black_belt: "watched", km_alive: "watched", km_shark_beginning: "watched", km_unlocked: "watched",
+    km_colony: "watched", km_salmokji: "watched", km_even_if_love_disappears: "watched", km_in_our_prime: "watched",
+    kw_revenge_of_others: "watched", kw_rookie_cops: "watched", kw_study_group: "watched", kw_happiness: "watched",
+    kw_trauma_code: "watched", kw_love_next_door: "watched", kw_weak_hero_1: "watched", kw_duty_after_school: "watched",
+    kw_all_of_us_are_dead: "watched", kw_bloodhounds: "watched", kw_night_has_come: "watched", kw_undercover_high_school: "watched",
+    kw_weak_hero_2: "watched", kw_karma: "watched", kw_hierarchy: "watched", kw_pyramid_game: "watched",
+    kw_one_high_school_heroes: "watched", kw_good_boy: "watched", kw_s_line: "watched", kw_newtopia: "watched",
+    kw_shark_storm: "watched", kw_vigilante: "watched", kw_hs_return_gangster: "watched", kw_uncanny_counter_1: "watched",
+    kw_uncanny_counter_2: "watched", kw_alice_borderland_1: "watched", kw_alice_borderland_2: "watched", kw_alice_borderland_3: "watched",
+    kw_bloodhounds_2: "watched", kw_true_lesson: "watched", kw_boyfriend_on_demand: "watched", kw_bitch_x_rich: "watched",
+    kw_our_sticky_love: "watched", kw_when_life_gives_tangerines: "watched", kw_business_proposal: "watched", kw_my_name: "watched",
+    kw_100_days_of_lies: "watched", kw_can_this_love_be_translated: "watched",
+    kd_sweet_home_1: "watchlist", kd_sweet_home_2: "watchlist", kd_sweet_home_3: "watchlist", kd_dear_x: "watchlist",
+    kd_vincenzo: "watchlist", kd_red_sky: "watchlist", kd_resident_playbook: "watchlist", kd_doctor_x_mafia: "watchlist",
+    kd_soundtrack: "watchlist", kd_watermelon: "watchlist", kd_lovely_runner: "watchlist", kd_2521: "watchlist",
+    kd_glory: "watchlist", kd_moving: "watchlist", kd_mouse: "watchlist", kd_queen_of_tears: "watchlist",
+    kd_psycho: "watchlist", kd_true_beauty: "watchlist", kd_deaths_game: "watchlist", kd_perfect_crown: "watchlist",
+    kd_my_demon: "watchlist", kd_dots: "watchlist", kd_kingdom: "watchlist", kd_family_choice: "watchlist",
+    kd_shop_killers: "watchlist", kd_queen_mantis: "watchlist", kd_strangers_hell: "watchlist", kd_recharge: "watchlist",
+    kd_light_shop: "watchlist", kd_penthouse: "watchlist", kd_k2: "watchlist", kd_wonderfools: "watchlist",
+    kd_typhoon_family: "watchlist", kd_manager_kim: "watchlist", kd_blind: "watchlist", kd_extracurricular: "watchlist",
+    kd_touch_your_heart: "watchlist", kd_when_phone_rings: "watchlist", kd_class_of_lies: "watchlist", kd_school_2017: "watchlist",
+    kd_still_shining: "watchlist", kd_the_manipulated: "watchlist", kd_trigger: "watchlist", kd_head_over_heels: "dropped",
+    kd_first_night_duke: "watchlist", kd_blue_birthday: "watchlist", kd_love_all_play: "watchlist", kd_dog_knows_everything: "watchlist",
+    kd_potato_lab: "watchlist", kd_law_school: "watchlist", km_remember: "watchlist", km_final_interview: "watchlist",
+    kc_1798555458197_bmiq: "watched", kc_1798555666958_9hxt: "watchlist"
+  },
+  myRatings: {
+    km_ziam: 8, km_officer_black_belt: 8, km_alive: 9, km_shark_beginning: 8, km_unlocked: 7, km_colony: 10,
+    km_salmokji: 6.5, km_even_if_love_disappears: 9, km_in_our_prime: 9.5, kw_revenge_of_others: 10, kw_rookie_cops: 9,
+    kw_study_group: 10, kw_happiness: 10, kw_trauma_code: 8.5, kw_love_next_door: 9, kw_weak_hero_1: 10,
+    kw_duty_after_school: 10, kw_all_of_us_are_dead: 10, kw_bloodhounds: 10, kw_night_has_come: 8,
+    kw_undercover_high_school: 10, kw_weak_hero_2: 10, kw_karma: 8, kw_hierarchy: 9, kw_pyramid_game: 9,
+    kw_one_high_school_heroes: 10, kw_good_boy: 10, kw_s_line: 8, kw_newtopia: 10, kw_shark_storm: 8,
+    kw_vigilante: 9, kw_hs_return_gangster: 10, kw_uncanny_counter_1: 10, kw_uncanny_counter_2: 10,
+    kw_alice_borderland_1: 10, kw_alice_borderland_2: 10, kw_alice_borderland_3: 9, kw_bloodhounds_2: 10,
+    kw_true_lesson: 10, kw_boyfriend_on_demand: 10, kw_bitch_x_rich: 9, kw_our_sticky_love: 10,
+    kw_when_life_gives_tangerines: 8.5, kw_business_proposal: 10, kw_my_name: 10, kw_100_days_of_lies: 10,
+    kw_can_this_love_be_translated: 8.5, kc_1798555458197_bmiq: 10
+  },
+  favorites: { kw_happiness: true },
+  customNotes: {},
+  customActorPhotos: {
+    kim_yoojung: "https://pimg.mk.co.kr/news/cms/202610/18/news-p.v1.20261018.55c9629e39134ea591c5f98a0e19015e_R.jpg",
+    go_younjung: "https://image.starnewskorea.com/i/o-640/21/2026/04/2026041714315836464_1.jpg",
+    kim_minkyu: "https://i.pinimg.com/736x/59/a9/6c/59a96cbc71f5303cb2a1052efc8bece7.jpg",
+    seol_inah: "https://n1s1.hsmedia.ru/88/a3/0d/88a30d9d5b3025bef32a02784030578b/728x546_1_a25c06e15796ff77ba3456c485569024@1440x1080_0xAq6eCwEb_6092725927565668884.jpg.webp",
+    iu: "https://i.redd.it/4p4ejwg5epsg1.jpg"
+  },
+  actorPhotoCrops: {
+    kim_minkyu: { zoom: 100, x: 0, y: 2.54 },
+    seol_inah: { zoom: 100, x: 15.66, y: 0 },
+    go_younjung: { zoom: 100, x: 0, y: 1.39 },
+    iu: { zoom: 100, x: 0, y: -6.22 },
+    jin_kijoo: { zoom: 100, x: 0, y: 11.48 },
+    kim_sejeong: { zoom: 100, x: 0, y: 4.34 },
+    han_sohee: { zoom: 100, x: 0, y: 0 },
+    park_jihoon: { zoom: 100, x: 0, y: 11.74 },
+    yoon_chanyoung: { zoom: 100, x: 0, y: 11.92 },
+    lomon: { zoom: 100, x: 0, y: 0 },
+    ahn_hyoseop: { zoom: 100, x: -3.81, y: 0 },
+    lee_sangyi: { zoom: 100, x: -1.69, y: 0 },
+    woo_dohwan: { zoom: 100, x: 0, y: 1.29 },
+    kim_sohyun: { zoom: 100, x: 0, y: 0 },
+    park_bogum: { zoom: 100, x: 0, y: 0 },
+    ka_1798553544093_s0hb: { zoom: 100, x: 0, y: 0 },
+    ka_1798553614086_u66k: { zoom: 100, x: 0, y: 0.5 },
+    ka_1798554151452_ovl9: { zoom: 100, x: 0, y: 1.35 },
+    ka_1798554201937_lrbr: { zoom: 100, x: 0, y: 4.38 },
+    ka_1798554241077_6zy4: { zoom: 100, x: 0, y: 6.25 },
+    ka_1798554287696_eycd: { zoom: 130, x: 11.01, y: 18.83 },
+    ka_1798554321178_vbqs: { zoom: 100, x: 0, y: 4.34 },
+    ka_1798554356199_str2: { zoom: 100, x: -3.81, y: 0 },
+    ka_1798554396067_8n6q: { zoom: 100, x: 0, y: 1.29 },
+    ka_1798554425804_3q61: { zoom: 100, x: 0, y: 4.38 },
+    ka_1798554469403_2cey: { zoom: 100, x: 0, y: 0.94 }
+  },
+  actorsOrder: [
+    "kim_seonho", "go_younjung", "park_jinyoung", "kim_yoojung", "lee_sangyi", "kim_minkyu", "seol_inah",
+    "ka_1798554201937_lrbr", "kim_jisoo", "seo_kangjoon", "park_bogum", "iu", "kim_sohyun", "lomon",
+    "ka_1798554469403_2cey", "ahn_hyoseop", "kim_sejeong", "yoon_chanyoung", "ka_1798554356199_str2",
+    "jin_kijoo", "ka_1798554151452_ovl9", "han_sohee", "ka_1798553614086_u66k", "ka_1798553544093_s0hb",
+    "woo_dohwan", "ka_1798554396067_8n6q", "ka_1798554425804_3q61", "ka_1798554241077_6zy4",
+    "ka_1798554287696_eycd", "ka_1798554321178_vbqs", "park_jihoon"
+  ],
+  watchlistOrder: [
+    "kd_sweet_home_1", "kd_sweet_home_2", "kd_sweet_home_3", "kd_dear_x", "kd_soundtrack", "kd_vincenzo",
+    "kd_red_sky", "kd_resident_playbook", "kd_doctor_x_mafia", "kd_watermelon", "kd_lovely_runner", "kd_2521",
+    "kd_glory", "kd_moving", "kd_mouse", "kd_queen_of_tears", "kd_psycho", "kd_true_beauty", "kd_deaths_game",
+    "kd_perfect_crown", "kd_my_demon", "kd_dots", "kd_kingdom", "kd_family_choice", "kd_shop_killers",
+    "kd_queen_mantis", "kd_strangers_hell", "kd_recharge", "kd_light_shop", "kd_penthouse", "kd_k2",
+    "kd_wonderfools", "kd_typhoon_family", "kd_manager_kim", "kd_blind", "kd_extracurricular", "kd_still_shining",
+    "kd_touch_your_heart", "kd_when_phone_rings", "kd_class_of_lies", "kd_school_2017", "kd_the_manipulated",
+    "kd_trigger", "kd_head_over_heels", "kd_first_night_duke", "kd_law_school", "kd_blue_birthday",
+    "kd_love_all_play", "kd_dog_knows_everything", "kd_potato_lab", "km_remember", "km_final_interview",
+    "kc_1798555458197_bmiq", "kc_1798555666958_9hxt"
+  ],
+  watchedOrder: [
+    "km_ziam", "km_officer_black_belt", "km_alive", "km_shark_beginning", "km_unlocked", "km_colony",
+    "km_salmokji", "km_even_if_love_disappears", "km_in_our_prime", "kw_revenge_of_others", "kw_rookie_cops",
+    "kw_study_group", "kw_happiness", "kw_trauma_code", "kw_love_next_door", "kw_weak_hero_1",
+    "kw_duty_after_school", "kw_all_of_us_are_dead", "kw_bloodhounds", "kw_night_has_come",
+    "kw_undercover_high_school", "kw_weak_hero_2", "kw_karma", "kw_hierarchy", "kw_pyramid_game",
+    "kw_one_high_school_heroes", "kw_good_boy", "kw_s_line", "kw_newtopia", "kw_shark_storm",
+    "kw_vigilante", "kw_hs_return_gangster", "kw_uncanny_counter_1", "kw_uncanny_counter_2",
+    "kw_alice_borderland_1", "kw_alice_borderland_2", "kw_alice_borderland_3", "kw_bloodhounds_2",
+    "kw_true_lesson", "kw_boyfriend_on_demand", "kw_bitch_x_rich", "kw_our_sticky_love",
+    "kw_when_life_gives_tangerines", "kw_business_proposal", "kw_my_name", "kw_100_days_of_lies",
+    "kw_can_this_love_be_translated", "kd_sweet_home_1", "kd_sweet_home_2", "kd_sweet_home_3",
+    "kd_dear_x", "kd_vincenzo", "kd_red_sky", "kd_resident_playbook", "kd_doctor_x_mafia",
+    "kd_soundtrack", "kd_watermelon", "kd_lovely_runner", "kd_2521", "kd_glory", "kd_moving",
+    "kd_mouse", "kd_queen_of_tears", "kd_psycho", "kd_true_beauty", "kd_deaths_game",
+    "kd_perfect_crown", "kd_my_demon", "kd_dots", "kd_kingdom", "kd_family_choice", "kd_shop_killers",
+    "kd_queen_mantis", "kd_strangers_hell", "kd_recharge", "kd_light_shop", "kd_penthouse", "kd_k2",
+    "kd_wonderfools", "kd_typhoon_family", "kd_manager_kim", "kd_blind", "kd_extracurricular",
+    "kd_touch_your_heart", "kd_when_phone_rings", "kd_class_of_lies", "kd_school_2017",
+    "kd_still_shining", "kd_the_manipulated", "kd_trigger", "kd_head_over_heels", "kd_first_night_duke",
+    "kd_blue_birthday", "kd_love_all_play", "kd_dog_knows_everything", "kd_potato_lab",
+    "kd_law_school", "km_remember", "km_final_interview", "kc_1798555458197_bmiq"
+  ]
+};
+
 function normalizeKDramaState(rawKDrama) {
   const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
-  const src = isObj(rawKDrama) ? rawKDrama : {};
+  const hasLocalKDrama = isObj(rawKDrama) && Object.keys(rawKDrama).length > 0;
+  const src = hasLocalKDrama ? rawKDrama : KDRAMA_DEFAULT_STATE_SEED;
   const isMigrated = Boolean(src.v44Migrated);
 
-  const episodes = isObj(src.episodes) ? { ...src.episodes } : {};
+  const episodes = {};
+  if (isObj(src.episodes)) {
+    Object.entries(src.episodes).forEach(([epKey, epVal]) => {
+      if (isObj(epVal)) episodes[epKey] = { ...epVal };
+    });
+  }
   if (!isMigrated && !episodes['kd_head_over_heels_1']) {
     episodes['kd_head_over_heels_1'] = {
       preset: KDRAMA_TASK_PRESETS[0],

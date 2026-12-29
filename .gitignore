@@ -10,6 +10,7 @@
 
 # Бэкапы, таблицы и личные данные
 *backup*.json
+kdrama-full-backup.json
 *.local.json
 *.csv
 .env
