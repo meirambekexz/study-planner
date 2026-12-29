@@ -6512,11 +6512,17 @@ body {
   margin: 10px 0;
 }
 
-.ielts-mocks-layout {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 12px;
-  align-items: start;
+.ielts-mocks-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+}
+
+.ielts-mocks-table-wrap.is-scrollable {
+  max-height: 224px;
+  overflow-y: auto;
 }
 
 .ielts-mocks-table {
@@ -6528,61 +6534,383 @@ body {
 
 .ielts-mocks-table th,
 .ielts-mocks-table td {
-  padding: 6px 8px;
+  padding: 7px 10px;
   border-bottom: 1px solid var(--border);
   text-align: left;
+  white-space: nowrap;
+}
+
+.ielts-mocks-table td.ielts-mock-note-cell {
+  white-space: normal;
+  min-width: 140px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.ielts-mocks-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .ielts-mocks-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-subtle);
   font-size: 11px;
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
 }
 
-.ielts-chart-box {
+/* ==========================================================================
+   V4.3 IELTS ANALYTICS DASHBOARD (4 INLINE SVG CHARTS + TOOLTIP)
+   ========================================================================== */
+.ielts-analytics-panel {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ielts-analytics-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-analytics-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ielts-analytics-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ielts-analytics-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.ielts-analytics-toggle:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--surface-hover);
+}
+
+.ielts-analytics-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ielts-analytics-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ielts-analytics-card {
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 10px 12px;
-}
-
-.ielts-chart-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  height: 96px;
-  padding-top: 8px;
-}
-
-.ielts-chart-col {
-  flex: 1 1 0;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ielts-analytics-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-analytics-card-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ielts-analytics-card-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.ielts-analytics-select {
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ielts-analytics-legend {
+  display: flex;
   align-items: center;
-  gap: 4px;
-  height: 100%;
-  justify-content: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--text-secondary);
 }
 
-.ielts-chart-bar {
-  width: 100%;
-  max-width: 30px;
+.ielts-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ielts-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.ielts-legend-dot.is-trend {
+  background: #0f172a;
+}
+
+[data-theme="dark"] .ielts-legend-dot.is-trend {
+  background: #f8fafc;
+}
+
+.ielts-svg-guide-line {
+  stroke: var(--accent-primary);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+}
+
+.ielts-line-point-group:hover .ielts-svg-guide-line {
+  opacity: 0.75;
+}
+
+.ielts-line-point-group {
+  cursor: pointer;
+}
+
+.ielts-analytics-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ielts-analytics-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.ielts-analytics-pill:hover {
+  border-color: var(--accent-primary);
+  color: var(--text);
+}
+
+.ielts-analytics-pill.active {
   background: var(--accent-primary);
-  border-radius: 3px 3px 0 0;
-  min-height: 4px;
+  color: #ffffff;
+  border-color: var(--accent-primary);
 }
 
-.ielts-chart-val {
+.ielts-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ielts-svg-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.ielts-svg-gridline {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.ielts-svg-axis-label {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.ielts-svg-val-label {
+  fill: var(--text);
   font-size: 11px;
   font-weight: 700;
+  font-family: inherit;
   font-variant-numeric: tabular-nums;
 }
 
-.ielts-chart-lbl {
-  font-size: 10px;
+.ielts-svg-val-label.is-target {
+  fill: var(--text-secondary);
+  font-weight: 600;
+}
+
+.ielts-svg-trend-line {
+  fill: none;
+  stroke: #0f172a;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-theme="dark"] .ielts-svg-trend-line {
+  stroke: #f8fafc;
+}
+
+.ielts-svg-trend-dot {
+  fill: #0f172a;
+  stroke: var(--card-bg);
+  stroke-width: 1.5;
+}
+
+[data-theme="dark"] .ielts-svg-trend-dot {
+  fill: #f8fafc;
+}
+
+.ielts-svg-hover-target {
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.ielts-svg-hover-target:hover {
+  opacity: 0.85;
+}
+
+.ielts-svg-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 12.5px;
   color: var(--text-muted);
+  background: var(--card-bg);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.ielts-radar-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-radar-legend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.ielts-radar-legend-btn.is-hidden {
+  opacity: 0.42;
+  text-decoration: line-through;
+}
+
+.ielts-missing-note {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  padding-top: 2px;
+}
+
+.ielts-chart-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  max-width: 260px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+  font-size: 11.5px;
+  line-height: 1.45;
   font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .ielts-chart-tooltip {
+  background: rgba(30, 41, 59, 0.98);
+  color: #f1f5f9;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.ielts-tooltip-title {
+  font-weight: 700;
+  margin-bottom: 3px;
+  color: #ffffff;
+}
+
+.ielts-tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ielts-tooltip-note {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+@media (max-width: 960px) {
+  .ielts-analytics-grid-2col {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* --------------------------------------------------------------------------

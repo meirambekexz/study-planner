@@ -69,10 +69,10 @@ const TEXTBOOKS = {
     isPlaceholder: true
   },
   advancedGrammar: {
-    file: "", // TODO: вписать точное имя файла после загрузки, например: "Advanced Grammar in Use.pdf"
+    file: "advanced_grammar_in_use_book_with_answers (2).pdf",
     name: "Advanced Grammar in Use (Martin Hewings)",
     label: "M. Hewings — Advanced Grammar in Use",
-    isPlaceholder: true
+    isPlaceholder: false
   },
   murphyGrammar: {
     file: "English Grammar in Use.pdf",
@@ -2678,12 +2678,18 @@ class DiaryApp {
 
     // Вкладка IELTS
     this.IELTS_SECTION_KEY = 'diary_active_ielts_section';
+    this.IELTS_ANALYTICS_KEY = 'diary_ielts_analytics_ui_v1';
     this.ieltsView = 'week'; // 'week' | 'month' | 'today'
     this.ieltsWeekIndex = this.ssWeekIndex;
     this.ieltsMonthIndex = 0;
     this.ieltsDayFilter = 'all';
     this.ieltsSelectedDate = this.ssSelectedDate;
     this.activeIeltsSection = 'reading';
+    const analyticsUi = this.getIeltsAnalyticsUiState();
+    this.ieltsAnalyticsOpen = analyticsUi.open;
+    this.ieltsChart1Metric = analyticsUi.chart1Metric;
+    this.ieltsChart2Metric = analyticsUi.chart2Metric;
+    this.ieltsRadarHidden = new Set(analyticsUi.radarHidden);
 
     // Вкладка Саморазвитие, KOREAN language и K-Drama
     this.selfDevWeekIndex = this.ssWeekIndex;
@@ -3839,7 +3845,7 @@ class DiaryApp {
     const rawAvg = parts.length ? (parts.reduce((a, b) => a + b, 0) / parts.length) : 0;
     const overall = parts.length ? Math.round(rawAvg * 2) / 2 : 0;
     const mock = {
-      id: `mock_${Date.now()}`,
+      id: `mock_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       date: date || this.toISODate(new Date()),
       L: bL, R: bR, W1: bW1, W2: bW2, S: bS,
       overall,
@@ -4455,7 +4461,8 @@ class DiaryApp {
       this.showToast(`📚 PDF${label} пока не привязан — впишите имя файла в TEXTBOOKS (script.js)`);
       return;
     }
-    window.open(fileName, '_blank');
+    const encodedUrl = /%[0-9A-Fa-f]{2}/.test(fileName) ? fileName : encodeURI(fileName);
+    window.open(encodedUrl, '_blank');
   }
 
   getTodayPlanData(planData, now = new Date()) {
@@ -5772,12 +5779,12 @@ class DiaryApp {
       }
       return TEXTBOOKS.legacyVocab;
     }
-    if (t === 'grammar' || str.includes('grammar in use') || str.includes('hewings') || str.includes('murphy')) {
-      if (str.includes('murphy')) {
-        return TEXTBOOKS.murphyGrammar;
-      }
+    if (t === 'grammar' || str.includes('grammar in use') || str.includes('advanced grammar') || str.includes('hewings') || str.includes('murphy')) {
       if (str.includes('hewings') || str.includes('advanced grammar')) {
         return TEXTBOOKS.advancedGrammar;
+      }
+      if (str.includes('murphy')) {
+        return TEXTBOOKS.murphyGrammar;
       }
       return dateStr >= '2027-03-04' ? TEXTBOOKS.advancedGrammar : TEXTBOOKS.murphyGrammar;
     }
@@ -9839,27 +9846,242 @@ class DiaryApp {
     };
   }
 
+  getIeltsAnalyticsUiState() {
+    const defaults = {
+      open: true,
+      chart1Metric: 'overall',
+      chart2Metric: 'overall',
+      radarHidden: []
+    };
+    try {
+      const raw = JSON.parse(localStorage.getItem(this.IELTS_ANALYTICS_KEY) || 'null');
+      if (!raw || typeof raw !== 'object') return defaults;
+      const validM1 = ['overall', 'L', 'R', 'W', 'W1', 'W2', 'S'];
+      const validM2 = ['overall', 'L', 'R', 'W1', 'W2', 'S'];
+      return {
+        open: typeof raw.open === 'boolean' ? raw.open : true,
+        chart1Metric: validM1.includes(raw.chart1Metric) ? raw.chart1Metric : 'overall',
+        chart2Metric: validM2.includes(raw.chart2Metric) ? raw.chart2Metric : 'overall',
+        radarHidden: Array.isArray(raw.radarHidden) ? raw.radarHidden : []
+      };
+    } catch {
+      return defaults;
+    }
+  }
+
+  saveIeltsAnalyticsUiState() {
+    try {
+      localStorage.setItem(this.IELTS_ANALYTICS_KEY, JSON.stringify({
+        open: Boolean(this.ieltsAnalyticsOpen),
+        chart1Metric: this.ieltsChart1Metric || 'overall',
+        chart2Metric: this.ieltsChart2Metric || 'overall',
+        radarHidden: Array.from(this.ieltsRadarHidden || [])
+      }));
+    } catch (e) {
+      console.warn('Failed to save IELTS analytics UI state:', e);
+    }
+  }
+
+  toggleIeltsAnalytics() {
+    this.ieltsAnalyticsOpen = !this.ieltsAnalyticsOpen;
+    this.saveIeltsAnalyticsUiState();
+    this.renderIeltsMocksPanel();
+  }
+
+  setIeltsChart1Metric(metric) {
+    if (!['overall', 'L', 'R', 'W', 'W1', 'W2', 'S'].includes(metric)) return;
+    this.ieltsChart1Metric = metric;
+    this.saveIeltsAnalyticsUiState();
+    this.renderIeltsMocksPanel();
+  }
+
+  setIeltsChart2Metric(metric) {
+    if (!['overall', 'L', 'R', 'W1', 'W2', 'S'].includes(metric)) return;
+    this.ieltsChart2Metric = metric;
+    this.saveIeltsAnalyticsUiState();
+    this.renderIeltsMocksPanel();
+  }
+
+  toggleIeltsRadarLayer(layerKey) {
+    if (!this.ieltsRadarHidden) this.ieltsRadarHidden = new Set();
+    if (this.ieltsRadarHidden.has(layerKey)) this.ieltsRadarHidden.delete(layerKey);
+    else this.ieltsRadarHidden.add(layerKey);
+    this.saveIeltsAnalyticsUiState();
+    this.renderIeltsMocksPanel();
+  }
+
+  calcIeltsAnalytics(mocks = []) {
+    const targets = {
+      overall: 7.5,
+      L: 8.5,
+      R: 8.5,
+      W: 7.0,
+      W1: 7.0,
+      W2: 7.0,
+      S: 7.0
+    };
+    const metricLabels = {
+      overall: 'Overall',
+      L: 'Listening',
+      R: 'Reading',
+      W: 'Writing (итого)',
+      W1: 'Writing Task 1',
+      W2: 'Writing Task 2',
+      S: 'Speaking'
+    };
+
+    const sorted = (Array.isArray(mocks) ? mocks : [])
+      .filter(Boolean)
+      .map((m, idx) => ({ m, idx }))
+      .sort((a, b) => {
+        const cmp = String(a.m.date || '').localeCompare(String(b.m.date || ''));
+        return cmp !== 0 ? cmp : a.idx - b.idx;
+      })
+      .map((x, sIdx) => {
+        const m = x.m;
+        const w1 = m.W1 !== null && m.W1 !== undefined ? Number(m.W1) : null;
+        const w2 = m.W2 !== null && m.W2 !== undefined ? Number(m.W2) : null;
+        const wAvg = (w1 !== null && w2 !== null)
+          ? Math.round(((w1 + 2 * w2) / 3) * 2) / 2
+          : (w2 !== null ? w2 : w1);
+        const shortDate = m.date && m.date.length >= 10 ? `${m.date.slice(8, 10)}.${m.date.slice(5, 7)}` : `M${sIdx + 1}`;
+        return {
+          ...m,
+          L: m.L !== null && m.L !== undefined ? Number(m.L) : null,
+          R: m.R !== null && m.R !== undefined ? Number(m.R) : null,
+          W1: w1,
+          W2: w2,
+          W: wAvg,
+          S: m.S !== null && m.S !== undefined ? Number(m.S) : null,
+          overall: m.overall !== null && m.overall !== undefined ? Number(m.overall) : null,
+          shortDate,
+          mockNum: sIdx + 1
+        };
+      });
+
+    const series = {};
+    Object.keys(targets).forEach(key => {
+      const points = [];
+      sorted.forEach(m => {
+        const val = m[key];
+        if (val !== null && Number.isFinite(val)) {
+          const prev = points.length ? points[points.length - 1].val : null;
+          const target = targets[key];
+          points.push({
+            id: m.id,
+            mockNum: m.mockNum,
+            date: m.date,
+            shortDate: m.shortDate,
+            notes: m.notes || '',
+            val,
+            target,
+            diff: Number((val - target).toFixed(1)),
+            deltaFromPrev: prev !== null ? Number((val - prev).toFixed(1)) : null
+          });
+        }
+      });
+      series[key] = points;
+    });
+
+    const scatterDefs = [
+      { key: 'L', label: 'Listening' },
+      { key: 'R', label: 'Reading' },
+      { key: 'W1', label: 'Writing T1' },
+      { key: 'W2', label: 'Writing T2' },
+      { key: 'S', label: 'Speaking' }
+    ];
+    const scatterPoints = [];
+    const missingSections = [];
+    scatterDefs.forEach(def => {
+      const pts = series[def.key] || [];
+      if (pts.length === 0) {
+        missingSections.push(def.label);
+        return;
+      }
+      const sum = pts.reduce((acc, p) => acc + p.val, 0);
+      const avg = Number((sum / pts.length).toFixed(2));
+      const first = pts[0].val;
+      const last = pts[pts.length - 1].val;
+      const delta = pts.length >= 2 ? Number((last - first).toFixed(1)) : 0;
+      let quadrant = 'strong_grow';
+      let color = '#16a34a';
+      if (avg < 7.0 && delta >= 0) {
+        quadrant = 'catch_up';
+        color = '#2563eb';
+      } else if (avg >= 7.0 && delta >= 0) {
+        quadrant = 'strong_grow';
+        color = '#16a34a';
+      } else if (avg < 7.0 && delta < 0) {
+        quadrant = 'attention';
+        color = '#dc2626';
+      } else {
+        quadrant = 'strong_drop';
+        color = '#d97706';
+      }
+      scatterPoints.push({
+        key: def.key,
+        label: def.label,
+        count: pts.length,
+        avg,
+        first,
+        last,
+        delta,
+        quadrant,
+        color
+      });
+    });
+
+    const radarAxes = [
+      { key: 'L', label: 'Listening', target: 8.5 },
+      { key: 'R', label: 'Reading', target: 8.5 },
+      { key: 'W1', label: 'Writing T1', target: 7.0 },
+      { key: 'W2', label: 'Writing T2', target: 7.0 },
+      { key: 'S', label: 'Speaking', target: 7.0 }
+    ];
+    const radarColors = ['#2563eb', '#16a34a', '#d97706', '#7c3aed'];
+    const radarLayers = sorted.slice(-4).reverse().map((m, idx) => ({
+      layerKey: `mock_${m.id || m.mockNum}`,
+      label: `${m.shortDate} (#${m.mockNum})`,
+      date: m.date,
+      overall: m.overall,
+      notes: m.notes || '',
+      color: radarColors[idx % radarColors.length],
+      values: radarAxes.map(ax => m[ax.key])
+    }));
+
+    return {
+      targets,
+      metricLabels,
+      sortedMocks: sorted,
+      series,
+      scatterPoints,
+      missingSections,
+      radarAxes,
+      radarLayers
+    };
+  }
+
   renderIeltsMocksPanel() {
     const mount = document.getElementById('ieltsMocksPanel');
     if (!mount) return;
     const mocks = this.getIeltsMocks();
     const todayISO = this.toISODate(new Date());
     const readiness = this.evaluateIeltsReadiness(mocks);
+    const analytics = this.calcIeltsAnalytics(mocks);
+    const isScrollable = mocks.length > 5;
 
-    const barsHtml = mocks.length === 0
-      ? `<div class="kpi-sub">Добавьте первый пробник, чтобы видеть динамику Overall Band.</div>`
-      : `<div class="ielts-chart-bars">
-          ${mocks.slice(-8).map(m => {
-            const pct = Math.max(10, Math.min(100, Math.round((m.overall / 9) * 100)));
-            return `
-              <div class="ielts-chart-col" title="${this.formatShortDateRu(m.date)}: Overall ${m.overall}">
-                <span class="ielts-chart-val">${m.overall}</span>
-                <div class="ielts-chart-bar" style="height: ${pct}%;"></div>
-                <span class="ielts-chart-lbl">${m.date.slice(5)}</span>
-              </div>
-            `;
-          }).join('')}
-        </div>`;
+    const analyticsBodyHtml = !this.ieltsAnalyticsOpen
+      ? ''
+      : `
+        <div class="ielts-analytics-body">
+          <div id="ieltsChart1Mount" class="ielts-analytics-card"></div>
+          <div id="ieltsChart2Mount" class="ielts-analytics-card"></div>
+          <div class="ielts-analytics-grid-2col">
+            <div id="ieltsChart3Mount" class="ielts-analytics-card"></div>
+            <div id="ieltsChart4Mount" class="ielts-analytics-card"></div>
+          </div>
+        </div>
+      `;
 
     mount.innerHTML = `
       <div class="ielts-mocks-card">
@@ -9889,36 +10111,656 @@ class DiaryApp {
           <button type="submit" class="error-log-submit">+ Пробник</button>
         </form>
 
-        <div class="ielts-mocks-layout">
-          <div style="overflow-x: auto;">
-            <table class="ielts-mocks-table">
-              <thead>
-                <tr><th>Дата</th><th>L</th><th>R</th><th>W1</th><th>W2</th><th>S</th><th>Overall</th><th></th></tr>
-              </thead>
-              <tbody>
-                ${mocks.length === 0
-                  ? `<tr><td colspan="8" class="kpi-sub">Пока нет записей пробников.</td></tr>`
-                  : mocks.slice().reverse().map(m => `
-                    <tr>
-                      <td>${this.formatShortDateRu(m.date)}</td>
-                      <td>${m.L ?? '—'}</td>
-                      <td>${m.R ?? '—'}</td>
-                      <td>${m.W1 ?? '—'}</td>
-                      <td>${m.W2 ?? '—'}</td>
-                      <td>${m.S ?? '—'}</td>
-                      <td><strong>${m.overall}</strong></td>
-                      <td><button type="button" class="rollover-btn is-danger" onclick="app.deleteIeltsMock('${m.id}'); app.renderIeltsSection(); app.renderGlobalKpiBar();">&times;</button></td>
-                    </tr>
-                  `).join('')}
-              </tbody>
-            </table>
+        <div class="ielts-mocks-table-wrap ${isScrollable ? 'is-scrollable' : ''}">
+          <table class="ielts-mocks-table">
+            <thead>
+              <tr><th>Дата</th><th>L</th><th>R</th><th>W1</th><th>W2</th><th>S</th><th>Overall</th><th>Комментарий</th><th></th></tr>
+            </thead>
+            <tbody>
+              ${mocks.length === 0
+                ? `<tr><td colspan="9" class="kpi-sub">Пока нет записей пробников.</td></tr>`
+                : analytics.sortedMocks.slice().reverse().map(m => `
+                  <tr>
+                    <td>${this.formatShortDateRu(m.date)}</td>
+                    <td>${m.L ?? '—'}</td>
+                    <td>${m.R ?? '—'}</td>
+                    <td>${m.W1 ?? '—'}</td>
+                    <td>${m.W2 ?? '—'}</td>
+                    <td>${m.S ?? '—'}</td>
+                    <td><strong>${m.overall ?? '—'}</strong></td>
+                    <td class="ielts-mock-note-cell">${this.escapeHtml(m.notes || '—')}</td>
+                    <td><button type="button" class="rollover-btn is-danger" onclick="app.deleteIeltsMock('${m.id}'); app.renderIeltsSection(); app.renderGlobalKpiBar();">&times;</button></td>
+                  </tr>
+                `).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <section class="ielts-analytics-panel" aria-label="Аналитика пробников IELTS">
+          <div class="ielts-analytics-header">
+            <div class="ielts-analytics-title-group">
+              <h4 class="ielts-analytics-title">📊 Аналитика пробников IELTS</h4>
+              <span class="kpi-sub">4 интерактивных графика по секциям L, R, WT1, WT2 и Speaking</span>
+            </div>
+            <button type="button" class="ielts-analytics-toggle" onclick="app.toggleIeltsAnalytics()" aria-expanded="${this.ieltsAnalyticsOpen ? 'true' : 'false'}">
+              <span>${this.ieltsAnalyticsOpen ? '▲ Свернуть графики' : '▼ Развернуть графики'}</span>
+            </button>
           </div>
-          <div class="ielts-chart-box">
-            <div class="kpi-sub" style="margin-bottom: 4px;">График Overall Band</div>
-            ${barsHtml}
+          ${analyticsBodyHtml}
+        </section>
+      </div>
+    `;
+
+    if (this.ieltsAnalyticsOpen && typeof this.renderIeltsAnalyticsCharts === 'function') {
+      this.renderIeltsAnalyticsCharts(analytics);
+    }
+  }
+
+  showIeltsChartTooltipById(evt, tipId) {
+    const html = this._ieltsTooltipRegistry && this._ieltsTooltipRegistry[tipId];
+    if (!html) return;
+    const tipEl = document.getElementById('ieltsChartTooltip');
+    if (!tipEl) return;
+    tipEl.innerHTML = html;
+    tipEl.style.display = 'block';
+    this.moveIeltsChartTooltip(evt);
+  }
+
+  moveIeltsChartTooltip(evt) {
+    const tipEl = document.getElementById('ieltsChartTooltip');
+    if (!tipEl || tipEl.style.display === 'none') return;
+    const pad = 12;
+    const clientX = evt && typeof evt.clientX === 'number' ? evt.clientX : 0;
+    const clientY = evt && typeof evt.clientY === 'number' ? evt.clientY : 0;
+    const vw = typeof window !== 'undefined' ? (window.innerWidth || 1200) : 1200;
+    const vh = typeof window !== 'undefined' ? (window.innerHeight || 800) : 800;
+    const rect = tipEl.getBoundingClientRect ? tipEl.getBoundingClientRect() : { width: 220, height: 100 };
+    const w = rect.width || 220;
+    const h = rect.height || 100;
+    let left = clientX + 14;
+    let top = clientY - h - 10;
+    if (left + w + pad > vw) left = Math.max(pad, clientX - w - 14);
+    if (top < pad) top = Math.min(vh - h - pad, clientY + 16);
+    tipEl.style.left = `${Math.round(left)}px`;
+    tipEl.style.top = `${Math.round(top)}px`;
+  }
+
+  hideIeltsChartTooltip() {
+    const tipEl = document.getElementById('ieltsChartTooltip');
+    if (tipEl) tipEl.style.display = 'none';
+  }
+
+  renderIeltsAnalyticsCharts(analytics) {
+    this._ieltsTooltipRegistry = {};
+    this.renderIeltsChart1GroupedBar(analytics);
+    this.renderIeltsChart2Line(analytics);
+    if (typeof this.renderIeltsChart3Scatter === 'function') {
+      this.renderIeltsChart3Scatter(analytics);
+    }
+    if (typeof this.renderIeltsChart4Radar === 'function') {
+      this.renderIeltsChart4Radar(analytics);
+    }
+  }
+
+  renderIeltsChart1GroupedBar(analytics) {
+    const mount = document.getElementById('ieltsChart1Mount');
+    if (!mount) return;
+
+    const metric = this.ieltsChart1Metric || 'overall';
+    const points = analytics.series[metric] || [];
+    const metricLabel = analytics.metricLabels[metric] || 'Overall';
+    const targetVal = analytics.targets[metric] || 7.5;
+    const options = [
+      { id: 'overall', label: 'Overall' },
+      { id: 'L', label: 'Listening' },
+      { id: 'R', label: 'Reading' },
+      { id: 'W', label: 'Writing (итого)' },
+      { id: 'W1', label: 'Writing Task 1' },
+      { id: 'W2', label: 'Writing Task 2' },
+      { id: 'S', label: 'Speaking' }
+    ];
+
+    const headerHtml = `
+      <div class="ielts-analytics-card-head">
+        <div>
+          <h4 class="ielts-analytics-card-title">Сравнение личного результата с целью по пробникам</h4>
+          <div class="ielts-analytics-legend" style="margin-top: 6px;">
+            <span class="ielts-legend-item"><span class="ielts-legend-dot" style="background: #2563eb;"></span><span>Личный результат</span></span>
+            <span class="ielts-legend-item"><span class="ielts-legend-dot" style="background: #94a3b8;"></span><span>Целевой балл (${targetVal.toFixed(1)})</span></span>
+            <span class="ielts-legend-item"><span class="ielts-legend-dot is-trend"></span><span>Тренд</span></span>
           </div>
         </div>
+        <select class="ielts-analytics-select" aria-label="Секция для сравнения с целью" onchange="app.setIeltsChart1Metric(this.value)">
+          ${options.map(o => `<option value="${o.id}" ${o.id === metric ? 'selected' : ''}>${o.label}</option>`).join('')}
+        </select>
       </div>
+    `;
+
+    if (points.length === 0) {
+      mount.innerHTML = `${headerHtml}<div class="ielts-svg-empty">По секции <strong>${this.escapeHtml(metricLabel)}</strong> ещё нет пробников — добавьте первый балл выше.</div>`;
+      return;
+    }
+
+    const minDataVal = Math.min(...points.map(p => p.val), targetVal);
+    const yMin = minDataVal < 4 ? 0 : 4;
+    const yMax = 9;
+    const yTicks = yMin === 0 ? [0, 2, 4, 6, 7.5, 9] : [4, 5, 6, 7, 8, 9];
+
+    const padL = 34;
+    const padR = 18;
+    const padT = 22;
+    const padB = 30;
+    const H = 235;
+    const W = Math.max(720, padL + padR + points.length * 104);
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const yToPx = (val) => padT + plotH - ((val - yMin) / (yMax - yMin)) * plotH;
+
+    const gridSvg = yTicks.map(t => {
+      const y = yToPx(t);
+      return `
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" class="ielts-svg-gridline" />
+        <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="ielts-svg-axis-label">${t}</text>
+      `;
+    }).join('');
+
+    const slotW = plotW / points.length;
+    const barW = Math.min(28, Math.max(16, slotW * 0.24));
+    const pairGap = Math.max(4, barW * 0.24);
+    const trendCoords = [];
+
+    const barsSvg = points.map((p, i) => {
+      const cx = padL + slotW * (i + 0.5);
+      const personalX = cx - barW - pairGap / 2;
+      const targetX = cx + pairGap / 2;
+      const yPersonal = yToPx(p.val);
+      const yTarget = yToPx(p.target);
+      const baseLine = yToPx(yMin);
+      const hPersonal = Math.max(2, baseLine - yPersonal);
+      const hTarget = Math.max(2, baseLine - yTarget);
+      const trendX = personalX + barW / 2;
+      trendCoords.push(`${trendX.toFixed(1)},${yPersonal.toFixed(1)}`);
+
+      const diffSign = p.diff > 0 ? '+' : '';
+      const tipId = `c1_${i}`;
+      this._ieltsTooltipRegistry[tipId] = `
+        <div class="ielts-tooltip-title">Mock ${p.mockNum} &bull; ${this.formatShortDateRu(p.date)}</div>
+        <div class="ielts-tooltip-row"><span>Секция:</span><strong>${this.escapeHtml(metricLabel)}</strong></div>
+        <div class="ielts-tooltip-row"><span>Личный балл:</span><strong>${p.val.toFixed(1)}</strong></div>
+        <div class="ielts-tooltip-row"><span>Цель:</span><span>${p.target.toFixed(1)}</span></div>
+        <div class="ielts-tooltip-row"><span>Разница:</span><strong style="color: ${p.diff >= 0 ? '#4ade80' : '#fbbf24'};">${diffSign}${p.diff.toFixed(1)}</strong></div>
+        ${p.notes ? `<div class="ielts-tooltip-note">${this.escapeHtml(p.notes)}</div>` : ''}
+      `;
+
+      return `
+        <g class="ielts-svg-hover-target"
+           onmouseenter="app.showIeltsChartTooltipById(event, '${tipId}')"
+           onmousemove="app.moveIeltsChartTooltip(event)"
+           onmouseleave="app.hideIeltsChartTooltip()">
+          <rect x="${personalX.toFixed(1)}" y="${yPersonal.toFixed(1)}" width="${barW.toFixed(1)}" height="${hPersonal.toFixed(1)}" rx="4" fill="#2563eb" />
+          <text x="${(personalX + barW / 2).toFixed(1)}" y="${(yPersonal - 6).toFixed(1)}" text-anchor="middle" class="ielts-svg-val-label">${p.val.toFixed(1)}</text>
+
+          <rect x="${targetX.toFixed(1)}" y="${yTarget.toFixed(1)}" width="${barW.toFixed(1)}" height="${hTarget.toFixed(1)}" rx="4" fill="#94a3b8" fill-opacity="0.72" />
+          <text x="${(targetX + barW / 2).toFixed(1)}" y="${(yTarget - 6).toFixed(1)}" text-anchor="middle" class="ielts-svg-val-label is-target">${p.target.toFixed(1)}</text>
+
+          <text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" class="ielts-svg-axis-label">Mock ${p.mockNum} &bull; ${p.shortDate}</text>
+        </g>
+      `;
+    }).join('');
+
+    const trendLineSvg = trendCoords.length >= 2
+      ? `<polyline points="${trendCoords.join(' ')}" class="ielts-svg-trend-line" pointer-events="none" />`
+      : '';
+    const trendDotsSvg = points.map((p, i) => {
+      const [tx, ty] = trendCoords[i].split(',');
+      return `<circle cx="${tx}" cy="${ty}" r="3.8" class="ielts-svg-trend-dot" pointer-events="none" />`;
+    }).join('');
+
+    mount.innerHTML = `
+      ${headerHtml}
+      <div class="ielts-svg-wrap">
+        <svg class="ielts-svg-chart" viewBox="0 0 ${W} ${H}" style="min-width: ${Math.min(W, 560)}px;" role="img" aria-label="Сравнение личного результата с целью">
+          ${gridSvg}
+          ${barsSvg}
+          ${trendLineSvg}
+          ${trendDotsSvg}
+        </svg>
+      </div>
+    `;
+  }
+
+  renderIeltsChart2Line(analytics) {
+    const mount = document.getElementById('ieltsChart2Mount');
+    if (!mount) return;
+
+    const metric = this.ieltsChart2Metric || 'overall';
+    const points = analytics.series[metric] || [];
+    const metricLabel = analytics.metricLabels[metric] || 'Overall';
+    const targetVal = analytics.targets[metric] || 7.5;
+    const pills = [
+      { id: 'overall', label: 'Overall' },
+      { id: 'L', label: 'Listening' },
+      { id: 'R', label: 'Reading' },
+      { id: 'W1', label: 'Writing Task 1' },
+      { id: 'W2', label: 'Writing Task 2' },
+      { id: 'S', label: 'Speaking' }
+    ];
+
+    const headerHtml = `
+      <div class="ielts-analytics-card-head">
+        <div>
+          <h4 class="ielts-analytics-card-title">Личный рост по секциям IELTS</h4>
+          <div class="ielts-analytics-card-sub">Динамика балла от первого пробника к последнему. Нажмите на секцию, чтобы переключить график</div>
+        </div>
+      </div>
+      <div class="ielts-analytics-pills" role="tablist" aria-label="Переключатель секций графика роста">
+        ${pills.map(p => `
+          <button type="button" class="ielts-analytics-pill ${p.id === metric ? 'active' : ''}" onclick="app.setIeltsChart2Metric('${p.id}')">
+            ${p.label}
+          </button>
+        `).join('')}
+      </div>
+    `;
+
+    const minDataVal = points.length ? Math.min(...points.map(p => p.val), targetVal) : targetVal;
+    const yMin = minDataVal < 4 ? 0 : 4;
+    const yMax = 9;
+    const yTicks = yMin === 0 ? [0, 2, 4, 6, 7.5, 9] : [4, 5, 6, 7, 8, 9];
+
+    const padL = 34;
+    const padR = 72;
+    const padT = 22;
+    const padB = 30;
+    const H = 220;
+    const W = Math.max(720, padL + padR + Math.max(points.length, 2) * 90);
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const yToPx = (val) => padT + plotH - ((val - yMin) / (yMax - yMin)) * plotH;
+
+    const gridSvg = yTicks.map(t => {
+      const y = yToPx(t);
+      return `
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" class="ielts-svg-gridline" />
+        <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="ielts-svg-axis-label">${t}</text>
+      `;
+    }).join('');
+
+    const targetY = yToPx(targetVal);
+    const targetLineSvg = `
+      <line x1="${padL}" y1="${targetY.toFixed(1)}" x2="${W - padR}" y2="${targetY.toFixed(1)}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4" />
+      <text x="${W - padR + 8}" y="${(targetY + 4).toFixed(1)}" class="ielts-svg-val-label is-target">Цель: ${targetVal.toFixed(1)}</text>
+    `;
+
+    if (points.length === 0) {
+      mount.innerHTML = `
+        ${headerHtml}
+        <div class="ielts-svg-wrap" style="position: relative;">
+          <svg class="ielts-svg-chart" viewBox="0 0 ${W} ${H}" style="min-width: 520px;" role="img" aria-label="Пустой график секции">
+            ${gridSvg}
+            ${targetLineSvg}
+          </svg>
+          <div class="ielts-svg-empty" style="margin-top: -128px; position: relative; z-index: 2; max-width: 440px; margin-left: auto; margin-right: auto;">
+            По секции <strong>${this.escapeHtml(metricLabel)}</strong> ещё нет пробников — добавьте первый балл выше.
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const coords = points.map((p, i) => {
+      const x = points.length === 1
+        ? padL + plotW / 2
+        : padL + (i / (points.length - 1)) * (plotW - 24) + 12;
+      const y = yToPx(p.val);
+      return { x, y, p };
+    });
+
+    const linePts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+    const baseY = yToPx(yMin);
+    const areaPath = coords.length >= 2
+      ? `M ${coords[0].x.toFixed(1)} ${baseY.toFixed(1)} ` +
+        coords.map(c => `L ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ') +
+        ` L ${coords[coords.length - 1].x.toFixed(1)} ${baseY.toFixed(1)} Z`
+      : '';
+
+    const pointsSvg = coords.map((c, i) => {
+      const p = c.p;
+      const deltaStr = p.deltaFromPrev === null
+        ? 'Базовый замер'
+        : `${p.deltaFromPrev > 0 ? '+' : ''}${p.deltaFromPrev.toFixed(1)} к прошлому`;
+      const tipId = `c2_${i}`;
+      this._ieltsTooltipRegistry[tipId] = `
+        <div class="ielts-tooltip-title">${this.formatShortDateRu(p.date)} &bull; ${this.escapeHtml(metricLabel)}</div>
+        <div class="ielts-tooltip-row"><span>Балл:</span><strong>${p.val.toFixed(1)}</strong></div>
+        <div class="ielts-tooltip-row"><span>Динамика:</span><span>${deltaStr}</span></div>
+        <div class="ielts-tooltip-row"><span>Цель секции:</span><span>${targetVal.toFixed(1)}</span></div>
+        ${p.notes ? `<div class="ielts-tooltip-note">${this.escapeHtml(p.notes)}</div>` : ''}
+      `;
+
+      return `
+        <g class="ielts-line-point-group"
+           onmouseenter="app.showIeltsChartTooltipById(event, '${tipId}')"
+           onmousemove="app.moveIeltsChartTooltip(event)"
+           onmouseleave="app.hideIeltsChartTooltip()">
+          <line x1="${c.x.toFixed(1)}" y1="${padT}" x2="${c.x.toFixed(1)}" y2="${baseY.toFixed(1)}" class="ielts-svg-guide-line" />
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="14" fill="transparent" />
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+          <text x="${c.x.toFixed(1)}" y="${(c.y - 10).toFixed(1)}" text-anchor="middle" class="ielts-svg-val-label">${p.val.toFixed(1)}</text>
+          <text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" class="ielts-svg-axis-label">${p.shortDate}</text>
+        </g>
+      `;
+    }).join('');
+
+    mount.innerHTML = `
+      ${headerHtml}
+      <div class="ielts-svg-wrap">
+        <svg class="ielts-svg-chart" viewBox="0 0 ${W} ${H}" style="min-width: ${Math.min(W, 540)}px;" role="img" aria-label="Динамика роста по секции">
+          ${gridSvg}
+          ${targetLineSvg}
+          ${areaPath ? `<path d="${areaPath}" fill="rgba(37, 99, 235, 0.08)" />` : ''}
+          ${coords.length >= 2 ? `<polyline points="${linePts}" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${pointsSvg}
+        </svg>
+      </div>
+    `;
+  }
+
+  renderIeltsChart3Scatter(analytics) {
+    const mount = document.getElementById('ieltsChart3Mount');
+    if (!mount) return;
+
+    const headerHtml = `
+      <div class="ielts-analytics-card-head">
+        <div>
+          <h4 class="ielts-analytics-card-title">Средний балл и рост</h4>
+          <div class="ielts-analytics-card-sub">Каждая точка — секция IELTS: вправо — выше средний балл, вверх — больше рост с первого пробника до последнего</div>
+        </div>
+      </div>
+    `;
+
+    const pts = analytics.scatterPoints || [];
+    const missingHtml = (analytics.missingSections && analytics.missingSections.length > 0)
+      ? `<div class="ielts-missing-note">Пока без данных: ${this.escapeHtml(analytics.missingSections.join(', '))}</div>`
+      : '';
+
+    if (pts.length === 0) {
+      mount.innerHTML = `${headerHtml}<div class="ielts-svg-empty">Добавьте хотя бы один пробник с баллами L/R/W/S, чтобы построить матрицу секций.</div>${missingHtml}`;
+      return;
+    }
+
+    const minAvg = Math.min(...pts.map(p => p.avg));
+    const xMin = minAvg < 4.0 ? Math.max(0, Math.floor(minAvg)) : 4.0;
+    const xMax = 9.0;
+    const maxAbsDelta = Math.max(2.5, ...pts.map(p => Math.ceil((Math.abs(p.delta) + 0.3) * 2) / 2));
+    const yMin = -maxAbsDelta;
+    const yMax = maxAbsDelta;
+
+    const W = 440;
+    const H = 290;
+    const padL = 42;
+    const padR = 18;
+    const padT = 22;
+    const padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const xToPx = (val) => padL + ((val - xMin) / (xMax - xMin)) * plotW;
+    const yToPx = (val) => padT + plotH - ((val - yMin) / (yMax - yMin)) * plotH;
+
+    const xTicks = xMin < 4 ? [xMin, 4, 5, 6, 7, 8, 9].filter((v, i, a) => a.indexOf(v) === i) : [4, 5, 6, 7, 8, 9];
+    const yStep = maxAbsDelta > 3 ? Math.ceil(maxAbsDelta / 2) : 1;
+    const yTicks = [-2 * yStep, -yStep, 0, yStep, 2 * yStep].filter(v => v >= yMin - 0.01 && v <= yMax + 0.01);
+
+    const gridSvg = [
+      ...xTicks.map(t => {
+        const x = xToPx(t);
+        return `
+          <line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${(H - padB).toFixed(1)}" class="ielts-svg-gridline" />
+          <text x="${x.toFixed(1)}" y="${H - 14}" text-anchor="middle" class="ielts-svg-axis-label">${t.toFixed(1)}</text>
+        `;
+      }),
+      ...yTicks.map(t => {
+        const y = yToPx(t);
+        const lbl = `${t > 0 ? '+' : ''}${t.toFixed(1)}`;
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${(W - padR).toFixed(1)}" y2="${y.toFixed(1)}" class="ielts-svg-gridline" />
+          <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="ielts-svg-axis-label">${lbl}</text>
+        `;
+      })
+    ].join('');
+
+    const threshX = xToPx(7.0);
+    const threshY = yToPx(0);
+    const axesOverlaySvg = `
+      <line x1="${threshX.toFixed(1)}" y1="${padT}" x2="${threshX.toFixed(1)}" y2="${(H - padB).toFixed(1)}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 4" />
+      <line x1="${padL}" y1="${threshY.toFixed(1)}" x2="${(W - padR).toFixed(1)}" y2="${threshY.toFixed(1)}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 4" />
+      <text x="${padL + 6}" y="${padT + 14}" font-size="11" font-weight="700" fill="#2563eb">Догоняют</text>
+      <text x="${W - padR - 6}" y="${padT + 14}" text-anchor="end" font-size="11" font-weight="700" fill="#16a34a">Сильные и растут</text>
+      <text x="${padL + 6}" y="${H - padB - 8}" font-size="11" font-weight="700" fill="#dc2626">Требуют внимания</text>
+      <text x="${W - padR - 6}" y="${H - padB - 8}" text-anchor="end" font-size="11" font-weight="700" fill="#d97706">Сильные, но снижаются</text>
+      <text x="${padL + plotW / 2}" y="${H - 2}" text-anchor="middle" class="ielts-svg-axis-label">Средний балл</text>
+    `;
+
+    // Позиции точек + защита от наложения подписей
+    const placed = pts.map(p => ({
+      ...p,
+      px: xToPx(p.avg),
+      py: yToPx(p.delta),
+      labelDx: 0,
+      labelDy: -10,
+      anchor: 'middle'
+    })).sort((a, b) => a.px - b.px || a.py - b.py);
+
+    for (let i = 0; i < placed.length; i++) {
+      const cur = placed[i];
+      if (cur.px > W - padR - 46) {
+        cur.anchor = 'end';
+        cur.labelDx = -8;
+      } else if (cur.px < padL + 46) {
+        cur.anchor = 'start';
+        cur.labelDx = 8;
+      }
+      for (let j = 0; j < i; j++) {
+        const prev = placed[j];
+        const dx = Math.abs(cur.px - prev.px);
+        const dy = Math.abs((cur.py + cur.labelDy) - (prev.py + prev.labelDy));
+        if (dx < 68 && dy < 15) {
+          cur.labelDy = (prev.labelDy < 0) ? 16 : -12;
+        }
+      }
+    }
+
+    const pointsSvg = placed.map((p, idx) => {
+      const deltaStr = `${p.delta > 0 ? '+' : ''}${p.delta.toFixed(1)}`;
+      const tipId = `c3_${idx}`;
+      this._ieltsTooltipRegistry[tipId] = `
+        <div class="ielts-tooltip-title">${this.escapeHtml(p.label)}</div>
+        <div class="ielts-tooltip-row"><span>Пробников:</span><strong>${p.count}</strong></div>
+        <div class="ielts-tooltip-row"><span>Первый балл:</span><span>${p.first.toFixed(1)}</span></div>
+        <div class="ielts-tooltip-row"><span>Последний балл:</span><span>${p.last.toFixed(1)}</span></div>
+        <div class="ielts-tooltip-row"><span>Средний балл:</span><strong>${p.avg.toFixed(2)}</strong></div>
+        <div class="ielts-tooltip-row"><span>Рост:</span><strong style="color: ${p.delta >= 0 ? '#4ade80' : '#f87171'};">${deltaStr}</strong></div>
+      `;
+
+      return `
+        <g class="ielts-svg-hover-target"
+           onmouseenter="app.showIeltsChartTooltipById(event, '${tipId}')"
+           onmousemove="app.moveIeltsChartTooltip(event)"
+           onmouseleave="app.hideIeltsChartTooltip()">
+          <circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="14" fill="transparent" />
+          <circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="6.5" fill="${p.color}" stroke="#ffffff" stroke-width="2" />
+          <text x="${(p.px + p.labelDx).toFixed(1)}" y="${(p.py + p.labelDy).toFixed(1)}" text-anchor="${p.anchor}" class="ielts-svg-val-label">${this.escapeHtml(p.label)}</text>
+        </g>
+      `;
+    }).join('');
+
+    mount.innerHTML = `
+      ${headerHtml}
+      <div class="ielts-svg-wrap">
+        <svg class="ielts-svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Квадрантная матрица: средний балл и рост">
+          ${gridSvg}
+          ${axesOverlaySvg}
+          ${pointsSvg}
+        </svg>
+      </div>
+      ${missingHtml}
+    `;
+  }
+
+  renderIeltsChart4Radar(analytics) {
+    const mount = document.getElementById('ieltsChart4Mount');
+    if (!mount) return;
+
+    const headerHtml = `
+      <div class="ielts-analytics-card-head">
+        <div>
+          <h4 class="ielts-analytics-card-title">Профиль по секциям</h4>
+          <div class="ielts-analytics-card-sub">Ваш балл по каждой из 5 секций на последних пробниках в сравнении с целью</div>
+        </div>
+      </div>
+    `;
+
+    const axes = analytics.radarAxes || [];
+    const layers = analytics.radarLayers || [];
+    const hiddenSet = this.ieltsRadarHidden || new Set();
+
+    const W = 440;
+    const H = 300;
+    const cx = 220;
+    const cy = 152;
+    const R = 104;
+    const nAxes = axes.length;
+    const rings = [3, 5, 7, 9];
+
+    const pointAt = (axisIdx, val) => {
+      const clamped = Math.max(0, Math.min(9, Number(val) || 0));
+      const r = (clamped / 9) * R;
+      const angle = -Math.PI / 2 + (axisIdx * 2 * Math.PI) / nAxes;
+      return {
+        x: cx + r * Math.cos(angle),
+        y: cy + r * Math.sin(angle)
+      };
+    };
+
+    const ringsSvg = rings.map(ringVal => {
+      const pts = axes.map((_, i) => {
+        const pt = pointAt(i, ringVal);
+        return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
+      }).join(' ');
+      const labelPt = pointAt(0, ringVal);
+      return `
+        <polygon points="${pts}" fill="none" class="ielts-svg-gridline" />
+        <text x="${(labelPt.x - 6).toFixed(1)}" y="${(labelPt.y + 3).toFixed(1)}" text-anchor="end" class="ielts-svg-axis-label" style="font-size: 9.5px;">${ringVal}</text>
+      `;
+    }).join('');
+
+    const spokesSvg = axes.map((ax, i) => {
+      const edge = pointAt(i, 9);
+      const lblPt = pointAt(i, 10.65);
+      let anchor = 'middle';
+      if (i === 1 || i === 2) anchor = 'start';
+      else if (i === 3 || i === 4) anchor = 'end';
+      const dy = i === 0 ? -4 : 4;
+      return `
+        <line x1="${cx}" y1="${cy}" x2="${edge.x.toFixed(1)}" y2="${edge.y.toFixed(1)}" class="ielts-svg-gridline" />
+        <text x="${lblPt.x.toFixed(1)}" y="${(lblPt.y + dy).toFixed(1)}" text-anchor="${anchor}" class="ielts-svg-val-label" style="font-size: 11px;">${this.escapeHtml(ax.label)}</text>
+      `;
+    }).join('');
+
+    let targetSvg = '';
+    if (!hiddenSet.has('target')) {
+      const targetCoords = axes.map((ax, i) => pointAt(i, ax.target));
+      const targetPtsStr = targetCoords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const tipId = 'c4_target';
+      this._ieltsTooltipRegistry[tipId] = `
+        <div class="ielts-tooltip-title">Цель (Target)</div>
+        ${axes.map(ax => `<div class="ielts-tooltip-row"><span>${this.escapeHtml(ax.label)}:</span><strong>${ax.target.toFixed(1)}</strong></div>`).join('')}
+      `;
+      targetSvg = `
+        <polygon points="${targetPtsStr}"
+                 fill="rgba(100, 116, 139, 0.08)"
+                 stroke="#64748b"
+                 stroke-width="1.6"
+                 stroke-dasharray="5 4"
+                 class="ielts-svg-hover-target"
+                 onmouseenter="app.showIeltsChartTooltipById(event, '${tipId}')"
+                 onmousemove="app.moveIeltsChartTooltip(event)"
+                 onmouseleave="app.hideIeltsChartTooltip()" />
+      `;
+    }
+
+    const layersSvg = layers.map((layer, lIdx) => {
+      if (hiddenSet.has(layer.layerKey)) return '';
+      const coords = axes.map((ax, aIdx) => {
+        const rawVal = layer.values[aIdx];
+        const numericVal = rawVal !== null && rawVal !== undefined && Number.isFinite(rawVal) ? rawVal : 0;
+        return {
+          ...pointAt(aIdx, numericVal),
+          rawVal,
+          ax
+        };
+      });
+      const polyPts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const dotsSvg = coords.map((c, aIdx) => {
+        const tipId = `c4_${lIdx}_${aIdx}`;
+        const valText = (c.rawVal !== null && c.rawVal !== undefined) ? Number(c.rawVal).toFixed(1) : '— (не сдано)';
+        this._ieltsTooltipRegistry[tipId] = `
+          <div class="ielts-tooltip-title">${this.escapeHtml(layer.label)} &bull; ${this.escapeHtml(c.ax.label)}</div>
+          <div class="ielts-tooltip-row"><span>Балл:</span><strong>${valText}</strong></div>
+          <div class="ielts-tooltip-row"><span>Цель:</span><span>${c.ax.target.toFixed(1)}</span></div>
+          ${layer.notes ? `<div class="ielts-tooltip-note">${this.escapeHtml(layer.notes)}</div>` : ''}
+        `;
+        return `
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4"
+                  fill="${layer.color}" stroke="#ffffff" stroke-width="1.5"
+                  class="ielts-svg-hover-target"
+                  onmouseenter="app.showIeltsChartTooltipById(event, '${tipId}')"
+                  onmousemove="app.moveIeltsChartTooltip(event)"
+                  onmouseleave="app.hideIeltsChartTooltip()" />
+        `;
+      }).join('');
+
+      return `
+        <g>
+          <polygon points="${polyPts}" fill="${layer.color}" fill-opacity="0.12" stroke="${layer.color}" stroke-width="2" />
+          ${dotsSvg}
+        </g>
+      `;
+    }).join('');
+
+    const legendItems = [
+      ...layers.map(l => ({ key: l.layerKey, label: l.label, color: l.color })),
+      { key: 'target', label: 'Цель (Target)', color: '#64748b' }
+    ];
+
+    const legendHtml = `
+      <div class="ielts-radar-legend" role="group" aria-label="Слои профиля секций">
+        ${legendItems.map(item => {
+          const isHidden = hiddenSet.has(item.key);
+          return `
+            <button type="button"
+                    class="ielts-radar-legend-btn ${isHidden ? 'is-hidden' : ''}"
+                    onclick="app.toggleIeltsRadarLayer('${this.escapeJs(item.key)}')"
+                    title="${isHidden ? 'Показать слой' : 'Скрыть слой'}">
+              <span class="ielts-legend-dot" style="background: ${item.color};"></span>
+              <span>${this.escapeHtml(item.label)}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    mount.innerHTML = `
+      ${headerHtml}
+      <div class="ielts-svg-wrap">
+        <svg class="ielts-svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Радарный профиль по 5 секциям IELTS">
+          ${ringsSvg}
+          ${spokesSvg}
+          ${targetSvg}
+          ${layersSvg}
+        </svg>
+      </div>
+      ${legendHtml}
+      ${layers.length === 0 ? `<div class="ielts-missing-note" style="text-align: center;">Пока нет пробников — отображён целевой контур Target (8.5 / 8.5 / 7.0 / 7.0 / 7.0).</div>` : ''}
     `;
   }
 
