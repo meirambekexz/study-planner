@@ -338,6 +338,13 @@
               </svg>
               <span>Сегодня</span>
             </button>
+            <button type="button" class="ss-view-btn" id="ssBtnViewGrammar" onclick="app.setSsView('grammar')" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+              <span>GRAMMAR</span>
+            </button>
           </div>
 
           <!-- 2. Стрелки влево/вправо и лейбл периода -->
@@ -387,6 +394,11 @@
 
         <!-- 3. Вид Сегодня -->
         <div id="ssTodayViewContainer" class="ss-view-container" style="display: none;">
+          <!-- Генерируется динамически через script.js -->
+        </div>
+
+        <!-- 4. Вид GRAMMAR (Master-Checklist в стиле AP Calculus BC) -->
+        <div id="ssGrammarViewContainer" class="ss-view-container" style="display: none;">
           <!-- Генерируется динамически через script.js -->
         </div>
 
@@ -453,6 +465,9 @@
             <button type="button" class="ss-view-btn" id="ieltsBtnViewToday" onclick="app.setIeltsView('today')" role="tab" aria-selected="false">
               <span>Сегодня</span>
             </button>
+            <button type="button" class="ss-view-btn" id="ieltsBtnViewGrammar" onclick="app.setIeltsView('grammar')" role="tab" aria-selected="false">
+              <span>GRAMMAR</span>
+            </button>
           </div>
 
           <div class="ss-period-navigator">
@@ -479,6 +494,7 @@
         <div id="ieltsWeekViewContainer" class="ss-view-container"></div>
         <div id="ieltsMonthViewContainer" class="ss-view-container" style="display: none;"></div>
         <div id="ieltsTodayViewContainer" class="ss-view-container" style="display: none;"></div>
+        <div id="ieltsGrammarViewContainer" class="ss-view-container" style="display: none;"></div>
       </section>
     </div>
 

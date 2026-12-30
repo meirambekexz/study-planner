@@ -1154,8 +1154,15 @@ const GRAMMAR_HEWINGS_UNITS = [
   { code: "U5", topic: "Past perfect and past simple" },
   { code: "U6", topic: "Present perfect continuous and present perfect" },
   { code: "U11", topic: "Future continuous, future perfect and future perfect continuous" },
+  { code: "U12", topic: "Be to + infinitive; be about to + infinitive" },
+  { code: "U13", topic: "Other ways of talking about the future (be set to, be due to, be on the verge of)" },
+  { code: "U16", topic: "Will, would and used to (Speaking: привычки и предположения)" },
   { code: "U17", topic: "May and might" },
+  { code: "U18", topic: "Must and have (got) to" },
+  { code: "U20", topic: "Should / ought to / had better" },
+  { code: "U21", topic: "Linking verbs (seem, appear — hedging)" },
   { code: "U22", topic: "Using passives" },
+  { code: "U23", topic: "Forming passive sentences 2 (verb + -ing / to-infinitive)" },
   { code: "U25", topic: "Reporting with passives; It is said that" },
   { code: "U30", topic: "Verb + -ing forms and infinitives 1" },
   { code: "U38", topic: "Reporting what people say using nouns and adjectives" },
@@ -1184,64 +1191,398 @@ const GRAMMAR_HEWINGS_UNITS = [
   { code: "U105", topic: "Academic discussion: lead-in phrases" }
 ];
 
-const ERROR_LOG_GRAMMAR_BY_DAY = {
-  Mon: "Error Log Grammar: артикли и исчисляемые/неисчисляемые существительные (Swan & Walter: pp. 125–127, 142–149)",
-  Tue: "Error Log Grammar: времена и согласование подлежащего со сказуемым (Swan & Walter: pp. 42–53, 126–127)",
-  Wed: "Error Log Grammar: придаточные предложения и пунктуация для CC/GRA (Swan & Walter: pp. 208–215, 254–256)",
-  Thu: "Error Log Grammar: условные предложения (Conditionals) и модальные глаголы (Swan & Walter: pp. 58–77, 232–238)",
-  Sat: "Error Log Grammar: пассивный залог и переписывание 3 предложений из своих WT1/WT2 (Swan & Walter: pp. 78–87, 251–252, 274)",
-  Sun: "Error Log Grammar: пассивный залог и переписывание 3 предложений из своих WT1/WT2 (Swan & Walter: pp. 78–87, 251–252, 274)"
-};
+const GRAMMAR_PHRASAL_UNITS = [
+  { code: "U137", id: "gram_pv_u137", date: "2027-02-20", dateLabel: "20.02", topic: "Phrasal verbs 1: general points (Speaking)" },
+  { code: "U138", id: "gram_pv_u138", date: "2027-02-27", dateLabel: "27.02", topic: "Phrasal verbs 2: in / out (Speaking)" },
+  { code: "U139", id: "gram_pv_u139", date: "2027-03-06", dateLabel: "06.03", topic: "Phrasal verbs 3: out (Speaking)" },
+  { code: "U140", id: "gram_pv_u140", date: "2027-03-13", dateLabel: "13.03", topic: "Phrasal verbs 4: on / off (1) (Speaking)" },
+  { code: "U141", id: "gram_pv_u141", date: "2027-03-20", dateLabel: "20.03", topic: "Phrasal verbs 5: on / off (2) (Speaking)" },
+  { code: "U142", id: "gram_pv_u142", date: "2027-03-27", dateLabel: "27.03", topic: "Phrasal verbs 6: up / down (Speaking)" },
+  { code: "U143", id: "gram_pv_u143", date: "2027-03-27", dateLabel: "27.03", topic: "Phrasal verbs 7: up (1) (Speaking)" },
+  { code: "U144", id: "gram_pv_u144", date: "2027-04-03", dateLabel: "03.04", topic: "Phrasal verbs 8: up (2) (Speaking)" },
+  { code: "U145", id: "gram_pv_u145", date: "2027-04-10", dateLabel: "10.04", topic: "Phrasal verbs 9: away / back (Speaking)" }
+];
 
-function buildGrammarScheduleMap() {
-  const map = {};
-  const parseIso = (s) => {
-    const [y, m, d] = s.split('-').map(Number);
-    return new Date(y, m - 1, d, 0, 0, 0, 0);
-  };
-  const toIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+const GRAMMAR_MURPHY_TOPIC_BY_CODE = Object.fromEntries(GRAMMAR_MURPHY_UNITS.map(u => [u.code, u.topic]));
+const GRAMMAR_HEWINGS_TOPIC_BY_CODE = Object.fromEntries(GRAMMAR_HEWINGS_UNITS.map(u => [u.code, u.topic]));
 
-  const combinedQueue = [
-    ...GRAMMAR_MURPHY_UNITS.map(u => ({ book: 'Murphy', text: `R. Murphy (5th ed.) ${u.code}: ${u.topic}` })),
-    ...GRAMMAR_HEWINGS_UNITS.map(u => ({ book: 'Hewings', text: `M. Hewings (4th ed.) ${u.code}: ${u.topic}` }))
+function buildGrammarSystemData() {
+  const mItem = (code, date, dateLabel, topicOverride = null) => ({
+    id: `gram_m_${code.toLowerCase()}`,
+    codeBadge: `M ${code}`,
+    book: 'murphy',
+    bookLabel: 'Murphy',
+    date,
+    dateLabel,
+    topic: topicOverride || GRAMMAR_MURPHY_TOPIC_BY_CODE[code] || code
+  });
+  const hItem = (code, date, dateLabel, topicOverride = null) => ({
+    id: `gram_h_${code.toLowerCase()}`,
+    codeBadge: `H ${code}`,
+    book: 'hewings',
+    bookLabel: 'Hewings',
+    date,
+    dateLabel,
+    topic: topicOverride || GRAMMAR_HEWINGS_TOPIC_BY_CODE[code] || code
+  });
+  const pvItem = (u) => ({
+    id: u.id,
+    codeBadge: `PV ${u.code}`,
+    book: 'pv',
+    bookLabel: 'Speaking',
+    date: u.date,
+    dateLabel: u.dateLabel,
+    topic: u.topic
+  });
+  const metaItem = (id, kind, codeBadge, date, dateLabel, bookLabel, topic) => ({
+    id,
+    codeBadge,
+    book: kind, // 'review' | 'test' | 'stage3'
+    bookLabel,
+    date,
+    dateLabel,
+    topic
+  });
+
+  // 13 кластеров Этапа 1 (65 юнитов + субботний повтор + воскресный тест)
+  const stage1Clusters = [
+    {
+      id: 'gram_cluster_w1', badge: 'Неделя 1', title: 'Времена (Tenses Core)', dateRange: '11.01–17.01',
+      items: [
+        hItem('U3', '2027-01-11', '11.01', 'Past simple and present perfect'),
+        hItem('U5', '2027-01-12', '12.01', 'Past perfect and past simple'),
+        hItem('U6', '2027-01-13', '13.01', 'Present perfect continuous and present perfect'),
+        hItem('U11', '2027-01-14', '14.01', 'Future continuous, future perfect and future perfect continuous'),
+        metaItem('gram_w1_sat', 'review', 'Повтор', '2027-01-16', '16.01', 'Active Recall', 'Повтор недели (H U3, U5, U6, U11) + Active Recall & Error Log (30–45 мин)'),
+        metaItem('gram_w1_sun', 'test', 'Тест', '2027-01-17', '17.01', '30 мин', 'Тест недели (H U3, U5, U6, U11) — 30 мин')
+      ]
+    },
+    {
+      id: 'gram_cluster_w2', badge: 'Неделя 2', title: 'Прогнозы и Предлоги WT1', dateRange: '18.01–24.01',
+      items: [
+        hItem('U12', '2027-01-18', '18.01'),
+        hItem('U13', '2027-01-19', '19.01'),
+        mItem('U119', '2027-01-20', '20.01', 'during / for / while'),
+        mItem('U120', '2027-01-20', '20.01', 'by and until / by the time'),
+        mItem('U128', '2027-01-21', '21.01', 'by (критично для WT1)'),
+        mItem('U129', '2027-01-21', '21.01', 'Noun + preposition'),
+        metaItem('gram_w2_sat', 'review', 'Повтор', '2027-01-23', '23.01', 'Error Log', 'Повтор недели (H U12–U13, M U119–U120, U128–U129) + Error Log (30–45 мин)'),
+        metaItem('gram_w2_sun', 'test', 'Тест', '2027-01-24', '24.01', '30 мин', 'Тест недели (прогнозы и предлоги WT1) — 30 мин')
+      ]
+    },
+    {
+      id: 'gram_cluster_w3', badge: 'Неделя 3', title: 'Существительные и Согласование', dateRange: '25.01–31.01',
+      items: [
+        mItem('U69', '2027-01-25', '25.01', 'Countable and uncountable 1'),
+        mItem('U70', '2027-01-25', '25.01', 'Countable and uncountable 2'),
+        mItem('U79', '2027-01-26', '26.01', 'Singular and plural'),
+        hItem('U40', '2027-01-27', '27.01'),
+        hItem('U41', '2027-01-28', '28.01'),
+        hItem('U42', '2027-01-28', '28.01'),
+        metaItem('gram_w3_sat', 'review', 'Повтор', '2027-01-30', '30.01', 'Error Log', 'Повтор недели (M U69–U70, U79; H U40–U42) + Error Log (30–45 мин)'),
+        metaItem('gram_w3_sun', 'test', 'Тест', '2027-01-31', '31.01', '30 мин', 'Тест недели (существительные и согласование) — 30 мин')
+      ]
+    },
+    {
+      id: 'gram_cluster_w4', badge: 'Неделя 4', title: 'Артикли и Квантификаторы', dateRange: '01.02–07.02',
+      items: [
+        mItem('U72', '2027-02-01', '01.02', 'a/an and the'),
+        mItem('U73', '2027-02-01', '01.02', 'the 1'),
+        mItem('U75', '2027-02-02', '02.02', 'the 3 (children / the children)'),
+        hItem('U45', '2027-02-03', '03.02'),
+        mItem('U87', '2027-02-04', '04.02', 'much, many, little, few, a lot, plenty'),
+        mItem('U88', '2027-02-04', '04.02', 'all/all of, most/most of, no/none of'),
+        hItem('U52', '2027-02-04', '04.02', 'Few, little, less, fewer'),
+        metaItem('gram_w4_sat', 'review', 'Повтор', '2027-02-06', '06.02', 'Error Log', 'Повтор недели (артикли и квантификаторы) + Error Log (30–45 мин)'),
+        metaItem('gram_w4_sun', 'test', 'Тест', '2027-02-07', '07.02', '30 мин', 'Тест недели (артикли и квантификаторы) — 30 мин')
+      ]
+    },
+    {
+      id: 'gram_cluster_w5', badge: 'Неделя 5', title: 'Глагольные конструкции (-ing / to)', dateRange: '08.02–14.02',
+      items: [
+        mItem('U53', '2027-02-08', '08.02', 'Verb + -ing'),
+        mItem('U54', '2027-02-08', '08.02', 'Verb + to'),
+        mItem('U55', '2027-02-09', '09.02', 'Verb (+ object) + to'),
+        mItem('U60', '2027-02-10', '10.02', 'Preposition + -ing'),
+        mItem('U61', '2027-02-10', '10.02', 'be/get used to'),
+        hItem('U30', '2027-02-11', '11.02'),
+        metaItem('gram_w5_sat', 'review', 'Повтор', '2027-02-13', '13.02', 'Error Log', 'Повтор недели (M U53–U55, U60–U61; H U30) + Error Log (30–45 мин)'),
+        metaItem('gram_w5_sun', 'test', 'Тест', '2027-02-14', '14.02', '30 мин', 'Тест недели (герундий и инфинитив) — 30 мин')
+      ]
+    },
+    {
+      id: 'gram_cluster_w6', badge: 'Неделя 6', title: 'Модальные глаголы и Hedging', dateRange: '15.02–21.02',
+      items: [
+        hItem('U16', '2027-02-15', '15.02'),
+        hItem('U17', '2027-02-16', '16.02'),
+        hItem('U18', '2027-02-17', '17.02'),
+        hItem('U20', '2027-02-18', '18.02'),
+        hItem('U21', '2027-02-18', '18.02'),
+        metaItem('gram_w6_sat', 'review', 'Повтор', '2027-02-20', '20.02', 'Error Log', 'Повтор недели (H U16–U18, U20–U21) + выборочно R. Murphy U137 (Phrasal verbs 1)'),
+        metaItem('gram_w6_sun', 'test', 'Тест', '2027-02-21', '21.02', '30 мин', 'Тест недели (модальные и hedging) — 30 мин')
+      ]
+    },
+    {
+      id: 'gram_cluster_w7', badge: 'Неделя 7', title: 'Relative Clauses', dateRange: '22.02–28.02',
+      items: [
+        mItem('U92', '2027-02-22', '22.02', 'Relative clauses 1 (who/that/which)'),
+        mItem('U95', '2027-02-23', '23.02', 'Relative clauses 4 (extra information clauses)'),
+        hItem('U53', '2027-02-24', '24.02'),
+        hItem('U54', '2027-02-25', '25.02'),
+        hItem('U55', '2027-02-25', '25.02'),
+        metaItem('gram_w7_sat', 'review', 'Повтор', '2027-02-27', '27.02', 'Error Log', 'Повтор недели (M U92, U95; H U53–U55) + выборочно R. Murphy U138 (Phrasal verbs 2)'),
+        metaItem('gram_w7_sun', 'test', 'Тест', '2027-02-28', '28.02', '30 мин', 'Тест недели (Relative clauses) — 30 мин')
+      ]
+    },
+    {
+      id: 'gram_cluster_w8', badge: 'Неделя 8', title: 'Причастия и Сложные группы', dateRange: '01.03–07.03 • СОР',
+      items: [
+        mItem('U68', '2027-03-01', '01.03', '-ing clauses'),
+        mItem('U97', '2027-03-02', '02.03', '-ing and -ed clauses'),
+        hItem('U58', '2027-03-03', '03.03'),
+        hItem('U101', '2027-03-04', '04.03'),
+        metaItem('gram_w8_sat', 'review', 'Повтор', '2027-03-06', '06.03', 'Error Log', 'Повтор недели (M U68, U97; H U58, U101) + выборочно R. Murphy U139 (Phrasal verbs 3)'),
+        metaItem('gram_w8_sun', 'test', 'Тест', '2027-03-07', '07.03', '30 мин', 'Тест недели (Participle clauses & Complex nouns) — 30 мин')
+      ]
+    },
+    {
+      id: 'gram_cluster_w9', badge: 'Неделя 9', title: 'Вопросы и Пассив', dateRange: '08.03–14.03 • СОР',
+      items: [
+        mItem('U50', '2027-03-08', '08.03', 'Questions 2 (embedded questions)'),
+        hItem('U22', '2027-03-09', '09.03'),
+        hItem('U23', '2027-03-10', '10.03'),
+        hItem('U25', '2027-03-11', '11.03'),
+        metaItem('gram_w9_sat', 'review', 'Повтор', '2027-03-13', '13.03', 'Error Log', 'Повтор недели (M U50; H U22, U23, U25) + выборочно R. Murphy U140 (Phrasal verbs 4)'),
+        metaItem('gram_w9_sun', 'test', 'Тест', '2027-03-14', '14.03', '30 мин', 'Тест недели (вопросы и пассивный залог) — 30 мин')
+      ]
+    },
+    {
+      id: 'gram_cluster_w10', badge: 'Неделя 10', title: 'Косвенная речь и Сравнения', dateRange: '15.03–21.03 • СОР',
+      items: [
+        hItem('U38', '2027-03-15', '15.03'),
+        hItem('U102', '2027-03-16', '16.03'),
+        mItem('U107', '2027-03-17', '17.03', 'Comparative 3 (as... as / than)'),
+        hItem('U73', '2027-03-18', '18.03'),
+        metaItem('gram_w10_sat', 'review', 'Повтор', '2027-03-20', '20.03', 'Error Log', 'Повтор недели (H U38, U102, U73; M U107) + выборочно R. Murphy U141 (Phrasal verbs 5)'),
+        metaItem('gram_w10_sun', 'test', 'Тест', '2027-03-21', '21.03', '30 мин', 'Тест недели (reporting и сравнения) — 30 мин')
+      ]
+    },
+    {
+      id: 'gram_cluster_w11', badge: 'Неделя 11', title: 'Цель, Контраст, Условия', dateRange: '22.03–28.03 • Каникулы',
+      items: [
+        mItem('U64', '2027-03-22', '22.03', 'to / for / so that'),
+        hItem('U81', '2027-03-22', '22.03', 'Purposes and results: in order to, so as to'),
+        mItem('U113', '2027-03-23', '23.03', 'although / despite'),
+        hItem('U82', '2027-03-23', '23.03', 'Contrasts: while, whilst, whereas'),
+        mItem('U115', '2027-03-24', '24.03', 'unless / as long as / provided'),
+        hItem('U83', '2027-03-25', '25.03', 'If: real and unreal conditionals'),
+        metaItem('gram_w11_sat', 'review', 'Повтор', '2027-03-27', '27.03', 'Error Log', 'Повтор недели (M U64, U113, U115; H U81–U83) + выборочно R. Murphy U142–U143'),
+        metaItem('gram_w11_sun', 'test', 'Тест', '2027-03-28', '28.03', '30 мин', 'Тест недели (цель, контраст, условные предложения) — 30 мин')
+      ]
+    },
+    {
+      id: 'gram_cluster_w12', badge: 'Неделя 12', title: 'Связность (Academic Cohesion C1)', dateRange: '29.03–04.04 • 4-я четв.',
+      items: [
+        hItem('U63', '2027-03-29', '29.03'),
+        hItem('U87', '2027-03-30', '30.03'),
+        hItem('U103', '2027-03-31', '31.03'),
+        hItem('U105', '2027-04-01', '01.04'),
+        metaItem('gram_w12_sat', 'review', 'Повтор', '2027-04-03', '03.04', 'Error Log', 'Повтор недели (H U63, U87, U103, U105) + выборочно R. Murphy U144 (Phrasal verbs 8)'),
+        metaItem('gram_w12_sun', 'test', 'Тест', '2027-04-04', '04.04', '30 мин', 'Тест недели (академические связки) — 30 мин')
+      ]
+    },
+    {
+      id: 'gram_cluster_w13', badge: 'Неделя 13', title: 'Синтаксис Band 8.0 + Итоговый срез', dateRange: '05.04–11.04 • Финал Этапа 1',
+      items: [
+        hItem('U78', '2027-04-05', '05.04'),
+        hItem('U96', '2027-04-06', '06.04'),
+        hItem('U98', '2027-04-07', '07.04'),
+        hItem('U99', '2027-04-08', '08.04'),
+        metaItem('gram_w13_sat', 'review', 'Повтор', '2027-04-10', '10.04', '45 мин', 'Повтор недели (H U78, U96, U98, U99) + выборочно R. Murphy U145 + полная ревизия Error Log'),
+        metaItem('gram_w13_sun', 'test', 'Срез', '2027-04-11', '11.04', '30–45 мин', 'Итоговый срез по всем 65 юнитам (финиш Этапа 1, 30–45 мин)')
+      ]
+    }
   ];
 
-  let activeStep = 0;
-  let queueIdx = 0;
-  const startDt = parseIso("2027-01-11");
-  const endDt = parseIso("2027-05-21");
+  const pvCluster = {
+    id: 'gram_cluster_pv',
+    badge: 'Speaking',
+    title: 'Phrasal Verbs (Speaking)',
+    dateRange: 'R. Murphy U137–U145 • по субботам',
+    items: GRAMMAR_PHRASAL_UNITS.map(pvItem)
+  };
 
-  for (let cur = new Date(startDt); cur <= endDt; cur.setDate(cur.getDate() + 1)) {
-    const iso = toIso(cur);
-    const dayKey = DAY_KEYS[cur.getDay()];
-    // AP-пауза 26.04–09.05: пропускается без новых юнитов
-    if (iso >= "2027-04-26" && iso <= "2027-05-09") {
-      map[iso] = { isApPause: true, isBuffer: false, text: ERROR_LOG_GRAMMAR_BY_DAY[dayKey] || "AP пауза: грамматика на поддержке" };
-      continue;
-    }
-    if (iso === "2027-05-10" && activeStep % 2 === 1) {
-      activeStep++;
-    }
+  const stage3ACluster = {
+    id: 'gram_cluster_s3a',
+    badge: 'Этап 3 • А',
+    title: 'Повтор: Часть А (17.05 – 25.05)',
+    dateRange: '35–40 мин/день',
+    items: [
+      metaItem('gram_rev_2027_05_17', 'stage3', 'Повтор', '2027-05-17', '17.05', 'WT1', 'Повтор WT1 Точность: H U3, U5, U11, U12, U13 + M U119, U120, U128 (переписать 1 старый WT1 с идеальными временами и предлогами)'),
+      metaItem('gram_rev_2027_05_18', 'stage3', 'Повтор', '2027-05-18', '18.05', 'WT1/WT2', 'Повтор WT1/WT2 Сравнения и Числа: M U69–U70, U79, U87–U88, U107 + H U40–U42, U52, U73 (согласование, fewer/less, сравнения)'),
+      metaItem('gram_rev_2027_05_19', 'stage3', 'Повтор', '2027-05-19', '19.05', 'WT2', 'Повтор WT2 Пассив и Hedging: H U17, U18, U20, U21, U22, U23, U25, U102 (seem/appear/might, It is argued that...)'),
+      metaItem('gram_rev_2027_05_20', 'stage3', 'Повтор', '2027-05-20', '20.05', 'WT2', 'Повтор WT2 Сложные предложения: M U92, U95, U97 + H U53–U55, U58, U101 (relative, participle clauses, complex noun phrases)'),
+      metaItem('gram_rev_2027_05_22', 'stage3', 'Повтор', '2027-05-22', '22.05', '45 мин', 'Аудит последних 2 эссе WT1+WT2 на артикли (M U72–U75, H U45) и связки (H U87, U103, U105) (45 мин)'),
+      metaItem('gram_rev_2027_05_23', 'stage3', 'Тест', '2027-05-23', '23.05', '40 мин', 'Тест Error Correction по Error Log + 15 мин Speaking (проверка времён на диктофоне) (40 мин)'),
+      metaItem('gram_rev_2027_05_24', 'stage3', 'Повтор', '2027-05-24', '24.05', 'WT2', 'Повтор WT2 Контраст и Условия: M U64, U113, U115 + H U81, U82, U83 (whereas/whilst/provided that/conditionals в PEEL)'),
+      metaItem('gram_rev_2027_05_25', 'stage3', 'Повтор', '2027-05-25', '25.05', 'C1 WT2', 'Синтаксис C1 для WT2: H U78, U96, U98, U99 (подготовить по 1 шаблону инверсии и cleft-структуры)')
+    ]
+  };
 
-    if (activeStep % 2 === 0) {
-      if (queueIdx < combinedQueue.length) {
-        const item = combinedQueue[queueIdx++];
-        map[iso] = { isUnit: true, book: item.book, text: item.text };
-      } else {
-        map[iso] = { isBuffer: true, text: "Резервный буфер грамматики: повторение сложных юнитов Murphy/Hewings + разбор по Error Log" };
-      }
-    } else {
-      map[iso] = {
-        isErrorLog: true,
-        text: ERROR_LOG_GRAMMAR_BY_DAY[dayKey] || ""
-      };
+  const stage3BCluster = {
+    id: 'gram_cluster_s3b',
+    badge: 'Этап 3 • Б',
+    title: 'Повтор: Часть Б (26.05 – 05.06 | 50–60 мин)',
+    dateRange: '30 мин Writing GRA + 20–30 мин Speaking GRA',
+    items: [
+      metaItem('gram_rev_2027_05_26', 'stage3', 'Повтор', '2027-05-26', '26.05', '50–60 мин', 'Speaking Part 1–2 (Времена и привычки): H U3, U5, U6, U16 + M U61 (used to / would / Present Perfect) + 15 мин диктофон'),
+      metaItem('gram_rev_2027_05_27', 'stage3', 'Повтор', '2027-05-27', '27.05', '50–60 мин', 'Speaking Phrasal Verbs (Блок 1): M U137–U141 (выборочно 15–20 глаголов) → встроить в ответы Part 1 (AREA) и 6 из 12 Master Stories'),
+      metaItem('gram_rev_2027_05_29', 'stage3', 'Повтор', '2027-05-29', '29.05', '50–60 мин', 'Speaking Phrasal Verbs (Блок 2) + Part 3: M U142–U145 + H U12, U13, U18, U20, U21 (прогнозы и рекомендации по PEEC)'),
+      metaItem('gram_rev_2027_05_30', 'stage3', 'Тест', '2027-05-30', '30.05', '60 мин', 'Боевой Grammar Audit: разбор 1 полного Writing (WT1+WT2) и 14-мин Speaking Mock строго по критерию GRA (60 мин)'),
+      metaItem('gram_rev_2027_05_31', 'stage3', 'Повтор', '2027-05-31', '31.05', '50–60 мин', 'Точечный ремонт Writing (WT1 + WT2): переписать 3 слабых абзаца с внедрением H U58, U63, U82, U98, U101'),
+      metaItem('gram_rev_2027_06_01', 'stage3', 'Повтор', '2027-06-01', '01.06', '50–60 мин', 'Точечный ремонт Speaking: M U50, U53–U55, U60 + H U30, U38 (косвенные вопросы и глагольные связки без пауз)'),
+      metaItem('gram_rev_2027_06_02', 'stage3', 'Повтор', '2027-06-02', '02.06', '50–60 мин', 'Error Log Zero (Writing): дрилл по топ-3 частым ошибкам журнала (артикли / предлоги / согласование)'),
+      metaItem('gram_rev_2027_06_03', 'stage3', 'Повтор', '2027-06-03', '03.06', '50–60 мин', 'Error Log Zero (Speaking): 20 мин спонтанных ответов Part 2–3 с самокоррекцией + повтор Phrasal Verbs'),
+      metaItem('gram_rev_2027_06_05', 'stage3', 'Тест', '2027-06-05', '05.06', 'Финал', 'Финальный Grammar чек-ап: тест Error Log (20–25 предложений) + шпаргалка из 10 фирменных структур C1 перед экзаменом 10–14 июня')
+    ]
+  };
+
+  const clusters = [...stage1Clusters, pvCluster, stage3ACluster, stage3BCluster];
+  const compoundGrammarSubtasks = {};
+  const scheduleMap = {};
+
+  const reg = (iso, entry) => {
+    scheduleMap[iso] = entry;
+    if (Array.isArray(entry.subtaskIds) && entry.subtaskIds.length > 1) {
+      compoundGrammarSubtasks[entry.taskId] = entry.subtaskIds;
     }
-    activeStep++;
-  }
-  return map;
+  };
+
+  // Этап 1 (11.01.2027 – 11.04.2027) — пятницы без задач Grammar
+  reg('2027-01-11', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u3', text: 'M. Hewings (4th ed.) U3: Past simple and present perfect' });
+  reg('2027-01-12', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u5', text: 'M. Hewings (4th ed.) U5: Past perfect and past simple' });
+  reg('2027-01-13', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u6', text: 'M. Hewings (4th ed.) U6: Present perfect continuous and present perfect' });
+  reg('2027-01-14', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u11', text: 'M. Hewings (4th ed.) U11: Future continuous, future perfect and future perfect continuous' });
+  reg('2027-01-16', { isReview: true, book: 'Hewings', taskId: 'gram_w1_sat', text: 'Повтор недели (H U3, U5, U6, U11) + Active Recall & Error Log (30–45 мин)' });
+  reg('2027-01-17', { isTest: true, book: 'Hewings', taskId: 'gram_w1_sun', text: 'Тест недели (H U3, U5, U6, U11) — 30 мин' });
+
+  reg('2027-01-18', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u12', text: 'M. Hewings (4th ed.) U12: Be to + infinitive; be about to + infinitive' });
+  reg('2027-01-19', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u13', text: 'M. Hewings (4th ed.) U13: Other ways of talking about the future (be set to, be due to, be on the verge of)' });
+  reg('2027-01-20', { isUnit: true, book: 'Murphy', taskId: 'ss_gram_2027-01-20', subtaskIds: ['gram_m_u119', 'gram_m_u120'], text: 'R. Murphy (5th ed.) U119 + U120: during/for/while; by and until / by the time' });
+  reg('2027-01-21', { isUnit: true, book: 'Murphy', taskId: 'ss_gram_2027-01-21', subtaskIds: ['gram_m_u128', 'gram_m_u129'], text: 'R. Murphy (5th ed.) U128 + U129: by (критично для WT1); Noun + preposition' });
+  reg('2027-01-23', { isReview: true, book: 'Hewings', taskId: 'gram_w2_sat', text: 'Повтор недели (H U12–U13, M U119–U120, U128–U129) + Error Log (30–45 мин)' });
+  reg('2027-01-24', { isTest: true, book: 'Hewings', taskId: 'gram_w2_sun', text: 'Тест недели (прогнозы и предлоги WT1) — 30 мин' });
+
+  reg('2027-01-25', { isUnit: true, book: 'Murphy', taskId: 'ss_gram_2027-01-25', subtaskIds: ['gram_m_u69', 'gram_m_u70'], text: 'R. Murphy (5th ed.) U69 + U70: Countable and uncountable 1 & 2' });
+  reg('2027-01-26', { isUnit: true, book: 'Murphy', taskId: 'gram_m_u79', text: 'R. Murphy (5th ed.) U79: Singular and plural' });
+  reg('2027-01-27', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u40', text: 'M. Hewings (4th ed.) U40: Agreement between subject and verb 1' });
+  reg('2027-01-28', { isUnit: true, book: 'Hewings', taskId: 'ss_gram_2027-01-28', subtaskIds: ['gram_h_u41', 'gram_h_u42'], text: 'M. Hewings (4th ed.) U41 + U42: Agreement between subject and verb 2 & 3' });
+  reg('2027-01-30', { isReview: true, book: 'Hewings', taskId: 'gram_w3_sat', text: 'Повтор недели (M U69–U70, U79; H U40–U42) + Error Log (30–45 мин)' });
+  reg('2027-01-31', { isTest: true, book: 'Hewings', taskId: 'gram_w3_sun', text: 'Тест недели (существительные и согласование) — 30 мин' });
+
+  reg('2027-02-01', { isUnit: true, book: 'Murphy', taskId: 'ss_gram_2027-02-01', subtaskIds: ['gram_m_u72', 'gram_m_u73'], text: 'R. Murphy (5th ed.) U72 + U73: a/an and the; the 1' });
+  reg('2027-02-02', { isUnit: true, book: 'Murphy', taskId: 'gram_m_u75', text: 'R. Murphy (5th ed.) U75: the 3 (children / the children)' });
+  reg('2027-02-03', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u45', text: 'M. Hewings (4th ed.) U45: A/an, the and zero article 1' });
+  reg('2027-02-04', { isUnit: true, book: 'Hewings', taskId: 'ss_gram_2027-02-04', subtaskIds: ['gram_m_u87', 'gram_m_u88', 'gram_h_u52'], text: 'R. Murphy U87 + U88 (much/many/all/none) + M. Hewings U52 (Few, little, less, fewer)' });
+  reg('2027-02-06', { isReview: true, book: 'Hewings', taskId: 'gram_w4_sat', text: 'Повтор недели (артикли и квантификаторы) + Error Log (30–45 мин)' });
+  reg('2027-02-07', { isTest: true, book: 'Hewings', taskId: 'gram_w4_sun', text: 'Тест недели (артикли и квантификаторы) — 30 мин' });
+
+  reg('2027-02-08', { isUnit: true, book: 'Murphy', taskId: 'ss_gram_2027-02-08', subtaskIds: ['gram_m_u53', 'gram_m_u54'], text: 'R. Murphy (5th ed.) U53 + U54: Verb + -ing; Verb + to' });
+  reg('2027-02-09', { isUnit: true, book: 'Murphy', taskId: 'gram_m_u55', text: 'R. Murphy (5th ed.) U55: Verb (+ object) + to' });
+  reg('2027-02-10', { isUnit: true, book: 'Murphy', taskId: 'ss_gram_2027-02-10', subtaskIds: ['gram_m_u60', 'gram_m_u61'], text: 'R. Murphy (5th ed.) U60 + U61: Preposition + -ing; be/get used to' });
+  reg('2027-02-11', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u30', text: 'M. Hewings (4th ed.) U30: Verb + -ing forms and infinitives 1' });
+  reg('2027-02-13', { isReview: true, book: 'Hewings', taskId: 'gram_w5_sat', text: 'Повтор недели (M U53–U55, U60–U61; H U30) + Error Log (30–45 мин)' });
+  reg('2027-02-14', { isTest: true, book: 'Hewings', taskId: 'gram_w5_sun', text: 'Тест недели (герундий и инфинитив) — 30 мин' });
+
+  reg('2027-02-15', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u16', text: 'M. Hewings (4th ed.) U16: Will, would and used to (Speaking: привычки и предположения)' });
+  reg('2027-02-16', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u17', text: 'M. Hewings (4th ed.) U17: May and might' });
+  reg('2027-02-17', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u18', text: 'M. Hewings (4th ed.) U18: Must and have (got) to' });
+  reg('2027-02-18', { isUnit: true, book: 'Hewings', taskId: 'ss_gram_2027-02-18', subtaskIds: ['gram_h_u20', 'gram_h_u21'], text: 'M. Hewings (4th ed.) U20 + U21: Should/ought to/had better; Linking verbs (seem, appear — hedging)' });
+  reg('2027-02-20', { isReview: true, book: 'Hewings', taskId: 'ss_gram_2027-02-20', subtaskIds: ['gram_w6_sat', 'gram_pv_u137'], text: 'Повтор недели (H U16–U18, U20–U21) + выборочно R. Murphy U137 (Phrasal verbs 1 для Speaking)' });
+  reg('2027-02-21', { isTest: true, book: 'Hewings', taskId: 'gram_w6_sun', text: 'Тест недели (модальные и hedging) — 30 мин' });
+
+  reg('2027-02-22', { isUnit: true, book: 'Murphy', taskId: 'gram_m_u92', text: 'R. Murphy (5th ed.) U92: Relative clauses 1 (who/that/which)' });
+  reg('2027-02-23', { isUnit: true, book: 'Murphy', taskId: 'gram_m_u95', text: 'R. Murphy (5th ed.) U95: Relative clauses 4 (extra information clauses)' });
+  reg('2027-02-24', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u53', text: 'M. Hewings (4th ed.) U53: Relative pronouns' });
+  reg('2027-02-25', { isUnit: true, book: 'Hewings', taskId: 'ss_gram_2027-02-25', subtaskIds: ['gram_h_u54', 'gram_h_u55'], text: 'M. Hewings (4th ed.) U54 + U55: Other relative words (whose, when, whereby); Prepositions in relative clauses' });
+  reg('2027-02-27', { isReview: true, book: 'Hewings', taskId: 'ss_gram_2027-02-27', subtaskIds: ['gram_w7_sat', 'gram_pv_u138'], text: 'Повтор недели (M U92, U95; H U53–U55) + выборочно R. Murphy U138 (Phrasal verbs 2 для Speaking)' });
+  reg('2027-02-28', { isTest: true, book: 'Hewings', taskId: 'gram_w7_sun', text: 'Тест недели (Relative clauses) — 30 мин' });
+
+  reg('2027-03-01', { isUnit: true, book: 'Murphy', taskId: 'gram_m_u68', text: 'R. Murphy (5th ed.) U68: -ing clauses' });
+  reg('2027-03-02', { isUnit: true, book: 'Murphy', taskId: 'gram_m_u97', text: 'R. Murphy (5th ed.) U97: -ing and -ed clauses' });
+  reg('2027-03-03', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u58', text: 'M. Hewings (4th ed.) U58: Participle clauses with adverbial meaning 1' });
+  reg('2027-03-04', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u101', text: 'M. Hewings (4th ed.) U101: Complex noun phrases and complex prepositions' });
+  reg('2027-03-06', { isReview: true, book: 'Hewings', taskId: 'ss_gram_2027-03-06', subtaskIds: ['gram_w8_sat', 'gram_pv_u139'], text: 'Повтор недели (M U68, U97; H U58, U101) + выборочно R. Murphy U139 (Phrasal verbs 3 для Speaking)' });
+  reg('2027-03-07', { isTest: true, book: 'Hewings', taskId: 'gram_w8_sun', text: 'Тест недели (Participle clauses & Complex nouns) — 30 мин' });
+
+  reg('2027-03-08', { isUnit: true, book: 'Murphy', taskId: 'gram_m_u50', text: 'R. Murphy (5th ed.) U50: Questions 2 (embedded questions)' });
+  reg('2027-03-09', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u22', text: 'M. Hewings (4th ed.) U22: Using passives' });
+  reg('2027-03-10', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u23', text: 'M. Hewings (4th ed.) U23: Forming passive sentences 2 (verb + -ing / to-infinitive)' });
+  reg('2027-03-11', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u25', text: 'M. Hewings (4th ed.) U25: Reporting with passives; It is said that' });
+  reg('2027-03-13', { isReview: true, book: 'Hewings', taskId: 'ss_gram_2027-03-13', subtaskIds: ['gram_w9_sat', 'gram_pv_u140'], text: 'Повтор недели (M U50; H U22, U23, U25) + выборочно R. Murphy U140 (Phrasal verbs 4 для Speaking)' });
+  reg('2027-03-14', { isTest: true, book: 'Hewings', taskId: 'gram_w9_sun', text: 'Тест недели (вопросы и пассивный залог) — 30 мин' });
+
+  reg('2027-03-15', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u38', text: 'M. Hewings (4th ed.) U38: Reporting what people say using nouns and adjectives' });
+  reg('2027-03-16', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u102', text: 'M. Hewings (4th ed.) U102: Expressing and reporting opinions: it-clauses' });
+  reg('2027-03-17', { isUnit: true, book: 'Murphy', taskId: 'gram_m_u107', text: 'R. Murphy (5th ed.) U107: Comparative 3 (as... as / than)' });
+  reg('2027-03-18', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u73', text: 'M. Hewings (4th ed.) U73: Comparative phrases and clauses' });
+  reg('2027-03-20', { isReview: true, book: 'Hewings', taskId: 'ss_gram_2027-03-20', subtaskIds: ['gram_w10_sat', 'gram_pv_u141'], text: 'Повтор недели (H U38, U102, U73; M U107) + выборочно R. Murphy U141 (Phrasal verbs 5 для Speaking)' });
+  reg('2027-03-21', { isTest: true, book: 'Hewings', taskId: 'gram_w10_sun', text: 'Тест недели (reporting и сравнения) — 30 мин' });
+
+  reg('2027-03-22', { isUnit: true, book: 'Hewings', taskId: 'ss_gram_2027-03-22', subtaskIds: ['gram_m_u64', 'gram_h_u81'], text: 'R. Murphy U64 (to/for/so that) + M. Hewings U81 (Purposes and results: in order to, so as to)' });
+  reg('2027-03-23', { isUnit: true, book: 'Hewings', taskId: 'ss_gram_2027-03-23', subtaskIds: ['gram_m_u113', 'gram_h_u82'], text: 'R. Murphy U113 (although/despite) + M. Hewings U82 (Contrasts: while, whilst, whereas)' });
+  reg('2027-03-24', { isUnit: true, book: 'Murphy', taskId: 'gram_m_u115', text: 'R. Murphy (5th ed.) U115: unless / as long as / provided' });
+  reg('2027-03-25', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u83', text: 'M. Hewings (4th ed.) U83: If: real and unreal conditionals' });
+  reg('2027-03-27', { isReview: true, book: 'Hewings', taskId: 'ss_gram_2027-03-27', subtaskIds: ['gram_w11_sat', 'gram_pv_u142', 'gram_pv_u143'], text: 'Повтор недели (M U64, U113, U115; H U81–U83) + выборочно R. Murphy U142–U143 (Phrasal verbs 6–7 для Speaking)' });
+  reg('2027-03-28', { isTest: true, book: 'Hewings', taskId: 'gram_w11_sun', text: 'Тест недели (цель, контраст, условные предложения) — 30 мин' });
+
+  reg('2027-03-29', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u63', text: 'M. Hewings (4th ed.) U63: Do so; such' });
+  reg('2027-03-30', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u87', text: 'M. Hewings (4th ed.) U87: Connecting ideas in a sentence and between sentences' });
+  reg('2027-03-31', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u103', text: 'M. Hewings (4th ed.) U103: Linking ideas in academic writing and speech' });
+  reg('2027-04-01', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u105', text: 'M. Hewings (4th ed.) U105: Academic discussion: lead-in phrases' });
+  reg('2027-04-03', { isReview: true, book: 'Hewings', taskId: 'ss_gram_2027-04-03', subtaskIds: ['gram_w12_sat', 'gram_pv_u144'], text: 'Повтор недели (H U63, U87, U103, U105) + выборочно R. Murphy U144 (Phrasal verbs 8 для Speaking)' });
+  reg('2027-04-04', { isTest: true, book: 'Hewings', taskId: 'gram_w12_sun', text: 'Тест недели (академические связки) — 30 мин' });
+
+  reg('2027-04-05', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u78', text: 'M. Hewings (4th ed.) U78: Comment adverbs and viewpoint adverbs' });
+  reg('2027-04-06', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u96', text: 'M. Hewings (4th ed.) U96: It as subject (introductory It)' });
+  reg('2027-04-07', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u98', text: 'M. Hewings (4th ed.) U98: Focusing: it-clauses and what-clauses' });
+  reg('2027-04-08', { isUnit: true, book: 'Hewings', taskId: 'gram_h_u99', text: 'M. Hewings (4th ed.) U99: Inversion 1' });
+  reg('2027-04-10', { isReview: true, book: 'Hewings', taskId: 'ss_gram_2027-04-10', subtaskIds: ['gram_w13_sat', 'gram_pv_u145'], text: 'Повтор недели (H U78, U96, U98, U99) + выборочно R. Murphy U145 (Phrasal verbs 9) + полная ревизия Error Log (45 мин)' });
+  reg('2027-04-11', { isTest: true, book: 'Hewings', taskId: 'gram_w13_sun', text: 'Итоговый срез по всем 65 юнитам (финиш Этапа 1, 30–45 мин)' });
+
+  // Этап 2: Support (12.04–25.04 кроме Пт); 26.04–10.05 AP-пауза; 11.05–16.05 без слота
+  const supportDates = [
+    '2027-04-12', '2027-04-13', '2027-04-14', '2027-04-15', '2027-04-17', '2027-04-18',
+    '2027-04-19', '2027-04-20', '2027-04-21', '2027-04-22', '2027-04-24', '2027-04-25'
+  ];
+  supportDates.forEach(iso => {
+    reg(iso, {
+      isSupport: true,
+      book: 'Hewings',
+      taskId: `ss_gram_${iso}`,
+      text: 'Grammar Support (10–15 мин): разбор и закрытие ошибок из Error Log по текущим эссе WT1/WT2 и записям Speaking'
+    });
+  });
+
+  // Этап 3: Повтор (17.05–05.06, кроме Пт 21.05, 28.05, 04.06)
+  [...stage3ACluster.items, ...stage3BCluster.items].forEach(item => {
+    reg(item.date, {
+      isStage3: true,
+      isExtended: item.date >= '2027-05-26',
+      book: 'Hewings',
+      taskId: item.id,
+      text: item.topic
+    });
+  });
+
+  return { scheduleMap, clusters, compoundGrammarSubtasks };
 }
 
-const GRAMMAR_SCHEDULE_MAP = buildGrammarScheduleMap();
+const {
+  scheduleMap: GRAMMAR_SCHEDULE_MAP,
+  clusters: GRAMMAR_CHECKLIST_CLUSTERS,
+  compoundGrammarSubtasks: COMPOUND_GRAMMAR_SUBTASKS
+} = buildGrammarSystemData();
 
 const KOREAN_ROADMAP = [
   {
@@ -2317,8 +2658,10 @@ function buildIeltsDayConfig(ctx) {
     wt1Focus,
     wt2Focus,
     vocabTaskText,
-    grammarTaskText
+    grammarTaskText,
+    grammarTaskId
   } = ctx;
+  const effectiveGrammarId = grammarTaskId || `ss_gram_${iso}`;
 
   const wt2Active = (iso >= "2027-01-10" && iso <= "2027-06-10");
   const speakingActive = (iso >= "2027-02-15" && iso <= "2027-06-10");
@@ -2414,7 +2757,7 @@ function buildIeltsDayConfig(ctx) {
           duration: "60 мин",
           tasks: [
             { id: `ielts_res_${iso}`, tag: "Reading", text: "Резервный день экзаменационного окна: лёгкий просмотр Error Log и подкаст C1 без тестов", tier: "min", isMinCore: true },
-            ...(grammarTaskText ? [{ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" }] : [])
+            ...(grammarTaskText && dayKey !== "Fri" ? [{ id: effectiveGrammarId, tag: "Grammar", text: grammarTaskText, tier: "100" }] : [])
           ]
         }
       ]
@@ -2438,7 +2781,7 @@ function buildIeltsDayConfig(ctx) {
   }
   b1Tasks.push({ id: `ss_voc_${iso}`, tag: "Vocabulary", text: effectiveVocabText, tier: "min", isMinCore: true });
   if (!phase.apPriority && grammarTaskText && dayKey !== "Fri") {
-    b1Tasks.push({ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" });
+    b1Tasks.push({ id: effectiveGrammarId, tag: "Grammar", text: grammarTaskText, tier: "100" });
   }
 
   const b2Tasks = [];
@@ -2750,8 +3093,8 @@ function buildIeltsDayConfig(ctx) {
     mainTasks.push({ id: `ap_drill_${iso}`, tag: "AP Calc", text: "Тайминг Past Papers FRQ/MCQ (фокус 71 УЧИТЬ)", tier: "100" });
     mainTasks.push({ id: `ap_bonus_${iso}`, tag: "AP Calc", text: "Доп. FRQ-набор (200%)", tier: "200", mode: "200" });
   } else {
-    if (dayKey !== "Wed" && grammarTaskText) {
-      mainTasks.push({ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" });
+    if (dayKey !== "Wed" && dayKey !== "Fri" && grammarTaskText) {
+      mainTasks.push({ id: effectiveGrammarId, tag: "Grammar", text: grammarTaskText, tier: "100" });
     }
     let mainObj;
     const mainTier = apTaskObj ? "100" : "min";
@@ -2971,19 +3314,15 @@ function buildMasterPlan() {
       : `Контекстный вокабуляр из IELTS Reading & Listening + AWL (утреннее чтение)`;
 
     let grammarTaskText = "";
+    let grammarTaskId = `ss_gram_${iso}`;
     if (iso <= "2027-01-06") {
       grammarTaskText = `English Grammar in Use (R. Murphy) Unit ${murphyUnits[Math.min(2, dayCursor)]}`;
     } else if (iso <= "2027-01-10") {
       grammarTaskText = `R. Murphy: финальный обзор Units 1–55 (закрытие базы)`;
-    } else if (iso <= "2027-05-21") {
+    } else if (dayKey !== "Fri" && GRAMMAR_SCHEDULE_MAP[iso]) {
       const gramEntry = GRAMMAR_SCHEDULE_MAP[iso];
-      if (gramEntry && !(dayKey === "Fri" && !gramEntry.isUnit && !gramEntry.isBuffer)) {
-        grammarTaskText = gramEntry.text;
-      }
-    } else if (iso <= "2027-06-09") {
-      grammarTaskText = (dayKey !== "Fri") ? (ERROR_LOG_GRAMMAR_BY_DAY[dayKey] || "") : "";
-    } else {
-      grammarTaskText = (dayKey !== "Fri") ? (ERROR_LOG_GRAMMAR_BY_DAY[dayKey] || "") : "";
+      grammarTaskText = gramEntry.text || "";
+      grammarTaskId = gramEntry.taskId || `ss_gram_${iso}`;
     }
 
     const wt1Focus = wt1Topics[weekIndex % wt1Topics.length];
@@ -3017,7 +3356,8 @@ function buildMasterPlan() {
       wt1Focus,
       wt2Focus,
       vocabTaskText,
-      grammarTaskText
+      grammarTaskText,
+      grammarTaskId
     });
 
     if (iso === "2027-05-10") {
@@ -3030,7 +3370,7 @@ function buildMasterPlan() {
         duration: "20 мин",
         tasks: [
           { id: `ss_voc_${iso}`, tag: "Vocabulary", text: ieltsDay.effectiveVocabText, tier: "min", isMinCore: true },
-          ...(grammarTaskText ? [{ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" }] : [])
+          ...(grammarTaskText && dayKey !== "Fri" ? [{ id: grammarTaskId, tag: "Grammar", text: grammarTaskText, tier: "100" }] : [])
         ]
       });
       ssSlots.push({
@@ -3132,14 +3472,17 @@ function buildMasterPlan() {
         tasks: [{ id: `ss_voc_${iso}`, tag: "Vocabulary", text: ieltsDay.effectiveVocabText, tier: "min", isMinCore: true }]
       });
 
-      if (dayKey === "Wed") {
+      if (dayKey === "Wed" && grammarTaskText) {
+        const isExtendedGrammar = iso >= "2027-05-26";
         ssSlots.push({
           id: "slot1_b",
           num: 2,
-          title: "До обеда • Слот 2 с переменой (12:00 – 12:30 | 30 мин)",
-          time: "12:00 – 12:30",
-          duration: "30 мин",
-          tasks: [{ id: `ss_gram_${iso}`, tag: "Grammar", text: grammarTaskText, tier: "100" }]
+          title: isExtendedGrammar
+            ? "До обеда • Слот 2 (12:00 – 13:00 | 50–60 мин: Writing GRA + Speaking GRA)"
+            : "До обеда • Слот 2 с переменой (12:00 – 12:30 | 30 мин)",
+          time: isExtendedGrammar ? "12:00 – 13:00" : "12:00 – 12:30",
+          duration: isExtendedGrammar ? "50–60 мин" : "30 мин",
+          tasks: [{ id: grammarTaskId, tag: "Grammar", text: grammarTaskText, tier: "100" }]
         });
       }
 
@@ -3263,16 +3606,23 @@ function buildMasterPlan() {
     }
 
     // Нормализация tier и добавление короткого напоминания повтора для Vocabulary и Grammar
-    const vocabGrammarReminder = isWeekend
+    const vocabReminder = isWeekend
       ? "📝 Тест выходного дня: проверь юниты за неделю"
       : "🔁 Повтор: пробеги глазами вчерашний юнит (3–5 мин)";
+    const grammarReminder = dayKey === "Sat"
+      ? "🧠 Active Recall + Error Log: повтор всех юнитов недели (30–45 мин)"
+      : dayKey === "Sun"
+        ? "📝 Тест недели: 15–20 вопросов за 30 мин, ошибки в Error Log"
+        : "🔁 Повтор: пробеги глазами вчерашний юнит (3–5 мин)";
     ssSlots.forEach(slot => {
       (slot.tasks || []).forEach(task => {
         if (!task.tier) {
           task.tier = (task.mode === "200") ? "200" : (task.mode === "min" || task.isMinCore) ? "min" : "100";
         }
-        if ((task.tag === "Vocabulary" || task.tag === "Grammar") && !task.reviewReminder) {
-          task.reviewReminder = vocabGrammarReminder;
+        if (task.tag === "Grammar" && !task.reviewReminder) {
+          task.reviewReminder = grammarReminder;
+        } else if (task.tag === "Vocabulary" && !task.reviewReminder) {
+          task.reviewReminder = vocabReminder;
         }
       });
     });
@@ -6228,14 +6578,37 @@ class DiaryApp {
     return this.getTaskCompletion(taskId).done;
   }
 
+  getCompoundSubtasks(taskId) {
+    if (!taskId) return null;
+    if (typeof COMPOUND_AP_SUBTASKS !== 'undefined' && COMPOUND_AP_SUBTASKS && COMPOUND_AP_SUBTASKS[taskId]) {
+      return COMPOUND_AP_SUBTASKS[taskId];
+    }
+    if (typeof COMPOUND_GRAMMAR_SUBTASKS !== 'undefined' && COMPOUND_GRAMMAR_SUBTASKS && COMPOUND_GRAMMAR_SUBTASKS[taskId]) {
+      return COMPOUND_GRAMMAR_SUBTASKS[taskId];
+    }
+    return null;
+  }
+
+  getAllCompoundSubtaskEntries() {
+    const entries = [];
+    if (typeof COMPOUND_AP_SUBTASKS !== 'undefined' && COMPOUND_AP_SUBTASKS) {
+      entries.push(...Object.entries(COMPOUND_AP_SUBTASKS));
+    }
+    if (typeof COMPOUND_GRAMMAR_SUBTASKS !== 'undefined' && COMPOUND_GRAMMAR_SUBTASKS) {
+      entries.push(...Object.entries(COMPOUND_GRAMMAR_SUBTASKS));
+    }
+    return entries;
+  }
+
   isTaskCompleted(taskId, userData) {
     if (!taskId) return false;
     if (typeof KOREAN_AUTO_COMPLETED_IDS !== 'undefined' && KOREAN_AUTO_COMPLETED_IDS.has(taskId)) {
       return true;
     }
     const completedMap = (userData && userData.completedTasks) ? userData.completedTasks : this.buildCompletedTasksProjection();
-    if (COMPOUND_AP_SUBTASKS && COMPOUND_AP_SUBTASKS[taskId]) {
-      return COMPOUND_AP_SUBTASKS[taskId].every(subId => Boolean(completedMap[subId]));
+    const compoundSubs = this.getCompoundSubtasks(taskId);
+    if (compoundSubs) {
+      return compoundSubs.every(subId => Boolean(completedMap[subId]));
     }
     return Boolean(completedMap[taskId]);
   }
@@ -6249,10 +6622,11 @@ class DiaryApp {
     const userData = this.getSsUserData();
     const dayMode = this.getDayMode(this.ssSelectedDate || this.toISODate(new Date()));
 
-    if (COMPOUND_AP_SUBTASKS && COMPOUND_AP_SUBTASKS[taskId]) {
+    const compoundSubs = this.getCompoundSubtasks(taskId);
+    if (compoundSubs) {
       const nextState = !this.isTaskCompleted(taskId, userData);
       this.setTaskCompletion(taskId, nextState, dayMode);
-      COMPOUND_AP_SUBTASKS[taskId].forEach(subId => {
+      compoundSubs.forEach(subId => {
         this.setTaskCompletion(subId, nextState, dayMode);
       });
     } else if (taskId.startsWith('c_')) {
@@ -6274,10 +6648,11 @@ class DiaryApp {
       const nextState = !this.getTaskCompletion(taskId).done;
       this.setTaskCompletion(taskId, nextState, dayMode);
 
-      // Синхронизация родительских составных задач
-      if (COMPOUND_AP_SUBTASKS) {
+      // Синхронизация родительских составных задач (AP и GRAMMAR)
+      const allCompounds = this.getAllCompoundSubtaskEntries();
+      if (allCompounds.length > 0) {
         const updatedProj = this.buildCompletedTasksProjection();
-        for (const [cmpId, subs] of Object.entries(COMPOUND_AP_SUBTASKS)) {
+        for (const [cmpId, subs] of allCompounds) {
           if (subs.includes(taskId)) {
             const allDone = subs.every(s => Boolean(updatedProj[s]));
             this.setTaskCompletion(cmpId, allDone, dayMode);
@@ -6377,7 +6752,7 @@ class DiaryApp {
   }
 
   setSsView(view) {
-    if (view !== 'week' && view !== 'month' && view !== 'today') {
+    if (view !== 'week' && view !== 'month' && view !== 'today' && view !== 'grammar') {
       view = 'week';
     }
     this.ssView = view;
@@ -6391,6 +6766,155 @@ class DiaryApp {
       }
     }
     this.renderSelfStudySection();
+  }
+
+  setGrammarChecklistFilter(filter) {
+    const allowed = ['all', 'murphy', 'hewings', 'pv', 'stage3'];
+    this.grammarChecklistFilter = allowed.includes(filter) ? filter : 'all';
+    if (this.ssView === 'grammar' && document.getElementById('ssGrammarViewContainer')) {
+      this.renderGrammarChecklist('ssGrammarViewContainer');
+    }
+    if (this.ieltsView === 'grammar' && document.getElementById('ieltsGrammarViewContainer')) {
+      this.renderGrammarChecklist('ieltsGrammarViewContainer');
+    }
+  }
+
+  getGrammarChecklistStats(userData) {
+    const ud = userData || this.getSsUserData();
+    let total = 0;
+    let completed = 0;
+    const seen = new Set();
+    GRAMMAR_CHECKLIST_CLUSTERS.forEach(cl => {
+      (cl.items || []).forEach(it => {
+        if (!seen.has(it.id)) {
+          seen.add(it.id);
+          total++;
+          if (this.isTaskCompleted(it.id, ud)) completed++;
+        }
+      });
+    });
+    return { total, completed };
+  }
+
+  getGrammarItemBookInfo(item) {
+    if (!item) return null;
+    if (item.book === 'murphy' || item.book === 'pv') return TEXTBOOKS.murphyGrammar;
+    if (item.book === 'hewings') return TEXTBOOKS.advancedGrammar;
+    return this.getSelfStudyTextbook('Grammar', item.topic || '', item.date || '');
+  }
+
+  renderGrammarChecklist(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const userData = this.getSsUserData();
+    const filter = this.grammarChecklistFilter || 'all';
+
+    // Подсчёт количества уникальных пунктов для фильтров
+    const countItems = (pred) => {
+      let n = 0;
+      GRAMMAR_CHECKLIST_CLUSTERS.forEach(cl => {
+        (cl.items || []).forEach(it => { if (pred(it, cl)) n++; });
+      });
+      return n;
+    };
+    const totalAll = countItems(() => true);
+    const totalMurphy = countItems(it => it.book === 'murphy');
+    const totalHewings = countItems(it => it.book === 'hewings');
+    const totalPv = countItems(it => it.book === 'pv');
+    const totalStage3 = countItems((it, cl) => cl.id === 'gram_cluster_s3a' || cl.id === 'gram_cluster_s3b');
+
+    const pills = [
+      { id: 'all', label: `Все (${totalAll})` },
+      { id: 'murphy', label: `R. Murphy (${totalMurphy})` },
+      { id: 'hewings', label: `M. Hewings (${totalHewings})` },
+      { id: 'pv', label: `Phrasal Verbs (${totalPv})` },
+      { id: 'stage3', label: `Этап 3: Повтор (${totalStage3})` }
+    ];
+
+    const filterHtml = `
+      <div class="ap-filter-pills" role="group" aria-label="Фильтр мастер-чек-листа грамматики">
+        ${pills.map(p => `
+          <button type="button" class="ap-filter-btn ${filter === p.id ? 'active' : ''}" onclick="app.setGrammarChecklistFilter('${p.id}')">
+            ${this.escapeHtml(p.label)}
+          </button>
+        `).join('')}
+      </div>
+    `;
+
+    const badgeClassByBook = (book) => {
+      if (book === 'murphy') return 'gram-unit-badge-murphy';
+      if (book === 'hewings') return 'gram-unit-badge-hewings';
+      if (book === 'pv') return 'gram-unit-badge-pv';
+      if (book === 'test') return 'gram-unit-badge-test';
+      return 'gram-unit-badge-review';
+    };
+
+    const cardsHtml = GRAMMAR_CHECKLIST_CLUSTERS.map(cl => {
+      const isStage3Card = (cl.id === 'gram_cluster_s3a' || cl.id === 'gram_cluster_s3b');
+      const visibleItems = (cl.items || []).filter(it => {
+        if (filter === 'all') return true;
+        if (filter === 'stage3') return isStage3Card;
+        return it.book === filter;
+      });
+      if (visibleItems.length === 0) return '';
+
+      const doneCount = visibleItems.filter(it => this.isTaskCompleted(it.id, userData)).length;
+      const pct = visibleItems.length === 0 ? 0 : Math.round((doneCount / visibleItems.length) * 100);
+      const isSpecial = isStage3Card || cl.id === 'gram_cluster_pv';
+
+      const itemsHtml = visibleItems.map(it => {
+        const isDone = this.isTaskCompleted(it.id, userData);
+        const bookInfo = this.getGrammarItemBookInfo(it);
+        const metaText = `${it.dateLabel} • ${it.bookLabel}`;
+        const codeCls = badgeClassByBook(it.book);
+        const codeHtml = bookInfo
+          ? `<button type="button" class="ap-item-code-badge gram-code-btn ${codeCls}" title="${bookInfo.file ? `Открыть PDF: ${this.escapeHtml(bookInfo.name)}` : this.escapeHtml(bookInfo.name)}" onclick="event.stopPropagation(); app.openTextbook('${this.escapeJs(bookInfo.file)}', '${this.escapeJs(bookInfo.name)}')">${this.escapeHtml(it.codeBadge)}</button>`
+          : `<span class="ap-item-code-badge ${codeCls}">${this.escapeHtml(it.codeBadge)}</span>`;
+
+        return `
+          <div class="ap-checklist-item gram-checklist-item ${isDone ? 'is-done' : ''}">
+            <label class="hw-checkbox-wrapper" title="${isDone ? 'Снять отметку' : 'Отметить как выполненное'}" onclick="event.stopPropagation()">
+              <input type="checkbox" class="hw-checkbox" ${isDone ? 'checked' : ''} onclick="event.stopPropagation()" onchange="app.toggleSsTask('${it.id}')" />
+              <svg class="hw-checkbox-check-icon" viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </label>
+            <div class="gram-item-main">
+              <div class="gram-item-top-row">
+                ${codeHtml}
+                <span class="gram-item-meta">${this.escapeHtml(metaText)}</span>
+              </div>
+              <span class="ap-item-label">${this.escapeHtml(it.topic)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article class="ap-unit-card" data-grammar-cluster="${cl.id}">
+          <div class="ap-unit-card-header gram-unit-card-header">
+            <div class="ap-unit-badge-group">
+              <span class="ap-unit-num-badge ${isSpecial ? 'badge-mock' : ''}">${this.escapeHtml(cl.badge)}</span>
+              <h3 class="ap-unit-card-title">${this.escapeHtml(cl.title)}</h3>
+            </div>
+            <span class="ap-unit-progress-tag">${doneCount} / ${visibleItems.length} (${pct}%)</span>
+          </div>
+          <div class="ap-unit-progress-track">
+            <div class="ap-unit-progress-bar" style="width: ${pct}%;"></div>
+          </div>
+          <div class="ap-unit-tasks-list">
+            ${itemsHtml}
+          </div>
+        </article>
+      `;
+    }).filter(Boolean).join('');
+
+    container.innerHTML = `
+      ${filterHtml}
+      <div class="ap-master-checklist-grid gram-checklist-grid">
+        ${cardsHtml}
+      </div>
+    `;
   }
 
   prevSsPeriod() {
@@ -6626,14 +7150,14 @@ class DiaryApp {
       }
       return TEXTBOOKS.legacyVocab;
     }
-    if (t === 'grammar' || str.includes('grammar in use') || str.includes('advanced grammar') || str.includes('hewings') || str.includes('murphy')) {
-      if (str.includes('hewings') || str.includes('advanced grammar')) {
+    if (t === 'grammar' || str.includes('grammar in use') || str.includes('advanced grammar') || str.includes('hewings') || str.includes('murphy') || /\bh\s*u\d+/i.test(str) || /\bm\s*u\d+/i.test(str) || /\bpv\s*u\d+/i.test(str)) {
+      if (str.includes('hewings') || str.includes('advanced grammar') || /\bh\s*u\d+/i.test(str)) {
         return TEXTBOOKS.advancedGrammar;
       }
-      if (str.includes('murphy')) {
+      if (str.includes('murphy') || /\bm\s*u\d+/i.test(str) || /\bpv\s*u\d+/i.test(str)) {
         return TEXTBOOKS.murphyGrammar;
       }
-      return dateStr >= '2027-03-04' ? TEXTBOOKS.advancedGrammar : TEXTBOOKS.murphyGrammar;
+      return dateStr >= '2027-01-11' ? TEXTBOOKS.advancedGrammar : TEXTBOOKS.murphyGrammar;
     }
     return null;
   }
@@ -6730,24 +7254,45 @@ class DiaryApp {
     const btnWeek = document.getElementById('ssBtnViewWeek');
     const btnMonth = document.getElementById('ssBtnViewMonth');
     const btnToday = document.getElementById('ssBtnViewToday');
-    if (btnWeek) btnWeek.classList.toggle('active', this.ssView === 'week');
-    if (btnMonth) btnMonth.classList.toggle('active', this.ssView === 'month');
-    if (btnToday) btnToday.classList.toggle('active', this.ssView === 'today');
+    const btnGrammar = document.getElementById('ssBtnViewGrammar');
+    if (btnWeek) { btnWeek.classList.toggle('active', this.ssView === 'week'); btnWeek.setAttribute('aria-selected', String(this.ssView === 'week')); }
+    if (btnMonth) { btnMonth.classList.toggle('active', this.ssView === 'month'); btnMonth.setAttribute('aria-selected', String(this.ssView === 'month')); }
+    if (btnToday) { btnToday.classList.toggle('active', this.ssView === 'today'); btnToday.setAttribute('aria-selected', String(this.ssView === 'today')); }
+    if (btnGrammar) { btnGrammar.classList.toggle('active', this.ssView === 'grammar'); btnGrammar.setAttribute('aria-selected', String(this.ssView === 'grammar')); }
 
-    // 2. Toggle View Containers
+    // 2. Toggle View Containers & Navigation Visibility
+    const isGrammarView = (this.ssView === 'grammar');
     const cWeek = document.getElementById('ssWeekViewContainer');
     const cMonth = document.getElementById('ssMonthViewContainer');
     const cToday = document.getElementById('ssTodayViewContainer');
+    const cGrammar = document.getElementById('ssGrammarViewContainer');
     if (cWeek) cWeek.style.display = (this.ssView === 'week') ? 'block' : 'none';
     if (cMonth) cMonth.style.display = (this.ssView === 'month') ? 'block' : 'none';
     if (cToday) cToday.style.display = (this.ssView === 'today') ? 'block' : 'none';
+    if (cGrammar) cGrammar.style.display = isGrammarView ? 'block' : 'none';
+
+    const ssTabRoot = document.getElementById('selfStudyTabContent');
+    if (ssTabRoot && typeof ssTabRoot.querySelector === 'function') {
+      const pNav = ssTabRoot.querySelector('.ss-period-navigator');
+      const dPills = ssTabRoot.querySelector('#ssDayFilterPills');
+      const dMode = document.getElementById('ssDayModeBar');
+      if (pNav) pNav.style.display = isGrammarView ? 'none' : '';
+      if (dPills) dPills.style.display = isGrammarView ? 'none' : '';
+      if (dMode) dMode.style.display = isGrammarView ? 'none' : '';
+    }
 
     // 3. Render active view & calculate period stats
     let periodTotal = 0;
     let periodCompleted = 0;
     let periodLabel = '';
 
-    if (this.ssView === 'week') {
+    if (isGrammarView) {
+      const gStats = this.getGrammarChecklistStats(userData);
+      periodTotal = gStats.total;
+      periodCompleted = gStats.completed;
+      periodLabel = 'GRAMMAR • Master-Checklist';
+      this.renderGrammarChecklist('ssGrammarViewContainer');
+    } else if (this.ssView === 'week') {
       const weekInfo = SELF_STUDY_WEEKS[this.ssWeekIndex] || SELF_STUDY_WEEKS[0];
       periodLabel = weekInfo.label;
 
@@ -6794,7 +7339,9 @@ class DiaryApp {
     const percent = periodTotal === 0 ? 0 : Math.round((periodCompleted / periodTotal) * 100);
     const countTextEl = document.getElementById('ssProgressCountText');
     if (countTextEl) {
-      countTextEl.textContent = `Выполнено ${periodCompleted} из ${periodTotal} задач (${percent}%)`;
+      countTextEl.textContent = this.ssView === 'grammar'
+        ? `Выполнено ${periodCompleted} из ${periodTotal} пунктов (${percent}%)`
+        : `Выполнено ${periodCompleted} из ${periodTotal} задач (${percent}%)`;
     }
 
     const percentBadgeEl = document.getElementById('ssProgressPercentBadge');
@@ -10523,7 +11070,7 @@ class DiaryApp {
   }
 
   setIeltsView(view) {
-    if (!['week', 'month', 'today'].includes(view)) view = 'week';
+    if (!['week', 'month', 'today', 'grammar'].includes(view)) view = 'week';
     this.ieltsView = view;
     this.renderIeltsSection();
   }
@@ -12168,16 +12715,31 @@ class DiaryApp {
     const btnW = document.getElementById('ieltsBtnViewWeek');
     const btnM = document.getElementById('ieltsBtnViewMonth');
     const btnT = document.getElementById('ieltsBtnViewToday');
-    if (btnW) btnW.classList.toggle('active', this.ieltsView === 'week');
-    if (btnM) btnM.classList.toggle('active', this.ieltsView === 'month');
-    if (btnT) btnT.classList.toggle('active', this.ieltsView === 'today');
+    const btnG = document.getElementById('ieltsBtnViewGrammar');
+    if (btnW) { btnW.classList.toggle('active', this.ieltsView === 'week'); btnW.setAttribute('aria-selected', String(this.ieltsView === 'week')); }
+    if (btnM) { btnM.classList.toggle('active', this.ieltsView === 'month'); btnM.setAttribute('aria-selected', String(this.ieltsView === 'month')); }
+    if (btnT) { btnT.classList.toggle('active', this.ieltsView === 'today'); btnT.setAttribute('aria-selected', String(this.ieltsView === 'today')); }
+    if (btnG) { btnG.classList.toggle('active', this.ieltsView === 'grammar'); btnG.setAttribute('aria-selected', String(this.ieltsView === 'grammar')); }
 
+    const isIeltsGrammar = (this.ieltsView === 'grammar');
     const cW = document.getElementById('ieltsWeekViewContainer');
     const cM = document.getElementById('ieltsMonthViewContainer');
     const cT = document.getElementById('ieltsTodayViewContainer');
+    const cG = document.getElementById('ieltsGrammarViewContainer');
     if (cW) cW.style.display = this.ieltsView === 'week' ? 'block' : 'none';
     if (cM) cM.style.display = this.ieltsView === 'month' ? 'block' : 'none';
     if (cT) cT.style.display = this.ieltsView === 'today' ? 'block' : 'none';
+    if (cG) cG.style.display = isIeltsGrammar ? 'block' : 'none';
+
+    const ieltsTabRoot = document.getElementById('ieltsTabContent');
+    if (ieltsTabRoot && typeof ieltsTabRoot.querySelector === 'function') {
+      const iNav = ieltsTabRoot.querySelector('.ss-period-navigator');
+      const iPills = ieltsTabRoot.querySelector('#ieltsDayFilterPills');
+      const iMode = document.getElementById('ieltsDayModeBar');
+      if (iNav) iNav.style.display = isIeltsGrammar ? 'none' : '';
+      if (iPills) iPills.style.display = isIeltsGrammar ? 'none' : '';
+      if (iMode) iMode.style.display = isIeltsGrammar ? 'none' : '';
+    }
 
     let periodLabel = '';
     let ieltsTotal = 0;
@@ -12204,7 +12766,13 @@ class DiaryApp {
       return { tot, done };
     };
 
-    if (this.ieltsView === 'week') {
+    if (this.ieltsView === 'grammar') {
+      const gStats = this.getGrammarChecklistStats(userData);
+      ieltsTotal = gStats.total;
+      ieltsDone = gStats.completed;
+      periodLabel = 'GRAMMAR • Master-Checklist';
+      this.renderGrammarChecklist('ieltsGrammarViewContainer');
+    } else if (this.ieltsView === 'week') {
       const weekInfo = SELF_STUDY_WEEKS[this.ieltsWeekIndex] || SELF_STUDY_WEEKS[0];
       periodLabel = weekInfo.label;
       const days = Object.values(SELF_STUDY_PLAN_DATA)
@@ -12245,7 +12813,11 @@ class DiaryApp {
 
     const pct = ieltsTotal === 0 ? 0 : Math.round((ieltsDone / ieltsTotal) * 100);
     const cntEl = document.getElementById('ieltsProgressCountText');
-    if (cntEl) cntEl.textContent = `IELTS задачи: ${ieltsDone} из ${ieltsTotal} (${pct}%)`;
+    if (cntEl) {
+      cntEl.textContent = this.ieltsView === 'grammar'
+        ? `Выполнено ${ieltsDone} из ${ieltsTotal} пунктов (${pct}%)`
+        : `IELTS задачи: ${ieltsDone} из ${ieltsTotal} (${pct}%)`;
+    }
     const pctEl = document.getElementById('ieltsProgressPercentBadge');
     if (pctEl) pctEl.textContent = `${pct}%`;
     const barEl = document.getElementById('ieltsHeaderProgressBar');
